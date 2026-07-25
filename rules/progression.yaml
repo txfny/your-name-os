@@ -1,0 +1,475 @@
+# Progression Rules — {{YOUR_NAME}} OS (Strength + Feeling-Good Focus)
+#
+# Goal: get STRONGER, feel capable and energized, build a body that does
+# what she wants it to. The aim is strength, ability, and feeling good in
+# her body — NOT leanness, body-comp, scale numbers, or aesthetics.
+# This is an ED-aware system (see CLAUDE.md prime directive): we never
+# frame training as a way to shrink, "tone," or change how she looks.
+# Progress = lifting more, moving better, showing up, feeling alive.
+#
+# Training style: circuit (back-to-back rounds, 60-90s rest between) —
+# chosen for enjoyment and adherence, not for any look.
+#
+# User: stats are NOT assumed. {{YOUR_NAME}} sets her own starting point with her
+# coach (Claude). All `current_load` values below are TEMPLATE PLACEHOLDERS
+# only — {{YOUR_NAME}} has no logged history yet, so start conservative and confirm
+# every weight with her (see CLAUDE.md: anything not in working-weights.json
+# must be confirmed, not assumed).
+# Equipment: ask {{YOUR_NAME}} where she trains (home, campus/dorm, a gym) — don't
+# assume. The template references a home gym + Planet Fitness as an example.
+
+# ─── GLOBAL RULES ────────────────────────────────────────────────────────────
+
+global:
+  weekly_volume_cap: "No more than 10% increase in total weekly tonnage in any single week."
+  deload_schedule: "Every 4th week: reduce volume 40–50%, maintain load intensity."
+  auto_deload_trigger: "If RPE >= 9 for 2 consecutive strength sessions, trigger deload regardless of schedule."
+  training_frequency: "4–5 days per week: 3 strength, 1–2 cardio (running or elliptical)."
+  rest_days: "Minimum 2 per week. Recovery is where muscle builds."
+  periodization_block: "Block 1 — Hypertrophy (weeks 1–8): 8–12 rep ranges, moderate loads, progressive overload."
+  citation_key: gabbett_2016_acute_chronic
+
+# ─── WEEKLY STRUCTURE ─────────────────────────────────────────────────────────
+
+weekly_template:
+  description: >
+    Suggested weekly layout. Adjust based on readiness and schedule.
+    The three strength days are the non-negotiable core.
+  days:
+    monday:
+      type: strength
+      focus: "Upper body + core"
+      location: home_gym
+    tuesday:
+      type: strength
+      focus: "Upper body + accessories"
+      location: planet_fitness
+      priority_note: >
+        Tuesday is the ONLY day with cables, barbells, lat pulldown, and
+        full dumbbell rack. Prioritize exercises that need this equipment
+        FIRST in the session. Do not leave lat pulldown or cable work for
+        the end where it gets cut short.
+    wednesday:
+      type: rest_or_cardio
+      focus: "Active recovery — elliptical + YouTube, easy walk, or full rest"
+      location: home_gym
+    thursday:
+      type: strength
+      focus: "Full body or weak-point emphasis (abs, triceps, hamstrings)"
+      location: home_gym
+    friday:
+      type: cardio
+      focus: "Running (mood/music session) or elliptical"
+      location: home_gym
+      notes: >
+        This is the mood-based cardio day. Pick running or elliptical based
+        on how you feel. No forced progression. If running, maintain current
+        pace/duration. If elliptical, zone 2 while watching YouTube.
+    saturday:
+      type: rest
+    sunday:
+      type: rest_or_light_cardio
+      focus: "Walk, light elliptical, mobility, or full rest"
+
+  flexibility_notes:
+    - "This is a template, not a prison. Swap days based on schedule and readiness."
+    - "If you miss a strength day, don't double up — just shift the week."
+    - "Cardio days are optional if readiness is LOW. Rest is always productive."
+    - "If you feel great on a rest day and want to move, light elliptical or walking is fine."
+
+# ─── STRENGTH PROGRESSION MODEL ──────────────────────────────────────────────
+
+strength:
+  model: double_progression
+  block: hypertrophy
+  rep_range: 8–12
+  description: >
+    Increase reps first within the 8–12 range. Once 12 reps are hit on all
+    sets with RPE ≤ 7, increase load and reset reps to 8. This is how she
+    gets measurably stronger over time — the whole point is capability.
+  rpe_rules:
+    - condition: all_prescribed_reps_completed AND rpe <= 7
+      action: advance (increase reps or load per double progression)
+    - condition: all_prescribed_reps_completed AND rpe 8–9
+      action: hold (same load, same rep target)
+    - condition: rpe == 10 OR reps_failed
+      action: reduce load 10%, add 1 set at reduced load
+  citation_key: zourdos_2016_rpe
+
+# ─── EXERCISE POOL ───────────────────────────────────────────────────────────
+#
+# Organized by target area for balanced, full-body strength.
+# Each exercise has: equipment, current load, rep range, sets, increment,
+# substitutions, sequencing priority, and notes.
+
+exercises:
+
+  # ── LOWER BODY (legs, hamstrings, glutes — strength + power) ──────────────
+
+  romanian_deadlift:
+    target: hamstrings, glutes, lower back
+    equipment: [home_dumbbells, planet_fitness_dumbbells]
+    current_load: "25 lbs each hand"
+    rep_range: 8–12
+    sets: 3
+    increment: "5 lbs per dumbbell"
+    sequence_priority: 2  # after squats (avoid pre-fatiguing lower back)
+    substitutions:
+      - "Single-leg RDL (bodyweight or light dumbbell) — if lower back is sore"
+      - "Good mornings with light barbell (Planet Fitness) — barbell hinge alternative"
+    notes: >
+      Key hamstring builder. Sequence AFTER squats to avoid pre-fatiguing
+      the lower back before a squat pattern needs it for stability.
+
+  hip_thrust:
+    target: glutes
+    equipment: [home_dumbbells]  # Smith machine ruled out Mar 13
+    current_load: "35 lbs each dumbbell"
+    rep_range: 10–15
+    sets: 3
+    increment: "5 lbs per dumbbell"
+    sequence_priority: 3
+    substitutions:
+      - "Glute bridge with dumbbell on hips — if bench not available"
+      - "Bulgarian split squat — if equipment is limited to bodyweight"
+      - "Cable pull-through (Planet Fitness) — glute-focused hinge"
+    notes: >
+      Dumbbell floor/bench setup at home. Smith machine ruled out.
+      At Planet Fitness, cable pull-through is a good alternative.
+
+  goblet_squat:
+    target: quads, glutes, core
+    equipment: [home_dumbbells, planet_fitness_dumbbells]
+    current_load: "25 lb dumbbell"
+    rep_range: 10–12
+    sets: 3
+    increment: "5 lbs"
+    sequence_priority: 1  # compound movement, do first
+    substitutions:
+      - "Barbell back squat (Planet Fitness) — when ready for heavier loading"
+      - "Smith machine squat (Planet Fitness) — if barbell form not yet solid"
+      - "Bodyweight squat to box — deload substitute"
+    notes: >
+      Primary squat pattern. Sequence FIRST in lower body sessions.
+      Transition to barbell back squat on Tuesdays when goblet squat
+      exceeds 40 lbs (dumbbell gets awkward to hold heavier).
+
+  leg_curl:
+    target: hamstrings (isolation)
+    equipment: [planet_fitness_machine]
+    current_load: "50 lb (PF seated machine, as_of 2026-06-09)"
+    rep_range: 10–15
+    sets: 3
+    increment: "5 lbs"
+    sequence_priority: 4
+    substitutions: []
+    location: planet_fitness_only
+    notes: >
+      PLANET FITNESS ONLY. 6/23/26: home lying leg curl abandoned — she
+      dislikes the setup (lying flat, awkward) and won't do it. Slider and
+      Nordic home subs were both declined (no ankle weight, doesn't want to
+      hold a dumbbell, too much setup). On HOME lower days do NOT prescribe
+      leg curl or any hamstring-isolation sub — the hamstring/posterior
+      chain is covered by hip thrust + squats. Use the seated machine (50 lb)
+      only on Planet Fitness Tuesdays.
+
+  sumo_squat:
+    target: inner thighs (adductors), glutes, quads
+    equipment: [home_dumbbells, planet_fitness_dumbbells]
+    current_load: "25 lb dumbbell (held at center)"
+    rep_range: 10–12
+    sets: 3
+    increment: "5 lbs"
+    sequence_priority: 2
+    substitutions:
+      - "Wide-stance goblet squat — same movement, different cue"
+      - "Cable sumo squat (Planet Fitness)"
+    notes: >
+      NEW EXERCISE. Targets inner thigh area specifically. Wide stance,
+      toes pointed out 30–45 degrees. Focus on adductor stretch at the
+      bottom of the movement.
+
+  # ── UPPER BODY (arms, back, shoulders) ────────────────────────────────────
+
+  overhead_press:
+    target: shoulders, triceps
+    equipment: [home_barbell]
+    current_load: "20 lb fixed barbell (bar only, no plates)"
+    rep_range: 8–10
+    sets: 3
+    increment: "5 lbs (when available — may need to switch to dumbbells for smaller jumps)"
+    sequence_priority: 1  # compound, do first
+    substitutions:
+      - "Dumbbell shoulder press (10–15 lbs each) — smaller increments possible"
+      - "Machine shoulder press (Planet Fitness)"
+    notes: >
+      Confirmed: 20 lb fixed barbell, no plates. Failed +5 and +2.5 on
+      Mar 10. Hold at 20 lbs until 3×10 at RPE ≤ 7. Consider switching
+      to dumbbell press for finer increment control (2.5 lb jumps).
+
+  dumbbell_row:
+    target: back, biceps
+    equipment: [home_dumbbells, planet_fitness_dumbbells]
+    current_load: "20 lbs each side"
+    rep_range: 10–12
+    sets: 3
+    increment: "5 lbs"
+    sequence_priority: 2
+    substitutions:
+      - "Cable row (Planet Fitness) — better loading options"
+      - "Inverted row (pull-up bar at home, feet on floor) — bodyweight alternative"
+    notes: "Unilateral. Progress each side independently if asymmetry develops."
+
+  lat_pulldown:
+    target: back (lats), biceps
+    equipment: [planet_fitness_cable]
+    current_load: "60 lbs"
+    rep_range: 10–12
+    sets: 3
+    increment: "5 lbs"
+    sequence_priority: 1  # PRIORITY — only available Tuesdays, do it FIRST
+    substitutions:
+      - "Pull-up negatives (home — jump to top, lower slowly for 3–5 sec)"
+      - "Resistance band lat pulldown (home — band over pull-up bar)"
+    notes: >
+      Planet Fitness ONLY. This exercise must be prioritized early in the
+      Tuesday session — it was cut to 1 set on Mar 13. Schedule it as
+      the first or second exercise on Tuesdays. Full 3 sets non-negotiable.
+
+  tricep_dip:
+    target: triceps (back of arm)
+    equipment: [home_bench_or_chair, planet_fitness_dip_station]
+    current_load: "bodyweight"
+    rep_range: 8–12
+    sets: 3
+    increment: "add reps first, then add dumbbell on lap for load"
+    sequence_priority: 3
+    substitutions:
+      - "Bench dip (home — hands on bench/chair, feet on floor)"
+      - "Overhead tricep extension with dumbbell"
+    notes: >
+      Builds pressing strength in the triceps. Start with bench dips at
+      home, progress to full dips when ready.
+
+  overhead_tricep_extension:
+    target: triceps (long head — back of arm)
+    equipment: [home_dumbbells]
+    current_load: "TBD — start with 10–15 lb dumbbell"
+    rep_range: 10–15
+    sets: 3
+    increment: "2.5–5 lbs"
+    sequence_priority: 4
+    substitutions:
+      - "Cable tricep pushdown (Planet Fitness) — better isolation"
+      - "Skull crushers with light barbell (Planet Fitness)"
+    notes: >
+      Isolation for the long head of the tricep — rounds out pressing
+      strength. Two-hand grip on one dumbbell, extend overhead.
+
+  cable_pushdown:
+    target: triceps
+    equipment: [planet_fitness_cable]
+    current_load: "TBD — assess on first session"
+    rep_range: 12–15
+    sets: 3
+    increment: "5 lbs"
+    sequence_priority: 3
+    substitutions:
+      - "Resistance band pushdown (home — band over pull-up bar)"
+    notes: >
+      NEW EXERCISE. Planet Fitness Tuesdays. Pair with lat pulldown
+      for an efficient superset if time is tight.
+
+  # ── CORE (trunk strength + stability) ─────────────────────────────────────
+
+  hanging_leg_raise:
+    target: lower abs, hip flexors
+    equipment: [home_pull_up_bar]
+    current_load: "bodyweight"
+    rep_range: 10–12
+    sets: 3
+    increment: "add reps → add ankle weights → add dumbbell between feet"
+    sequence_priority: 1
+    substitutions:
+      - "Captain's chair leg raise (Planet Fitness)"
+      - "Lying leg raise (floor — if pull-up bar unavailable)"
+    notes: >
+      Strong lower-ab and hip-flexor builder. For real strength gains it
+      needs progressive overload — not just more reps forever. Once 3×12
+      is easy, add light ankle weights or hold a light dumbbell between feet.
+
+  knee_raise:
+    target: lower abs
+    equipment: [home_pull_up_bar]
+    current_load: "bodyweight"
+    rep_range: 5–10
+    sets: 3
+    increment: "add reps → convert to full leg raises"
+    sequence_priority: 2
+    substitutions:
+      - "Reverse crunch (floor)"
+    notes: "Progress toward full hanging leg raises over time."
+
+  dead_bug:
+    target: deep core stability, transverse abdominis
+    equipment: [bodyweight]
+    current_load: "bodyweight"
+    rep_range: 10 each side
+    sets: 3
+    increment: "add reps → add light dumbbell in hands → add ankle weights"
+    sequence_priority: 3
+    substitutions:
+      - "Bird dog — similar anti-extension pattern from all fours"
+    notes: "Fundamental core stability. Controls the 'pulling in' look of defined abs."
+
+  plank_hip_dip:
+    target: obliques
+    equipment: [bodyweight]
+    current_load: "bodyweight"
+    rep_range: 20 (10 each side)
+    sets: 3
+    increment: "add reps → slow tempo (3 sec per dip)"
+    sequence_priority: 4
+    notes: "Keep in rotation for oblique and anti-lateral-flexion strength."
+
+  stomach_vacuum:
+    target: transverse abdominis (deepest core layer)
+    equipment: [bodyweight]
+    current_load: "bodyweight"
+    rep_range: "15 sec hold"
+    sets: 3
+    increment: "increase hold time by 5 sec"
+    sequence_priority: 5
+    progression_ladder: "10s → 15s → 20s → 25s → 30s"
+    advance_when: "3 sets at current hold with RPE ≤ 6 (feels easy, could hold longer)"
+    notes: >
+      Trains the deepest core layer (transverse abdominis) — great for
+      trunk stability, posture, and breath control. Progress hold time —
+      this is the primary progression vector, not reps.
+
+  cable_crunch:
+    target: upper abs (rectus abdominis)
+    equipment: [planet_fitness_cable]
+    current_load: "TBD — assess on first session"
+    rep_range: 12–15
+    sets: 3
+    increment: "5 lbs"
+    sequence_priority: 2
+    substitutions:
+      - "Weighted crunch with dumbbell on chest (home)"
+    notes: >
+      Planet Fitness Tuesdays. Loaded ab work builds real trunk strength —
+      bodyweight core alone caps out fast. Cable crunches are the most
+      direct way to add load to the abs.
+
+  pallof_press:
+    target: anti-rotation core stability, obliques
+    equipment: [planet_fitness_cable]
+    current_load: "TBD — light, 10–15 lbs"
+    rep_range: 10 each side
+    sets: 3
+    increment: "2.5–5 lbs"
+    sequence_priority: 3
+    substitutions:
+      - "Resistance band pallof press (home — band anchored to pull-up bar post)"
+    notes: >
+      NEW EXERCISE. Anti-rotation work builds the deep core stability
+      that creates a tight, defined midsection. Light weight, focus on
+      bracing and controlling the rotation.
+
+# ─── CARDIO ───────────────────────────────────────────────────────────────────
+
+cardio:
+  role: supplemental
+  description: >
+    Cardio supports heart health, energy, and mood — it is NOT for burning
+    off food or changing how she looks. Strength is the main event.
+    Cardio is mood-based: pick running or elliptical based on how you feel.
+
+  running:
+    current_baseline:
+      duration_minutes: 20
+      pace_mph: 5.2–5.5
+      peak_hr_bpm: 188–200
+    goal: "Maintain for mood and cardiovascular health. No forced progression."
+    frequency: "1–2x per week, when you want it"
+    progression: >
+      No mandatory duration or pace increases. If you feel great and want
+      to push, go for it. If it feels like a chore today, do elliptical
+      instead or skip it. Running is a tool for mood, not a box to check.
+    notes: >
+      Peak HR 188–200 is zone 4–5. This is high-intensity cardio.
+      On days when you run, this counts as a hard session — don't stack
+      it with heavy lower body strength on the same day.
+
+  elliptical:
+    description: "Steady-state zone 2 cardio while watching YouTube."
+    duration: "20–40 min, whatever feels right"
+    intensity: "Conversational pace — if you can watch YouTube comfortably, you're in zone 2"
+    hr_target: "120–140 bpm (roughly 60–70% of max HR 200)"
+    frequency: "As often as you want — active recovery days, warm-up, or standalone"
+    notes: >
+      This is the ideal active recovery cardio. Low impact, low stress,
+      good for mood and circulation without eating into muscle recovery.
+      Can be done on rest days without compromising strength sessions.
+
+# ─── EXERCISE SEQUENCING RULES ────────────────────────────────────────────────
+
+sequencing:
+  rules:
+    - "Compound movements first (squats, deadlifts, presses, rows)"
+    - "Isolation exercises after compounds (curls, extensions, lateral raises)"
+    - "Core at the END of the session (core fatigue before compounds = injury risk)"
+    - "On Planet Fitness Tuesdays: equipment-exclusive exercises FIRST (lat pulldown, cables)"
+    - "Never sequence RDL immediately before goblet squat (lower back pre-fatigue)"
+    - "Supersets are fine for accessories but not for heavy compounds"
+  example_lower_day: "Goblet squat → Sumo squat → RDL → Hip thrust → Core circuit"
+  example_upper_day_tuesday: "Lat pulldown → Cable pushdown → OHP → DB row → Cable crunch → Pallof press"
+  example_full_body: "Goblet squat → OHP → RDL → DB row → Tricep extension → Core circuit"
+
+# ─── WARM-UP PROTOCOL ─────────────────────────────────────────────────────────
+
+warmup:
+  general:
+    - "5 min light cardio (treadmill walk or elliptical) to raise core temperature"
+    - "Dynamic stretches: leg swings, arm circles, hip circles, bodyweight squats (10 each)"
+  before_strength:
+    - "First exercise: 1 warm-up set at 50% working weight × 10 reps"
+    - "Second warm-up set at 75% working weight × 5 reps"
+    - "Then working sets"
+  notes: >
+    Warm-up sets are not counted toward working volume. They groove the
+    movement pattern and prep the joints. Skip them at your own risk.
+
+# ─── DELOAD PROTOCOL ──────────────────────────────────────────────────────────
+
+deload:
+  scheduled: "Every 4th week of the training block"
+  method: "Reduce sets by 40–50% (e.g., 3 sets → 2 sets). Keep the SAME weight on the bar."
+  rationale: >
+    Deload protects against accumulated fatigue and allows adaptation to
+    consolidate. Maintaining load while reducing volume preserves neural
+    adaptations while giving connective tissue a break.
+  auto_trigger: "2 consecutive strength sessions with overall RPE >= 9"
+  what_deload_looks_like:
+    strength: "Same exercises, same weight, 2 sets instead of 3, RPE cap at 6"
+    cardio: "Elliptical only (zone 2). No running unless you genuinely want to."
+    core: "Reduce to 2 exercises, 2 sets each. Maintain quality."
+
+# ─── EQUIPMENT-DAY MAPPING ───────────────────────────────────────────────────
+
+equipment_days:
+  tuesday:
+    location: Planet Fitness
+    available: [smith_machine, cables, barbells, full_dumbbell_rack, lat_pulldown, machines, leg_curl]
+    must_do: [lat_pulldown, cable_pushdown_or_cable_crunch]
+    preferred_focus: >
+      Upper body + cable accessories. Lat pulldown FIRST. Cable work
+      second. This is the only day with these tools — don't waste it.
+      Leg curl for hamstring isolation if time allows.
+  other_days:
+    location: Home gym
+    available: [pull_up_bar, dumbbells, treadmill, elliptical, machines]
+    preferred_focus: >
+      Lower body strength, dumbbell upper body, core circuits,
+      treadmill running, elliptical cardio.

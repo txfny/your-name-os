@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "snapshot.json",
+  "title": "Daily Snapshot",
+  "description": "The structured daily input object collected before each session. ED-safe: no food, weight, or eating fields — ever (see CLAUDE.md). Cycle/pill fields below are optional/unused unless {{YOUR_NAME}} explicitly opts in. All downstream agents consume this.",
+  "type": "object",
+  "required": ["date", "hrv_ms", "rhr_bpm", "sleep_hours", "subjective_energy", "equipment_available"],
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "hrv_ms": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Heart rate variability in ms, from Apple Health overnight/morning reading."
+    },
+    "rhr_bpm": {
+      "type": "number",
+      "minimum": 30,
+      "maximum": 120,
+      "description": "Resting heart rate in bpm from Apple Health morning reading."
+    },
+    "rhr_7day_avg": {
+      "type": "number",
+      "description": "7-day rolling average RHR. If unavailable, system uses stored rolling average from prior sessions."
+    },
+    "rhr_delta": {
+      "type": "number",
+      "description": "Computed: rhr_bpm minus rhr_7day_avg. Do not ask user."
+    },
+    "sleep_hours": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 14
+    },
+    "subjective_energy": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "How do you feel right now? 1 = exhausted, 10 = excellent."
+    },
+    "pill_pack_day": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 28,
+      "description": "Current day in the pill pack. Days 1–21 = active pills, 22–28 = placebo. Used for pattern detection over time, NOT for intensity ceilings."
+    },
+    "pill_phase": {
+      "type": "string",
+      "enum": ["active", "placebo"],
+      "description": "Computed from pill_pack_day. Active = days 1–21, Placebo = days 22–28."
+    },
+    "symptoms": {
+      "type": "object",
+      "description": "Daily symptom tracking. Each rated 0–3. Sum = symptom_load. Feeds into readiness scoring.",
+      "properties": {
+        "bloating": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "0 = none, 1 = mild, 2 = moderate, 3 = severe"
+        },
+        "gi_symptoms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Nausea, stomach cramps, diarrhea. 0–3."
+        },
+        "cramps_pain": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Menstrual cramps, breast tenderness, headache. 0–3."
+        },
+        "fatigue": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Physical heaviness — distinct from subjective_energy. 0–3."
+        }
+      }
+    },
+    "symptom_load": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12,
+      "description": "Computed: sum of all symptom scores. Do not ask user — calculate from symptoms object."
+    },
+    "mood": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "General mood. 1 = very low, 5 = great. Tracked for pattern detection."
+    },
+    "equipment_available": {
+      "type": "string",
+      "enum": ["home_gym", "planet_fitness", "bodyweight_only"],
+      "description": "Defaults to home_gym on non-Tuesday days, planet_fitness on Tuesdays."
+    },
+    "soreness": {
+      "type": "object",
+      "description": "Muscle group soreness. Directly informs exercise selection — do not load sore areas heavy.",
+      "properties": {
+        "lower_body": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "upper_body": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "core": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        }
+      }
+    },
+    "flow_status": {
+      "type": "string",
+      "enum": ["none", "light", "moderate", "heavy"],
+      "description": "Only relevant during placebo week. Tracked for iron deficiency awareness."
+    },
+    "breath_location": {
+      "type": "string",
+      "enum": ["chest", "mixed", "belly"],
+      "description": "Where the breath naturally sits when first noticed in the morning, BEFORE consciously trying to deepen it. chest = shallow/high, accessory muscles dominant; mixed = some belly engagement but not full; belly = diaphragmatic, relaxed. Tracks default nervous-system state over time. No baseline is assumed — {{YOUR_NAME}}'s pattern is discovered from her own readings. Watch for shifts toward 'mixed' or 'belly' as a signal of nervous-system regulation improving."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Freetext. Stress, illness, schedule, fasted, etc."
+    }
+  }
+}

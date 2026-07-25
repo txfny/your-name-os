@@ -1,0 +1,25 @@
+.env
+.env.*
+*.env
+local.settings.json
+__pycache__/
+*.pyc
+node_modules/
+.next/
+
+# local coach engine virtualenv
+.venv/
+azure-functions/.venv/
+
+# macOS
+.DS_Store
+
+# Claude Code worktrees
+.claude/worktrees/
+
+# Personal training data
+data/sessions/
+
+# Personal drafts
+docs/linkedin-post.md
+docs/linkedin-questions.md
