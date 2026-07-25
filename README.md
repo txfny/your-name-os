@@ -2,6 +2,10 @@
 
 **a personal AI coach you actually trust — for your body, not against it.**
 
+![the room — a cozy dashboard that starts empty and fills in as you use it](docs/room-preview.jpg)
+
+*your room — the cozy dashboard. it starts empty on purpose and becomes yours as you live and talk. (this is the template; you name it, and it fills in.)*
+
 most fitness apps quietly run on one idea: get smaller. they track your calories, your
 weight, what you burned. this one *can't.* it doesn't track food or weight — those were
 never built in. it only knows strength, energy, sleep, and recovery. it's a coach that is
