@@ -118,7 +118,7 @@
   <div class="crumb"><a href="../index.html">← the room</a></div>
   <div class="eyebrow">a quiet check-in</div>
   <h1>the check-in</h1>
-  <p class="lede">how's your body, really? a soft place to notice — and bring the dots to Dr. Burbage.</p>
+  <p class="lede">how's your body, really? a soft place to notice — and bring the dots to your doctor.</p>
 
   <div class="vow">
     this is for <b>noticing patterns</b>, not grading anything. no calories, no amounts, no good-or-bad.
@@ -169,7 +169,7 @@
   <!-- ============ DOCTOR ============ -->
   <section class="view" id="view-doctor">
     <div class="exp-card">
-      <div class="q" style="margin-top:0">a clean timeline for Dr. Burbage</div>
+      <div class="q" style="margin-top:0">a clean timeline for your doctor</div>
       <p style="font-size:14px;color:var(--ink-soft);font-style:italic;margin:0 0 12px">
         symptoms first, food beside them, in order. copy it into a note or message — that's all she needs.</p>
       <div class="range">
@@ -318,7 +318,7 @@ function renderExport() {
   const all = load().filter(e => expRange >= 999 || e.id >= cutoff).sort((a,b) => a.id - b.id);
   const pre = document.getElementById("export");
   if (!all.length) { pre.textContent = "no check-ins in this window yet."; return; }
-  let out = "BODY CHECK-INS — for Dr. Burbage\n(symptoms first, food noted as a variable)\n", lastDay = null;
+  let out = "BODY CHECK-INS — for your doctor\n(symptoms first, food noted as a variable)\n", lastDay = null;
   all.forEach(e => {
     const d = dayKey(e.ts);
     if (d !== lastDay) { out += `\n${d}\n`; lastDay = d; }
