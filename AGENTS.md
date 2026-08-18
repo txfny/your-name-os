@@ -82,6 +82,12 @@ The pipeline automatically detects missed strength sessions and reschedules them
 - If /ivg returns gaps, resolve them before proceeding.
 - If /ovg returns errors, fix them before showing output to the user.
 
+## Other Loops
+
+`loops/` holds sibling systems built on the same spine for different domains and different
+people. If the conversation is about a job search, read `loops/job-search/LOOP.md` and follow
+that pipeline (its own engine on port 7072, its own prime directive). See `loops/README.md`.
+
 ## Reference Files
 
 - `rules/readiness.yaml` — readiness scoring logic (implemented in code)

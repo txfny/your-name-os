@@ -1,0 +1,15 @@
+{
+  "_comment": "What gets POSTed to /ovg before anything is sent. Every bullet carries the source_id it came from; the integrity gate rejects invented numbers, unknown sources, and rewrites that drifted too far from their source.",
+  "company": "Northwind Systems",
+  "role": "Product Manager, AI Platform",
+  "bullets": [
+    {
+      "source_id": "northwind-1",
+      "text": "Owned enterprise agentic AI and edge compute proof-of-concept engagements, leading cross-functional teams across 3 to 5 month cycles and influencing $20M in pipeline."
+    }
+  ],
+  "titles": [
+    { "source_role": "Northwind Systems|Senior Analyst, Product Management", "text": "Senior Analyst, Product Management" }
+  ],
+  "cover_note": "Optional. Three short paragraphs, or leave it out."
+}

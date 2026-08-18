@@ -1,0 +1,26 @@
+# integrity.yaml — the fabrication gate.
+#
+# Every claim on a tailored resume must trace back to a bullet that already
+# exists in data/profile.json. Tailoring means SELECTING and REPHRASING evidence,
+# never inventing it. The gate is code, so "just this once" isn't available.
+
+rules:
+  # Every tailored bullet must cite a source bullet id from the profile.
+  require_source_id: true
+  # Numbers are the easiest thing to inflate, so they're checked hardest:
+  # every number in a tailored bullet must appear in its source bullet.
+  numbers_must_exist_in_source: true
+  # Rephrasing is fine; a bullet that shares almost nothing with its source is not.
+  min_token_overlap_with_source: 0.45
+  # Titles, employers and dates come from the profile verbatim.
+  lock_titles_and_dates: true
+
+# Phrases that show up when a resume starts drifting from the truth.
+# Not banned words — flags for a human to look at.
+inflation_flags:
+  - "single-handedly"
+  - "world-class"
+  - "10x"
+  - "guru"
+  - "ninja"
+  - "responsible for all"

@@ -20,6 +20,11 @@ azure-functions/.venv/
 # Personal training data
 data/sessions/
 
+# Personal loop data — profiles, applications, stories (never committed)
+loops/*/data/*.json
+loops/*/room/loop-data.js
+loops/*/engine/.venv/
+
 # Personal drafts
 docs/linkedin-post.md
 docs/linkedin-questions.md

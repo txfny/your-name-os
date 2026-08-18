@@ -1,0 +1,52 @@
+# fit-rubric.yaml — how a role gets scored against the profile.
+# Deterministic and boring on purpose: the model reads a JD and extracts signals,
+# but it does not get to decide what the score is.
+
+weights:                 # must sum to 100
+  title_match: 25        # is this the job, or a job with the same words in it
+  domain_overlap: 25     # does the profile's actual evidence live in this space
+  skill_overlap: 20      # named skills/tools the profile can back with a bullet
+  seniority_fit: 15      # one step up is growth; three steps up is a lottery ticket
+  location_fit: 10       # onsite/hybrid/remote against what's actually livable
+  must_haves: 5          # the friend's own non-negotiables
+
+bands:
+  - min: 78
+    key: STRONG
+    label: "Strong fit — tailor properly and send this week."
+  - min: 60
+    key: WORTH_IT
+    label: "Worth it — apply if the week has room under the cap."
+  - min: 42
+    key: STRETCH
+    label: "Stretch — only with a referral or a real reason to want it."
+  - min: 0
+    key: SKIP
+    label: "Skip. Saying no here is what makes room for the yes."
+
+# Seniority ladder used for the step math.
+seniority_ladder:
+  - intern
+  - analyst
+  - senior_analyst
+  - manager
+  - senior_manager
+  - director
+  - vp
+
+seniority_scoring:
+  same_level: 15
+  one_step_up: 15        # the target, not a risk
+  two_steps_up: 7
+  three_plus_up: 0
+  one_step_down: 6       # sometimes right, but name why
+  two_plus_down: 0
+
+location_scoring:
+  preferred: 10
+  acceptable: 6
+  requires_relocation: 3
+  dealbreaker: 0
+
+# A single dealbreaker hit caps the score, no matter how good the rest looks.
+dealbreaker_score_cap: 41

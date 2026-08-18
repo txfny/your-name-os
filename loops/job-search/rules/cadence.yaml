@@ -1,0 +1,50 @@
+# cadence.yaml — the weekly rhythm of the job-search loop.
+# Code reads this to answer "what is today?" so the model never has to guess.
+#
+# The whole point of a cadence: a search that runs on a rhythm beats a search
+# that runs on adrenaline. Bad days don't get to become 40-application nights,
+# and good days don't get to become the only days anything happens.
+
+timezone_note: "All dates are plain local dates (YYYY-MM-DD). No timezone math."
+
+# Each weekday gets ONE primary block. One. Not a to-do list.
+week:
+  monday:
+    block: targeting
+    intent: "Find and score roles. No applying today — just deciding what's worth it."
+    typical_minutes: 45
+  tuesday:
+    block: applying
+    intent: "Tailor and send. Quality over count — the WIP cap is the point."
+    typical_minutes: 60
+  wednesday:
+    block: outreach
+    intent: "Humans, not portals. Referrals, recruiters, follow-ups that are due."
+    typical_minutes: 30
+  thursday:
+    block: craft
+    intent: "Interview stories, resume upkeep, a skill gap worth closing."
+    typical_minutes: 45
+  friday:
+    block: review
+    intent: "Close the week: advance stages, log outcomes, name what was learned."
+    typical_minutes: 30
+  saturday:
+    block: "off"   # quoted — bare off is a boolean in YAML
+    intent: "Off. Genuinely off. The search is not your personality."
+    typical_minutes: 0
+  sunday:
+    block: "off"   # quoted — bare off is a boolean in YAML
+    intent: "Off. If you're anxious, that's a feeling to have — not a queue to clear."
+    typical_minutes: 0
+
+# Guardrails the engine enforces, not suggestions the model can talk itself out of.
+guardrails:
+  # Anti-doom-apply. A search is not a volume business.
+  max_new_applications_per_week: 8
+  # More than this in flight and follow-up quality collapses.
+  max_active_applications: 20
+  # Days of total silence from the loop that count as "drifted", not "failed".
+  drift_days_before_checkin: 10
+  # Never schedule loop work on an off day, even if asked nicely.
+  respect_off_days: true

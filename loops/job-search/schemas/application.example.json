@@ -1,0 +1,21 @@
+{
+  "_comment": "Shape of one entry in data/applications.json. Stage, due dates and history are written by the engine — never hand-edit them; call /advance and /log-touch so the clock stays honest.",
+  "id": "northwind-product-manager-2026-08-18",
+  "company": "Northwind Systems",
+  "role": "Product Manager, AI Platform",
+  "url": "https://example.com/jobs/1234",
+  "source": "referral — Priya",
+  "stage": "applied",
+  "fit_score": 81.4,
+  "fit_band": "STRONG",
+  "created_on": "2026-08-18",
+  "applied_on": "2026-08-18",
+  "last_touch": "2026-08-18",
+  "next_action": "Follow up with a human — recruiter, hiring manager, or a referral path.",
+  "next_action_due": "2026-08-28",
+  "contacts": [{ "name": "Priya", "how": "former teammate", "asked_for_referral": true }],
+  "notes": ["Team owns the agent platform; JD leans infra over growth."],
+  "touches": [{ "at": "2026-08-18", "kind": "applied", "note": "Applied." }],
+  "history": [{ "at": "2026-08-18", "from": null, "to": "applied" }],
+  "close_reason": null
+}

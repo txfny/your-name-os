@@ -60,6 +60,20 @@ regulation — encourage it.
 | mind-curiosity | planned | School + curiosity, interactive learning |
 | gut-health | planned | Dormant unless {{YOUR_NAME}} asks; ED-safe, symptom-first only (see module) |
 
+## Other loops in this repo
+`loops/` holds the same spine — deterministic engine, YAML rules, two gates, a room —
+pointed at a different part of a life, for a different person.
+
+| Loop | Read this first | Engine |
+|---|---|---|
+| `loops/job-search/` | `loops/job-search/LOOP.md` | `http://localhost:7072/api` |
+
+**Routing:** if the conversation is about someone's job search — a posting, a resume, an
+interview, a rejection — read `loops/job-search/LOOP.md` and follow *that* pipeline. It has
+its own prime directive (never fabricate experience, never let the search become a grind).
+The coaching prime directive above still governs anything about a body. `loops/README.md`
+explains how to make a loop for someone else.
+
 ## Guiding Principles
 - Body, mind, and nervous system are one system.
 - Strength and feeling good > any number, any look.

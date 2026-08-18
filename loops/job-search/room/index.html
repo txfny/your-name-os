@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the desk — job-search loop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2EADB; --paper-2: #F8F1E4; --paper-3: #EADFC9;
+    --ink: #4A4136; --ink-soft: #6E6354; --ink-faint: #A4977F;
+    --line: rgba(74,65,54,.28); --line-soft: rgba(74,65,54,.14);
+    --honey: #E7BE76; --sage: #9CAE86; --blush: #D69E8E; --dusk: #C7B2CE; --sky: #AEC8CC;
+    --serif: "Newsreader", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); }
+  body { font-family: var(--serif); color: var(--ink); font-size: 17px; line-height: 1.6; font-weight: 300;
+         -webkit-font-smoothing: antialiased; padding: 34px 20px 70px; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+           border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 26px; flex-wrap: wrap; }
+  h1 { font-size: 27px; font-weight: 400; letter-spacing: .01em; }
+  .stamp { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .today { background: var(--paper-2); border: 1px solid var(--line-soft); border-radius: 16px;
+           padding: 20px 22px; margin-bottom: 24px; box-shadow: 0 1px 0 rgba(74,65,54,.04); }
+  .today .block { font-size: 21px; }
+  .today .intent { color: var(--ink-soft); font-style: italic; margin-top: 4px; }
+  .today.off { background: linear-gradient(180deg, var(--paper-2), var(--paper-3)); }
+  .row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 14px; }
+  .chip { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-soft);
+          border: 1px solid var(--line-soft); border-radius: 999px; padding: 4px 11px; background: var(--paper); }
+  .chip.warn { border-color: var(--blush); color: #9B5C4B; }
+  h2 { font-size: 13px; font-family: var(--mono); font-weight: 400; letter-spacing: .12em; text-transform: uppercase;
+       color: var(--ink-faint); margin: 30px 0 12px; }
+  .card { background: var(--paper-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 15px 17px; margin-bottom: 10px; }
+  .card .co { font-size: 18px; }
+  .card .role { color: var(--ink-soft); font-size: 15px; }
+  .card .meta { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin-top: 7px; }
+  .card.overdue { border-left: 3px solid var(--blush); }
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 12px; }
+  .col { background: var(--paper-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 13px; }
+  .col h3 { font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase;
+            color: var(--ink-faint); margin-bottom: 9px; }
+  .col .item { border-top: 1px solid var(--line-soft); padding: 8px 0 2px; font-size: 15px; }
+  .col .item:first-of-type { border-top: 0; }
+  .col .item small { display: block; color: var(--ink-faint); font-size: 12px; }
+  .empty { color: var(--ink-faint); font-style: italic; }
+  footer { margin-top: 40px; border-top: 1px solid var(--line-soft); padding-top: 14px;
+           font-family: var(--mono); font-size: 10.5px; letter-spacing: .05em; color: var(--ink-faint); line-height: 1.9; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">the desk</h1>
+    <div class="stamp" id="stamp">—</div>
+  </header>
+  <div id="app"></div>
+  <footer>
+    everything here lives on this machine. nothing is counted that shouldn't be —
+    no streaks, no totals, no score. <br>refresh after
+    <span style="font-family:var(--mono)">python3 tools/build_room.py</span>
+  </footer>
+</div>
+<script src="loop-data.js"></script>
+<script>
+  const D = window.LOOP_DATA;
+  const el = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; };
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const app = document.getElementById('app');
+
+  if (!D) {
+    app.appendChild(el(`<p class="empty">No loop-data.js yet — run <span style="font-family:var(--mono)">python3 tools/build_room.py</span> once.</p>`));
+  } else {
+    document.getElementById('stamp').textContent = D.generated;
+    if (D.name) document.getElementById('title').textContent = `${D.name.split(' ')[0].toLowerCase()}'s desk`;
+
+    const g = D.guardrails, day = D.day;
+    app.appendChild(el(`
+      <div class="today ${day.is_off_day ? 'off' : ''}">
+        <div class="block">${esc(day.day)} — ${esc(day.block)}</div>
+        <div class="intent">${esc(day.intent)}</div>
+        <div class="row">
+          ${day.is_off_day ? '' : `<span class="chip">${g.room_left_this_week} of ${g.max_new_applications_per_week} left this week</span>`}
+          <span class="chip">${g.active_applications} in flight</span>
+          ${D.followups.count ? `<span class="chip warn">${D.followups.count} follow-up${D.followups.count > 1 ? 's' : ''} due</span>` : ''}
+          ${D.drift.drifted ? `<span class="chip warn">quiet ${D.drift.days_since_last_touch} days</span>` : ''}
+        </div>
+      </div>`));
+
+    if (D.empty) {
+      app.appendChild(el(`<p class="empty">The profile is empty — import the master resume and this fills in.</p>`));
+    }
+
+    const due = [...D.followups.overdue, ...D.followups.due_today];
+    app.appendChild(el(`<h2>what's actually due</h2>`));
+    if (!due.length) app.appendChild(el(`<p class="empty">Nothing due. That's allowed.</p>`));
+    due.forEach(f => app.appendChild(el(`
+      <div class="card ${f.days_overdue > 0 ? 'overdue' : ''}">
+        <div class="co">${esc(f.company)}</div>
+        <div class="role">${esc(f.role)}</div>
+        <div class="meta">${esc(f.stage)} · due ${esc(f.due)}${f.days_overdue > 0 ? ` · ${f.days_overdue}d ago` : ''} — ${esc(f.next_action)}</div>
+      </div>`)));
+
+    app.appendChild(el(`<h2>in flight</h2>`));
+    const cols = D.stage_order.filter(s => (D.board[s] || []).length);
+    if (!cols.length) app.appendChild(el(`<p class="empty">Nothing in the pipeline yet.</p>`));
+    else {
+      const board = el(`<div class="board"></div>`);
+      cols.forEach(stage => {
+        const col = el(`<div class="col"><h3>${esc(stage)}</h3></div>`);
+        (D.board[stage] || []).forEach(item => col.appendChild(el(`
+          <div class="item">${esc(item.company)}<small>${esc(item.role)}${item.due ? ` · ${esc(item.due)}` : ''}</small></div>`)));
+        board.appendChild(col);
+      });
+      app.appendChild(board);
+    }
+
+    if (D.stories.written) {
+      app.appendChild(el(`<h2>stories she can tell</h2>`));
+      app.appendChild(el(`<div class="card"><div class="role">${D.stories.themes.map(esc).join(' · ')}</div></div>`));
+    }
+
+    if (D.closed_recently.length) {
+      app.appendChild(el(`<h2>closed — reasons, not verdicts</h2>`));
+      D.closed_recently.forEach(c => app.appendChild(el(`
+        <div class="card"><div class="co">${esc(c.company)}</div><div class="meta">${esc(c.role)} · ${esc(c.reason || 'no reason logged')}</div></div>`)));
+    }
+  }
+</script>
+</body>
+</html>

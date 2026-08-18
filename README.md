@@ -80,6 +80,18 @@ never built into the schema, so the coach literally cannot go there. if you're b
 kind of wellness tool, that "remove the harmful lever from the architecture, don't just
 discourage it" idea is the one to take.
 
+## making one for a friend (loops)
+the coach was the first loop. `loops/` is where the same spine gets pointed at a different
+part of a life — for a different person, with a different lever removed.
+
+- **[`loops/job-search/`](loops/job-search/)** — a job-search loop. it *cannot* put anything
+  on a resume that isn't already true (the integrity gate is code, not a promise), and it
+  *cannot* turn a search into 40 applications at 2am (the weekly cap is code too). it scores
+  roles against real evidence, keeps the follow-up clock, and builds interview stories out of
+  things that actually happened.
+- **[`loops/README.md`](loops/README.md)** — how to make a new one: name the harmful lever
+  first, put what must be exact in code, keep both gates, start it empty.
+
 ## the principle worth stealing (for builders)
 **"claude owns reasoning, code owns data."** anything that has to be exact and fails silently
 when it's wrong goes in deterministic code; the model only owns judgment — reading the

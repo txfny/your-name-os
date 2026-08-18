@@ -1,0 +1,65 @@
+# pipeline.yaml — application stages and the follow-up clock.
+# Stage transitions and due dates are COMPUTED, never remembered.
+
+stages:
+  - key: researching
+    label: "Researching"
+    terminal: false
+    # Days after entering this stage before the loop nudges.
+    sla_days: 5
+    default_next_action: "Decide: apply, or drop it and say why."
+  - key: applied
+    label: "Applied"
+    terminal: false
+    sla_days: 10
+    default_next_action: "Follow up with a human — recruiter, hiring manager, or a referral path."
+  - key: screen
+    label: "Recruiter screen"
+    terminal: false
+    sla_days: 7
+    default_next_action: "Send the thank-you + confirm next step and timeline."
+  - key: interviewing
+    label: "Interviewing"
+    terminal: false
+    sla_days: 7
+    default_next_action: "Prep the next round from the story bank; confirm logistics."
+  - key: onsite
+    label: "Final / onsite"
+    terminal: false
+    sla_days: 5
+    default_next_action: "Thank-you notes out within 24h; ask for a decision date."
+  - key: offer
+    label: "Offer"
+    terminal: false
+    sla_days: 3
+    default_next_action: "Read it fully before reacting. Compare against must-haves, then negotiate."
+  - key: closed
+    label: "Closed"
+    terminal: true
+    sla_days: null
+    default_next_action: null
+
+# Legal forward moves. Anything else is a data-entry mistake worth flagging.
+transitions:
+  researching: [applied, closed]
+  applied: [screen, closed]
+  screen: [interviewing, onsite, offer, closed]
+  interviewing: [onsite, offer, closed]
+  onsite: [offer, closed]
+  offer: [closed]
+  closed: []
+
+# Why something closed. Kept blunt on purpose — a rejection is an outcome, not a verdict.
+close_reasons:
+  - rejected            # they said no
+  - ghosted             # 30+ days of silence after a real touch
+  - withdrew            # you said no
+  - role_pulled         # req closed, hiring freeze, reorg
+  - accepted            # you took it
+  - declined_offer      # they said yes, you said no
+
+# A touch is any real contact. Used for the "is this stale?" math.
+touch_kinds: [applied, email, call, interview, referral, note, thank_you]
+
+# Silence after this many days with no touch = ghosted, automatically.
+ghost_after_days: 30
