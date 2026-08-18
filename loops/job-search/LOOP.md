@@ -170,3 +170,5 @@ answer "why did we bother with that one?" three weeks later.
 - `tools/import_resume.py` — .docx master resume → draft profile
 - `tools/build_room.py` — regenerates the room after any change
 - `data/` — her actual data. Gitignored. Never committed, never uploaded.
+- `LOOP.local.md` — if this file exists, it's her personalized copy of this one: read it
+  instead. Also gitignored.

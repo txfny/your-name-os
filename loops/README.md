@@ -59,6 +59,21 @@ are what make the thing trustworthy over months.
 **5. Start it empty.** No fake seed data, no demo person. A loop that starts empty and fills
 in as someone actually talks is a loop they'll believe.
 
+## Template vs. instance
+
+Everything committed here is the **template** — `{{FRIEND_NAME}}` placeholders, empty `data/`,
+no real person. A **person's instance** is two files that live only on their machine:
+
+| file | what it is |
+|---|---|
+| `<loop>/LOOP.local.md` | their copy of `LOOP.md` — their name, who they are, how they want to be talked to |
+| `<loop>/data/*.json` | their actual data |
+
+Both are gitignored. If the loop is set up for someone before they sit down (importing a
+resume, drafting their targets), hand them those files directly — a friend's name and history
+don't belong in a public repo, even a kind one. Claude reads `LOOP.local.md` when it exists
+and falls back to `LOOP.md` when it doesn't.
+
 ## The setup prompt to hand a friend
 
 > "This is a personal loop template. Set up the **job-search loop** for me — my name is

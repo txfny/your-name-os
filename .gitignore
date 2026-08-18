@@ -22,6 +22,7 @@ data/sessions/
 
 # Personal loop data — profiles, applications, stories (never committed)
 loops/*/data/*.json
+loops/*/LOOP.local.md
 loops/*/room/loop-data.js
 loops/*/engine/.venv/
 
