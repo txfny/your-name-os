@@ -4,11 +4,12 @@ This runs **entirely on your own computer**. No accounts to make, nothing to pay
 for, no logins except Claude itself. Most of this Claude does *for* you.
 
 ## The one-time part (≈10 min, do this once)
-1. **Install Claude Code** and sign in with your Claude account:
+1. **Install Claude Code** and sign in with your Claude account (same steps as the
+   README, option A). In Terminal:
    ```
-   npm install -g @anthropic-ai/claude-code
+   curl -fsSL https://claude.ai/install.sh | bash
    ```
-   (If you don't have `npm`/Node yet, install Node first: https://nodejs.org)
+   then type `claude` and sign in. No Claude account? The README's option B is free.
 2. Make sure you have **Python 3** (Macs usually do — check with `python3 --version`;
    if not: https://www.python.org/downloads/).
 

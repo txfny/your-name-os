@@ -14,10 +14,10 @@ conflict_resolution: lowest_signal_wins
 # by individual and fluctuates with stress, sleep, and training load.
 # Instead, use the individual's own rolling data.
 #
-# Cold start: Until 14+ days of data exist, use initial defaults derived from
-# the user's first week of readings. Current initial baseline (from Mar 5–14 data):
-#   HRV baseline: ~57 ms (range 53–66, SD ~4.5)
-#   RHR baseline: ~53 bpm
+# Cold start ("learning"): until your own history exists, HRV and RHR are logged
+# but don't move the tier. Sleep, symptoms, and how you feel carry the first week.
+#   HRV: rolling mean/SD once 7 of your mornings exist in the last 14 days
+#   RHR: 7-day average once 3 of your mornings exist in the last 7 days
 #
 # After 14 days: compute rolling 14-day mean and SD. Update automatically.
 # Periodically (every ~4 weeks): recalculate and store updated baseline.
@@ -25,15 +25,14 @@ conflict_resolution: lowest_signal_wins
 baseline_model:
   hrv:
     method: rolling_14day_mean_sd
-    cold_start_mean: 57
-    cold_start_sd: 4.5
+    cold_start: learning  # no borrowed numbers; HRV doesn't move the tier until 7 of your own mornings exist
     update_frequency: daily
     notes: >
       Use individual's own data, not population norms. HRV is highly individual.
       A reading that's LOW for one person may be HIGH for another.
   rhr:
     method: rolling_7day_mean
-    cold_start_mean: 53
+    cold_start: learning  # auto-computed from your logs; RHR doesn't move the tier until 3 mornings exist
     notes: >
       RHR delta (current vs 7-day avg) is already individualized. No change needed.
 

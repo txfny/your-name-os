@@ -23,7 +23,7 @@ from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from shared.weekly_template import get_session_type
-from shared.readiness import compute_readiness, compute_hrv_baseline
+from shared.readiness import compute_readiness, compute_hrv_baseline, compute_rhr_baseline
 from shared.ivg import run_ivg
 from shared.ovg import run_ovg
 from shared.working_weights import get_working_weights
@@ -54,7 +54,9 @@ def h_session_type(q, body):
 def h_readiness(q, body):
     snapshot = body
     target = date.fromisoformat(snapshot.get("date", _today()))
-    baseline = compute_hrv_baseline(_SESSIONS_DIR, target) if os.path.isdir(_SESSIONS_DIR) else None
+    baseline = compute_hrv_baseline(_SESSIONS_DIR, target)
+    if snapshot.get("rhr_7day_avg") is None:
+        snapshot["rhr_7day_avg"] = compute_rhr_baseline(_SESSIONS_DIR, target)
     return compute_readiness(snapshot, hrv_baseline=baseline)
 
 

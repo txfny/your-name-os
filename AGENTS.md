@@ -19,7 +19,7 @@ Start the engine first if needed: `bash azure-functions/start-coach.sh &` then p
 
 | Endpoint | Method | Input | Returns |
 |---|---|---|---|
-| `/session-type?date=YYYY-MM-DD` | GET | date param | Day name, session type, focus, location, with_bf |
+| `/session-type?date=YYYY-MM-DD` | GET | date param | Day name, session type, focus, location, with_partner |
 | `/readiness` | POST | `{ hrv_ms, rhr_bpm, rhr_7day_avg, sleep_hours, energy, symptom_load, dietary_context? }` | Tier (LOW/MODERATE/HIGH), signals, reasoning, volume_adjustment, rpe_cap. Uses rolling 14-day HRV baseline. `dietary_context` is optional — never ask about it or use it to surveil food (see prime directive). |
 | `/ivg?date=YYYY-MM-DD` | GET | date param | Gap check: status (clear/gaps_found), list of missing days |
 | `/working-weights` | GET | none | Latest working weight per exercise from Supabase |

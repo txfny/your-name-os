@@ -40,7 +40,7 @@ Two Claudes in the same repo gave different session types for the same day (one 
 **Fix:** Code returns session type from weekly template. Not Claude.
 ```
 GET /api/session-type?date=2026-03-26
-→ { "day": "Thursday", "type": "strength_full_body + core", "with_bf": true }
+→ { "day": "Thursday", "type": "strength_full_body + core", "with_partner": true }
 ```
 Claude receives this as input. Cannot override it.
 

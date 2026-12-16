@@ -16,7 +16,7 @@
 # every weight with her (see CLAUDE.md: anything not in working-weights.json
 # must be confirmed, not assumed).
 # Equipment: ask {{YOUR_NAME}} where she trains (home, campus/dorm, a gym) — don't
-# assume. The template references a home gym + Planet Fitness as an example.
+# assume. The template references a home setup + a commercial gym as an example.
 
 # ─── GLOBAL RULES ────────────────────────────────────────────────────────────
 
@@ -43,7 +43,7 @@ weekly_template:
     tuesday:
       type: strength
       focus: "Upper body + accessories"
-      location: planet_fitness
+      location: gym
       priority_note: >
         Tuesday is the ONLY day with cables, barbells, lat pulldown, and
         full dumbbell rack. Prioritize exercises that need this equipment
@@ -108,7 +108,7 @@ exercises:
 
   romanian_deadlift:
     target: hamstrings, glutes, lower back
-    equipment: [home_dumbbells, planet_fitness_dumbbells]
+    equipment: [home_dumbbells, gym_dumbbells]
     current_load: "25 lbs each hand"
     rep_range: 8–12
     sets: 3
@@ -116,7 +116,7 @@ exercises:
     sequence_priority: 2  # after squats (avoid pre-fatiguing lower back)
     substitutions:
       - "Single-leg RDL (bodyweight or light dumbbell) — if lower back is sore"
-      - "Good mornings with light barbell (Planet Fitness) — barbell hinge alternative"
+      - "Good mornings with light barbell (gym) — barbell hinge alternative"
     notes: >
       Key hamstring builder. Sequence AFTER squats to avoid pre-fatiguing
       the lower back before a squat pattern needs it for stability.
@@ -132,22 +132,22 @@ exercises:
     substitutions:
       - "Glute bridge with dumbbell on hips — if bench not available"
       - "Bulgarian split squat — if equipment is limited to bodyweight"
-      - "Cable pull-through (Planet Fitness) — glute-focused hinge"
+      - "Cable pull-through (gym) — glute-focused hinge"
     notes: >
       Dumbbell floor/bench setup at home. Smith machine ruled out.
-      At Planet Fitness, cable pull-through is a good alternative.
+      At the gym, cable pull-through is a good alternative.
 
   goblet_squat:
     target: quads, glutes, core
-    equipment: [home_dumbbells, planet_fitness_dumbbells]
+    equipment: [home_dumbbells, gym_dumbbells]
     current_load: "25 lb dumbbell"
     rep_range: 10–12
     sets: 3
     increment: "5 lbs"
     sequence_priority: 1  # compound movement, do first
     substitutions:
-      - "Barbell back squat (Planet Fitness) — when ready for heavier loading"
-      - "Smith machine squat (Planet Fitness) — if barbell form not yet solid"
+      - "Barbell back squat (gym) — when ready for heavier loading"
+      - "Smith machine squat (gym) — if barbell form not yet solid"
       - "Bodyweight squat to box — deload substitute"
     notes: >
       Primary squat pattern. Sequence FIRST in lower body sessions.
@@ -156,26 +156,23 @@ exercises:
 
   leg_curl:
     target: hamstrings (isolation)
-    equipment: [planet_fitness_machine]
-    current_load: "50 lb (PF seated machine, as_of 2026-06-09)"
+    equipment: [gym_machine]
+    current_load: "TBD — assess on first session (seated machine)"
     rep_range: 10–15
     sets: 3
     increment: "5 lbs"
     sequence_priority: 4
     substitutions: []
-    location: planet_fitness_only
+    location: gym_only
     notes: >
-      PLANET FITNESS ONLY. 6/23/26: home lying leg curl abandoned — she
-      dislikes the setup (lying flat, awkward) and won't do it. Slider and
-      Nordic home subs were both declined (no ankle weight, doesn't want to
-      hold a dumbbell, too much setup). On HOME lower days do NOT prescribe
-      leg curl or any hamstring-isolation sub — the hamstring/posterior
-      chain is covered by hip thrust + squats. Use the seated machine (50 lb)
-      only on Planet Fitness Tuesdays.
+      GYM ONLY (needs the seated machine). On HOME lower days, the
+      hamstring/posterior chain is covered by hip thrust + squats; ask before
+      adding a home hamstring-isolation sub, since setups like sliders or
+      lying curls are a personal-preference call.
 
   sumo_squat:
     target: inner thighs (adductors), glutes, quads
-    equipment: [home_dumbbells, planet_fitness_dumbbells]
+    equipment: [home_dumbbells, gym_dumbbells]
     current_load: "25 lb dumbbell (held at center)"
     rep_range: 10–12
     sets: 3
@@ -183,9 +180,9 @@ exercises:
     sequence_priority: 2
     substitutions:
       - "Wide-stance goblet squat — same movement, different cue"
-      - "Cable sumo squat (Planet Fitness)"
+      - "Cable sumo squat (gym)"
     notes: >
-      NEW EXERCISE. Targets inner thigh area specifically. Wide stance,
+      Targets inner thigh area specifically. Wide stance,
       toes pointed out 30–45 degrees. Focus on adductor stretch at the
       bottom of the movement.
 
@@ -201,7 +198,7 @@ exercises:
     sequence_priority: 1  # compound, do first
     substitutions:
       - "Dumbbell shoulder press (10–15 lbs each) — smaller increments possible"
-      - "Machine shoulder press (Planet Fitness)"
+      - "Machine shoulder press (gym)"
     notes: >
       Confirmed: 20 lb fixed barbell, no plates. Failed +5 and +2.5 on
       Mar 10. Hold at 20 lbs until 3×10 at RPE ≤ 7. Consider switching
@@ -209,20 +206,20 @@ exercises:
 
   dumbbell_row:
     target: back, biceps
-    equipment: [home_dumbbells, planet_fitness_dumbbells]
+    equipment: [home_dumbbells, gym_dumbbells]
     current_load: "20 lbs each side"
     rep_range: 10–12
     sets: 3
     increment: "5 lbs"
     sequence_priority: 2
     substitutions:
-      - "Cable row (Planet Fitness) — better loading options"
+      - "Cable row (gym) — better loading options"
       - "Inverted row (pull-up bar at home, feet on floor) — bodyweight alternative"
     notes: "Unilateral. Progress each side independently if asymmetry develops."
 
   lat_pulldown:
     target: back (lats), biceps
-    equipment: [planet_fitness_cable]
+    equipment: [gym_cable]
     current_load: "60 lbs"
     rep_range: 10–12
     sets: 3
@@ -232,13 +229,13 @@ exercises:
       - "Pull-up negatives (home — jump to top, lower slowly for 3–5 sec)"
       - "Resistance band lat pulldown (home — band over pull-up bar)"
     notes: >
-      Planet Fitness ONLY. This exercise must be prioritized early in the
+      GYM ONLY. This exercise must be prioritized early in the
       Tuesday session — it was cut to 1 set on Mar 13. Schedule it as
       the first or second exercise on Tuesdays. Full 3 sets non-negotiable.
 
   tricep_dip:
     target: triceps (back of arm)
-    equipment: [home_bench_or_chair, planet_fitness_dip_station]
+    equipment: [home_bench_or_chair, gym_dip_station]
     current_load: "bodyweight"
     rep_range: 8–12
     sets: 3
@@ -260,15 +257,15 @@ exercises:
     increment: "2.5–5 lbs"
     sequence_priority: 4
     substitutions:
-      - "Cable tricep pushdown (Planet Fitness) — better isolation"
-      - "Skull crushers with light barbell (Planet Fitness)"
+      - "Cable tricep pushdown (gym) — better isolation"
+      - "Skull crushers with light barbell (gym)"
     notes: >
       Isolation for the long head of the tricep — rounds out pressing
       strength. Two-hand grip on one dumbbell, extend overhead.
 
   cable_pushdown:
     target: triceps
-    equipment: [planet_fitness_cable]
+    equipment: [gym_cable]
     current_load: "TBD — assess on first session"
     rep_range: 12–15
     sets: 3
@@ -277,7 +274,7 @@ exercises:
     substitutions:
       - "Resistance band pushdown (home — band over pull-up bar)"
     notes: >
-      NEW EXERCISE. Planet Fitness Tuesdays. Pair with lat pulldown
+      Gym days. Pair with lat pulldown
       for an efficient superset if time is tight.
 
   # ── CORE (trunk strength + stability) ─────────────────────────────────────
@@ -291,7 +288,7 @@ exercises:
     increment: "add reps → add ankle weights → add dumbbell between feet"
     sequence_priority: 1
     substitutions:
-      - "Captain's chair leg raise (Planet Fitness)"
+      - "Captain's chair leg raise (gym)"
       - "Lying leg raise (floor — if pull-up bar unavailable)"
     notes: >
       Strong lower-ab and hip-flexor builder. For real strength gains it
@@ -349,7 +346,7 @@ exercises:
 
   cable_crunch:
     target: upper abs (rectus abdominis)
-    equipment: [planet_fitness_cable]
+    equipment: [gym_cable]
     current_load: "TBD — assess on first session"
     rep_range: 12–15
     sets: 3
@@ -358,13 +355,13 @@ exercises:
     substitutions:
       - "Weighted crunch with dumbbell on chest (home)"
     notes: >
-      Planet Fitness Tuesdays. Loaded ab work builds real trunk strength —
+      gym days. Loaded ab work builds real trunk strength —
       bodyweight core alone caps out fast. Cable crunches are the most
       direct way to add load to the abs.
 
   pallof_press:
     target: anti-rotation core stability, obliques
-    equipment: [planet_fitness_cable]
+    equipment: [gym_cable]
     current_load: "TBD — light, 10–15 lbs"
     rep_range: 10 each side
     sets: 3
@@ -373,7 +370,7 @@ exercises:
     substitutions:
       - "Resistance band pallof press (home — band anchored to pull-up bar post)"
     notes: >
-      NEW EXERCISE. Anti-rotation work builds the deep core stability
+      Anti-rotation work builds the deep core stability
       that creates a tight, defined midsection. Light weight, focus on
       bracing and controlling the rotation.
 
@@ -420,7 +417,7 @@ sequencing:
     - "Compound movements first (squats, deadlifts, presses, rows)"
     - "Isolation exercises after compounds (curls, extensions, lateral raises)"
     - "Core at the END of the session (core fatigue before compounds = injury risk)"
-    - "On Planet Fitness Tuesdays: equipment-exclusive exercises FIRST (lat pulldown, cables)"
+    - "On gym days: equipment-exclusive exercises FIRST (lat pulldown, cables)"
     - "Never sequence RDL immediately before goblet squat (lower back pre-fatigue)"
     - "Supersets are fine for accessories but not for heavy compounds"
   example_lower_day: "Goblet squat → Sumo squat → RDL → Hip thrust → Core circuit"
@@ -460,7 +457,7 @@ deload:
 
 equipment_days:
   tuesday:
-    location: Planet Fitness
+    location: gym
     available: [smith_machine, cables, barbells, full_dumbbell_rack, lat_pulldown, machines, leg_curl]
     must_do: [lat_pulldown, cable_pushdown_or_cable_crunch]
     preferred_focus: >

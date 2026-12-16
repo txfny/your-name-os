@@ -42,7 +42,7 @@ def main():
     snapshot = {
         'hrv_ms': args.hrv,
         'rhr_bpm': args.rhr,
-        'rhr_7day_avg': args.rhr7 or args.rhr,
+        'rhr_7day_avg': args.rhr7 or readiness.compute_rhr_baseline(sessions_dir, today),
         'sleep_hours': args.sleep,
         'energy': args.energy,
         'symptom_load': args.symptoms,

@@ -71,7 +71,7 @@ Follow the sequencing rules from `rules/progression.yaml`:
 1. **Compound movements first** (squat, hinge, press, row)
 2. **Isolation after compounds** (curls, extensions, raises)
 3. **Core at the END** (core fatigue before compounds = injury risk)
-4. **On Planet Fitness Tuesdays:** equipment-exclusive exercises FIRST (lat pulldown, cables)
+4. **On gym days:** equipment-exclusive exercises FIRST (lat pulldown, cables)
 5. **Never RDL immediately before goblet squat** (lower back pre-fatigue)
 
 Select exercises based on:

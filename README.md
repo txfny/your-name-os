@@ -73,14 +73,14 @@ no Claude account? run it on a free local model instead. (this is the path i set
    > "this is a personal coaching OS template. rename it after me — my name is **[YOUR NAME]** — and walk me through filling in `CLAUDE.md` (who i am, how i like to be talked to) and `rules/` (my weekly training). fill in what you can and ask me the rest."
 4. that's it. it starts **empty on purpose** and fills in as you live and talk. be detailed when you talk to it — the more you tell it, the better it gets.
 
-## the ED-safe design (the part worth stealing even if you don't lift)
+## the ED-safe design (the part worth learning from even if you don't lift)
 this system is built ED-safe *first*: it never discusses food, calories, weight, measurements,
 or "toning," and never frames training as shrinking. not by a policy note — those fields were
 never built into the schema, so the coach literally cannot go there. if you're building any
 kind of wellness tool, that "remove the harmful lever from the architecture, don't just
 discourage it" idea is the one to take.
 
-## the principle worth stealing (for builders)
+## the principle worth learning from (for builders)
 **"claude owns reasoning, code owns data."** anything that has to be exact and fails silently
 when it's wrong goes in deterministic code; the model only owns judgment — reading the
 situation and adapting — and it has to show its reasoning. it's why this thing doesn't drift,
@@ -94,6 +94,7 @@ forget, or confidently hand you a number you never earned.
 | rules | YAML (`rules/`) |
 | room / dashboard | static HTML/JS (`my_room/`) — opens from the file, no server |
 | data | plain JSON in `data/` — never leaves your machine |
+| tests | `python3 -m pytest tests -q`: a brand-new user's first two weeks, plus a check that the template ships clean |
 
 See **[SETUP.md](SETUP.md)** to get running — it's quick, and fully local.
 

@@ -95,8 +95,8 @@
     },
     "equipment_available": {
       "type": "string",
-      "enum": ["home_gym", "planet_fitness", "bodyweight_only"],
-      "description": "Defaults to home_gym on non-Tuesday days, planet_fitness on Tuesdays."
+      "enum": ["home_gym", "gym", "bodyweight_only"],
+      "description": "Defaults to home_gym on non-Tuesday days, gym on Tuesdays."
     },
     "soreness": {
       "type": "object",

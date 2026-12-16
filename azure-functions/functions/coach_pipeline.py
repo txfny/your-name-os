@@ -18,7 +18,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from shared.weekly_template import get_session_type, resolve_session_type
-from shared.readiness import compute_readiness, compute_hrv_baseline
+from shared.readiness import compute_readiness, compute_hrv_baseline, compute_rhr_baseline
 from shared.ivg import run_ivg
 from shared.ovg import run_ovg
 from shared.working_weights import get_working_weights
@@ -80,6 +80,8 @@ def run_pre_session(target_date: date, snapshot: dict) -> dict:
 
     # Step 1.6: Compute rolling HRV baseline from session history
     hrv_baseline = compute_hrv_baseline(sessions_dir, target_date)
+    if snapshot.get("rhr_7day_avg") is None:
+        snapshot = {**snapshot, "rhr_7day_avg": compute_rhr_baseline(sessions_dir, target_date)}
 
     # Step 2: What's the readiness tier?
     readiness = compute_readiness(snapshot, previous_session_flags=previous_flags,

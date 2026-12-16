@@ -36,4 +36,4 @@ Using more AI to fix AI-dependency is a trap. This skill must be deliberately mi
 
 ## Status
 
-Paused 2026-04-22 to resume pipeline work (log Apr 20–21 sessions + today's snapshot). Return to this after.
+Design idea, not built yet. Pick it up whenever it sounds fun.

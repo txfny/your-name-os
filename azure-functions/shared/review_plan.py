@@ -278,7 +278,7 @@ def review_plan(
     Args:
         exercise_plan: output from /exercise-selection
         readiness_tier: "LOW", "MODERATE", or "HIGH"
-        location: "home_gym" or "planet_fitness"
+        location: "home_gym" or "gym"
         symptom_regions: list of standardized body region keys (e.g., ["abdomen", "lower_back"])
         working_weights: dict from /working-weights
         target_date: today's date for 48h lookback

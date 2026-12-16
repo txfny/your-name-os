@@ -10,21 +10,23 @@ import statistics
 from datetime import date, timedelta
 
 
-# Cold start baselines (used only when < 14 days of data exist)
-HRV_COLD_START_MEAN = 57.0
-HRV_COLD_START_SD = 4.5
-HRV_COLD_START_MIN_SD = 4.5  # floor so SD never collapses to near-zero
-RHR_BASELINE_MEAN = 53.0
+# Cold start: until YOUR OWN history exists, HRV and RHR do not move the tier.
+# Every body's normal is different (HRV 30 can be someone's great day), so the
+# system never compares a new user to anyone else's numbers. It learns yours:
+# HRV needs 7 logged mornings in the last 14 days, RHR needs 3 in the last 7.
+HRV_MIN_SAMPLES = 7
+HRV_MIN_SD = 4.5  # floor so SD never collapses to near-zero
+RHR_MIN_SAMPLES = 3
 
 
 def compute_hrv_baseline(sessions_dir: str, target_date: date, window_days: int = 14) -> dict:
     """
     Compute rolling HRV baseline from session history.
-    Returns { mean, sd, n, source } where source is 'rolling' or 'cold_start'.
+    Returns { mean, sd, n, source } where source is 'rolling' or 'learning' (mean/sd None until 7 of your own mornings).
     """
     hrv_values = []
     if not os.path.isdir(sessions_dir):
-        return {"mean": HRV_COLD_START_MEAN, "sd": HRV_COLD_START_SD, "n": 0, "source": "cold_start"}
+        return _learning(0)
     for days_back in range(1, window_days + 1):
         check_date = target_date - timedelta(days=days_back)
         pattern = os.path.join(sessions_dir, f"{check_date.isoformat()}*.json")
@@ -39,14 +41,37 @@ def compute_hrv_baseline(sessions_dir: str, target_date: date, window_days: int 
             except (json.JSONDecodeError, IOError):
                 continue
 
-    if len(hrv_values) >= 7:
+    if len(hrv_values) >= HRV_MIN_SAMPLES:
         mean = statistics.mean(hrv_values)
         sd = statistics.pstdev(hrv_values)
-        # Floor: SD can't go below cold start minimum to avoid over-sensitivity
-        sd = max(sd, HRV_COLD_START_MIN_SD)
+        # Floor: SD can't go below the minimum to avoid over-sensitivity
+        sd = max(sd, HRV_MIN_SD)
         return {"mean": round(mean, 1), "sd": round(sd, 1), "n": len(hrv_values), "source": "rolling"}
-    else:
-        return {"mean": HRV_COLD_START_MEAN, "sd": HRV_COLD_START_SD, "n": len(hrv_values), "source": "cold_start"}
+    return _learning(len(hrv_values))
+
+
+def _learning(n: int) -> dict:
+    return {"mean": None, "sd": None, "n": n, "source": "learning"}
+
+
+def compute_rhr_baseline(sessions_dir: str, target_date: date, window_days: int = 7):
+    """Average of YOUR logged morning RHR over the last 7 days, or None while learning."""
+    values = []
+    if not os.path.isdir(sessions_dir):
+        return None
+    for days_back in range(1, window_days + 1):
+        check_date = target_date - timedelta(days=days_back)
+        for f in _glob.glob(os.path.join(sessions_dir, f"{check_date.isoformat()}*.json")):
+            try:
+                with open(f) as fh:
+                    rhr = (json.load(fh).get("snapshot") or {}).get("rhr_bpm")
+                if rhr is not None:
+                    values.append(rhr)
+            except (json.JSONDecodeError, IOError):
+                continue
+    if len(values) >= RHR_MIN_SAMPLES:
+        return round(statistics.mean(values), 1)
+    return None
 
 
 def compute_readiness(snapshot: dict, previous_session_flags: list = None,
@@ -61,13 +86,17 @@ def compute_readiness(snapshot: dict, previous_session_flags: list = None,
 
     # --- HRV baseline ---
     if hrv_baseline is None:
-        hrv_baseline = {"mean": HRV_COLD_START_MEAN, "sd": HRV_COLD_START_SD, "n": 0, "source": "cold_start"}
+        hrv_baseline = _learning(0)
     hrv_mean = hrv_baseline["mean"]
     hrv_sd_val = hrv_baseline["sd"]
 
     # --- HRV signal ---
     hrv = snapshot.get("hrv_ms")
-    if hrv is not None:
+    if hrv is not None and hrv_baseline["source"] == "learning":
+        signals["hrv"] = {"tier": "HIGH", "value": hrv, "sd": None, "learning": True,
+                          "reason": f"HRV {hrv}ms logged. Still learning YOUR normal "
+                                    f"({hrv_baseline['n']}/{HRV_MIN_SAMPLES} mornings), so HRV doesn't move the tier yet"}
+    elif hrv is not None:
         hrv_sd = (hrv - hrv_mean) / hrv_sd_val
         baseline_label = f"baseline {hrv_mean}ms, SD {hrv_sd_val}, {hrv_baseline['source']} n={hrv_baseline['n']}"
         if hrv_sd < -1.5:
@@ -82,8 +111,12 @@ def compute_readiness(snapshot: dict, previous_session_flags: list = None,
 
     # --- RHR signal ---
     rhr = snapshot.get("rhr_bpm")
-    rhr_avg = snapshot.get("rhr_7day_avg", RHR_BASELINE_MEAN)
-    if rhr is not None:
+    rhr_avg = snapshot.get("rhr_7day_avg")
+    if rhr is not None and rhr_avg is None:
+        signals["rhr"] = {"tier": "HIGH", "value": rhr, "delta": None, "learning": True,
+                          "reason": f"RHR {rhr} logged. Still learning YOUR normal "
+                                    f"(needs {RHR_MIN_SAMPLES} mornings this week), so RHR doesn't move the tier yet"}
+    elif rhr is not None:
         rhr_delta = rhr - rhr_avg
         if rhr_delta > 8:
             signals["rhr"] = {"tier": "LOW", "value": rhr, "delta": rhr_delta,

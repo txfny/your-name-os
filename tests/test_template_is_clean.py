@@ -1,0 +1,36 @@
+"""The template ships empty. No one's personal history, dates, or gym brand."""
+import os
+import re
+
+import yaml
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TEXT_EXT = (".py", ".yaml", ".md", ".json", ".js", ".html", ".sh")
+
+
+def repo_files():
+    for dirpath, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in (".git", ".venv", "tests", "__pycache__")]
+        for f in files:
+            if f.endswith(TEXT_EXT):
+                yield os.path.join(dirpath, f)
+
+
+def test_no_brand_gym_names():
+    hits = [p for p in repo_files() if re.search(r"planet.fitness", open(p, encoding="utf-8").read(), re.I)]
+    assert not hits, hits
+
+
+def test_rules_have_no_dated_personal_notes():
+    for name in ("progression.yaml", "readiness.yaml"):
+        text = open(os.path.join(ROOT, "rules", name), encoding="utf-8").read()
+        assert not re.search(r"as_of \d{4}-\d{2}-\d{2}|\b\d{1,2}/\d{1,2}/\d{2}\b", text), name
+
+
+def test_rules_parse():
+    for name in ("progression.yaml", "readiness.yaml", "cycle-phase.yaml"):
+        yaml.safe_load(open(os.path.join(ROOT, "rules", name), encoding="utf-8"))
+
+
+def test_no_sessions_shipped():
+    assert not os.path.isdir(os.path.join(ROOT, "data", "sessions")) or not os.listdir(os.path.join(ROOT, "data", "sessions"))

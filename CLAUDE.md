@@ -100,7 +100,7 @@ the source of truth.
 
 | Endpoint | Method | Input | Returns |
 |---|---|---|---|
-| `/session-type?date=YYYY-MM-DD` | GET | date param | Day name, session type, focus, location, with_bf |
+| `/session-type?date=YYYY-MM-DD` | GET | date param | Day name, session type, focus, location, with_partner |
 | `/readiness` | POST | `{ hrv_ms, rhr_bpm, rhr_7day_avg, sleep_hours, energy, symptom_load, dietary_context? }` | Tier (LOW/MODERATE/HIGH), signals, reasoning, volume_adjustment, rpe_cap. Uses rolling 14-day HRV baseline. `dietary_context` is optional and only relevant if {{YOUR_NAME}} herself mentions a temporary, doctor- or faith-driven eating change — do NOT ask about it or use it to surveil food (see prime directive). |
 | `/ivg?date=YYYY-MM-DD` | GET | date param | Gap check: status (clear/gaps_found), list of missing days |
 | `/working-weights` | GET | none | Reads `data/working-weights.json` (the local source of truth). Equivalent to reading the file directly — either is fine. Empty on a fresh start (no logged weights yet). |

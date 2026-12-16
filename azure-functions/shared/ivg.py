@@ -1,10 +1,11 @@
 """
 Input Validation Gate — checks data completeness before starting a new session.
-Queries Supabase first, then falls back to local session backups if Supabase is
-unavailable.
+Fully local by default (data/sessions/). Queries Supabase only if SUPABASE_URL is
+set. Days before your first-ever log are never gaps.
 """
 
 import os
+import glob as _glob
 from datetime import date, timedelta
 from typing import Optional, Tuple
 from .supabase_client import get_client
@@ -105,20 +106,27 @@ def _run_ivg_local(target_date: date, sessions_dir: str, error: Optional[str] = 
     if week_start is None or week_end is None:
         return _build_result(target_date, set(), "local_files", error)
 
-    if not os.path.isdir(sessions_dir):
-        return {
-            "status": "gaps_found",
-            "gaps": [{
-                "date": week_start.isoformat(),
-                "day": DAY_NAMES[week_start.weekday()],
-                "issue": "ivg_source_unavailable",
-            }],
-            "summary": "IVG could not query Supabase and local session backups were not found.",
-            "source": "unavailable",
-            "source_error": error,
-        }
+    existing = sorted(_glob.glob(os.path.join(sessions_dir, "*-session.json"))) if os.path.isdir(sessions_dir) else []
+    if not existing:
+        # Brand-new install: nothing to be missing yet.
+        return {"status": "clear", "gaps": [],
+                "summary": "No sessions logged yet. Day one, nothing missing.",
+                "source": "local_files"}
 
+    # Days before your very first log aren't gaps; you just hadn't started.
+    first_logged = date.fromisoformat(os.path.basename(existing[0])[:10])
+    week_start = max(week_start, first_logged)
+    if week_start > week_end:
+        return {"status": "clear", "gaps": [],
+                "summary": "Nothing to check yet: you started this week.",
+                "source": "local_files"}
+
+    # Pre-start days count as "not a gap" (_build_result re-walks from Monday).
     logged_dates = set()
+    d = get_week_start(target_date)
+    while d < week_start:
+        logged_dates.add(d.isoformat())
+        d += timedelta(days=1)
     current = week_start
     while current <= week_end:
         day_str = current.isoformat()
@@ -135,6 +143,9 @@ def run_ivg(target_date: date, sessions_dir: Optional[str] = None) -> dict:
     Returns: { status: "clear" | "gaps_found", gaps: [...], summary: str }
     """
     sessions_dir = sessions_dir or _get_default_sessions_dir()
+    if not os.environ.get("SUPABASE_URL"):
+        # Default: fully local. Supabase is an optional mirror, not a dependency.
+        return _run_ivg_local(target_date, sessions_dir)
     try:
         return _run_ivg_supabase(target_date)
     except Exception as exc:

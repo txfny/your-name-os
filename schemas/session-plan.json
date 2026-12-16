@@ -51,7 +51,7 @@
     },
     "location": {
       "type": "string",
-      "enum": ["home_gym", "planet_fitness"]
+      "enum": ["home_gym", "gym"]
     },
     "warmup": {
       "type": "string",
