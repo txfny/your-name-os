@@ -48,3 +48,12 @@ def test_template_speaks_to_anyone():
             if re.search(r"\b(she|her|hers|herself|she's|she'll)\b|\bgirl(s|ies)?\b|sophomore|semester", line, re.I):
                 hits.append(f"{os.path.relpath(p, ROOT)}:{n}")
     assert not hits, hits
+
+
+def test_ships_with_empty_working_weights_and_room():
+    """The template starts empty on purpose. No one's logged weights or room data."""
+    import json
+    ww = json.load(open(os.path.join(ROOT, "data", "working-weights.json"), encoding="utf-8"))
+    assert not ww.get("weights"), ww
+    room = open(os.path.join(ROOT, "my_room", "room-data.js"), encoding="utf-8").read()
+    assert "window.roomData = {};" in room, "room-data.js isn't the empty starter"
