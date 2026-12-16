@@ -99,8 +99,25 @@ def h_save_snapshot(q, body):
     return save_snapshot(body)
 
 
+def _rebuild_room() -> bool:
+    """Refresh working weights + the room right after a save, so it never depends
+    on the AI remembering a second command (a reminder is not a control)."""
+    import subprocess
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    try:
+        r = subprocess.run([sys.executable, os.path.join(root, "my_room", "build_room.py")],
+                           cwd=root, capture_output=True, text=True, timeout=60)
+        return r.returncode == 0
+    except Exception:
+        return False
+
+
 def h_save_session(q, body):
-    return save_session_log(body)
+    result = save_session_log(body)
+    if result.get("saved"):
+        result["room_rebuilt"] = _rebuild_room()
+        result.pop("reminder", None)
+    return result
 
 
 def h_pre_session(q, body):
@@ -130,7 +147,9 @@ def h_trend_digest(q, body):
 
 
 def h_post_session(q, body):
-    return run_post_session(body["session_data"], date.fromisoformat(body["date"]))
+    result = run_post_session(body["session_data"], date.fromisoformat(body["date"]))
+    result["room_rebuilt"] = _rebuild_room()
+    return result
 
 
 def h_health(q, body):

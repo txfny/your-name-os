@@ -74,6 +74,24 @@ def compute_rhr_baseline(sessions_dir: str, target_date: date, window_days: int 
     return None
 
 
+_NUMERIC_FIELDS = ("hrv_ms", "rhr_bpm", "rhr_7day_avg", "sleep_hours", "energy", "symptom_load")
+
+
+def _clean_numbers(snapshot: dict) -> dict:
+    """People type '45ms', '7.5 hrs', '60 bpm'. Read the number; drop what has none."""
+    import re
+    out = dict(snapshot)
+    for k in _NUMERIC_FIELDS:
+        v = out.get(k)
+        if isinstance(v, str):
+            m = re.search(r"-?\d+(?:\.\d+)?", v)
+            if m:
+                out[k] = float(m.group()) if "." in m.group() else int(m.group())
+            else:
+                out.pop(k)
+    return out
+
+
 def compute_readiness(snapshot: dict, previous_session_flags: list = None,
                       hrv_baseline: dict = None) -> dict:
     """
@@ -83,6 +101,7 @@ def compute_readiness(snapshot: dict, previous_session_flags: list = None,
     Conflict resolution: lowest signal wins.
     """
     signals = {}
+    snapshot = _clean_numbers(snapshot)
 
     # --- HRV baseline ---
     if hrv_baseline is None:

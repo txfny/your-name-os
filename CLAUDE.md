@@ -185,7 +185,7 @@ After each of these steps, emit one entry:
 
 - NEVER skip step 1. The session type is determined by code, not by you.
 - NEVER prescribe a weight without reading `data/working-weights.json` first (the local source of truth, derived from session logs). If an exercise isn't in the file, it has no logged progression yet — the `rules/progression.yaml` value is a PLACEHOLDER only; start conservative and confirm with {{YOUR_NAME}} rather than assuming. (This file starts empty for {{YOUR_NAME}}.)
-- `data/working-weights.json` is regenerated automatically by `my_room/build_room.py`, which runs as part of post-session logging. After every `/save-session`, run `python3 my_room/build_room.py` so the source of truth (and the room) stay current.
+- `data/working-weights.json` is regenerated automatically by `my_room/build_room.py`, which runs as part of post-session logging. `/save-session` runs it for you and returns `room_rebuilt: true`; only run `python3 my_room/build_room.py` by hand if that comes back false.
 - NEVER pick exercises without calling /exercise-selection first (strength days).
 - NEVER present a session plan without calling /review-plan first (strength days). Map user symptoms to region keys: abdomen, lower_back, knee, shoulder, wrist, neck, hip, ankle, chest, upper_back.
 - NEVER log a session without first collecting post-workout metrics (energy, Apple Health, HRR, how they feel).

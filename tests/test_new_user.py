@@ -99,3 +99,19 @@ def test_a_missed_day_after_you_started_is_still_a_gap(tmp_path):
     r = run_ivg(TODAY, sd)
     assert r["status"] == "gaps_found"
     assert [g["day"] for g in r["gaps"]] == ["Tuesday"]
+
+
+def test_typed_units_are_read_as_numbers(tmp_path):
+    sd = str(tmp_path / "sessions")
+    for i in range(1, 8):
+        log(sd, TODAY - timedelta(days=i), hrv=30, rhr=66)
+    base = compute_hrv_baseline(sd, TODAY)
+    r = compute_readiness({"hrv_ms": "29ms", "rhr_bpm": "66 bpm", "rhr_7day_avg": 66,
+                           "sleep_hours": "7.5 hrs", "symptom_load": 0}, hrv_baseline=base)
+    assert r["signals"]["hrv"]["value"] == 29 and r["signals"]["sleep"]["value"] == 7.5
+    assert r["tier"] == "HIGH", r["reasoning"]
+
+
+def test_nonsense_text_is_ignored_not_crashed():
+    r = compute_readiness({"hrv_ms": "idk", "sleep_hours": 8, "symptom_load": 0})
+    assert "hrv" not in r["signals"] and r["tier"] == "HIGH"
