@@ -127,7 +127,7 @@
     "breath_location": {
       "type": "string",
       "enum": ["chest", "mixed", "belly"],
-      "description": "Where the breath naturally sits when first noticed in the morning, BEFORE consciously trying to deepen it. chest = shallow/high, accessory muscles dominant; mixed = some belly engagement but not full; belly = diaphragmatic, relaxed. Tracks default nervous-system state over time. No baseline is assumed — {{YOUR_NAME}}'s pattern is discovered from her own readings. Watch for shifts toward 'mixed' or 'belly' as a signal of nervous-system regulation improving."
+      "description": "Where the breath naturally sits when first noticed in the morning, BEFORE consciously trying to deepen it. chest = shallow/high, accessory muscles dominant; mixed = some belly engagement but not full; belly = diaphragmatic, relaxed. Tracks default nervous-system state over time. No baseline is assumed — {{YOUR_NAME}}'s pattern is discovered from their own readings. Watch for shifts toward 'mixed' or 'belly' as a signal of nervous-system regulation improving."
     },
     "notes": {
       "type": "string",

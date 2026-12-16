@@ -34,3 +34,17 @@ def test_rules_parse():
 
 def test_no_sessions_shipped():
     assert not os.path.isdir(os.path.join(ROOT, "data", "sessions")) or not os.listdir(os.path.join(ROOT, "data", "sessions"))
+
+
+def test_template_speaks_to_anyone():
+    """No gendered pronouns for the user and no student-only framing. The one
+    allowed 'her' is the credit line about who built the original."""
+    allowed = ("tiffany built her version", "not hers, not a copy", "himself|themselves")
+    hits = []
+    for p in repo_files():
+        for n, line in enumerate(open(p, encoding="utf-8"), 1):
+            if any(a in line for a in allowed):
+                continue
+            if re.search(r"\b(she|her|hers|herself|she's|she'll)\b|\bgirl(s|ies)?\b|sophomore|semester", line, re.I):
+                hits.append(f"{os.path.relpath(p, ROOT)}:{n}")
+    assert not hits, hits

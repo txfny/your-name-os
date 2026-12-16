@@ -1,21 +1,21 @@
 # Progression Rules — {{YOUR_NAME}} OS (Strength + Feeling-Good Focus)
 #
 # Goal: get STRONGER, feel capable and energized, build a body that does
-# what she wants it to. The aim is strength, ability, and feeling good in
-# her body — NOT leanness, body-comp, scale numbers, or aesthetics.
+# what they want it to. The aim is strength, ability, and feeling good in
+# their body — NOT leanness, body-comp, scale numbers, or aesthetics.
 # This is an ED-aware system (see CLAUDE.md prime directive): we never
-# frame training as a way to shrink, "tone," or change how she looks.
+# frame training as a way to shrink, "tone," or change how they look.
 # Progress = lifting more, moving better, showing up, feeling alive.
 #
 # Training style: circuit (back-to-back rounds, 60-90s rest between) —
 # chosen for enjoyment and adherence, not for any look.
 #
-# User: stats are NOT assumed. {{YOUR_NAME}} sets her own starting point with her
+# User: stats are NOT assumed. {{YOUR_NAME}} sets their own starting point with their
 # coach (Claude). All `current_load` values below are TEMPLATE PLACEHOLDERS
 # only — {{YOUR_NAME}} has no logged history yet, so start conservative and confirm
-# every weight with her (see CLAUDE.md: anything not in working-weights.json
+# every weight with them (see CLAUDE.md: anything not in working-weights.json
 # must be confirmed, not assumed).
-# Equipment: ask {{YOUR_NAME}} where she trains (home, campus/dorm, a gym) — don't
+# Equipment: ask {{YOUR_NAME}} where they train (home, a gym, a dorm, a hotel) — don't
 # assume. The template references a home setup + a commercial gym as an example.
 
 # ─── GLOBAL RULES ────────────────────────────────────────────────────────────
@@ -85,7 +85,7 @@ strength:
   rep_range: 8–12
   description: >
     Increase reps first within the 8–12 range. Once 12 reps are hit on all
-    sets with RPE ≤ 7, increase load and reset reps to 8. This is how she
+    sets with RPE ≤ 7, increase load and reset reps to 8. This is how they
     gets measurably stronger over time — the whole point is capability.
   rpe_rules:
     - condition: all_prescribed_reps_completed AND rpe <= 7
@@ -380,7 +380,7 @@ cardio:
   role: supplemental
   description: >
     Cardio supports heart health, energy, and mood — it is NOT for burning
-    off food or changing how she looks. Strength is the main event.
+    off food or changing how they look. Strength is the main event.
     Cardio is mood-based: pick running or elliptical based on how you feel.
 
   running:

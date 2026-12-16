@@ -10,7 +10,7 @@ conflict_resolution: lowest_signal_wins
 
 # ─── BASELINE MODEL ──────────────────────────────────────────────────────────
 #
-# Fixed HRV thresholds (35/55ms) are invalid for female athletes — HRV varies
+# Fixed HRV thresholds (35/55ms) don't work for anyone — HRV varies
 # by individual and fluctuates with stress, sleep, and training load.
 # Instead, use the individual's own rolling data.
 #

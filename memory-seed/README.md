@@ -8,4 +8,4 @@ To install on a new machine, copy the `.md` files (including `MEMORY.md`) into:
 `~/.claude/projects/<your-project-path-slug>/memory/`
 
 (The slug is your repo's absolute path with `/` replaced by `-`, e.g.
-`-Users-{{YOUR_NAME}}-your-name-os`.) After that, the memory grows on its own as she uses it.
+`-Users-{{YOUR_NAME}}-your-name-os`.) After that, the memory grows on its own as they use it.

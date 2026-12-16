@@ -44,4 +44,4 @@ Compose this prompt to yourself (no tool call needed — it's an internal pass):
 
 ## Why this exists
 
-Until now, the planner was single-shot: data → reasoning → card → user. The card was sometimes drifting from the readiness reasoning that produced it (e.g., "we should reduce volume on low sleep" → plan keeps full volume because {{YOUR_NAME}} pushed back). The self-review catches that gap before it reaches her, so the drift becomes a visible decision rather than a silent one.
+Until now, the planner was single-shot: data → reasoning → card → user. The card was sometimes drifting from the readiness reasoning that produced it (e.g., "we should reduce volume on low sleep" → plan keeps full volume because {{YOUR_NAME}} pushed back). The self-review catches that gap before it reaches them, so the drift becomes a visible decision rather than a silent one.

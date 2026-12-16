@@ -1,7 +1,7 @@
 # Hormonal / Cycle Context — DORMANT BY DEFAULT
 #
 # {{YOUR_NAME}} OS does NOT track menstrual-cycle, pill, or hormonal data unless {{YOUR_NAME}}
-# explicitly asks for it. We never assume she's on any medication or at any
+# explicitly asks for it. We never assume they're on any medication or at any
 # phase, and we never ask about it as part of the daily snapshot.
 #
 # Rationale: this is an ED-prevention system (see CLAUDE.md prime directive).
@@ -12,10 +12,10 @@
 mode: dormant
 tracked_by_default: false
 
-# If — and only if — {{YOUR_NAME}} later says she wants cycle-aware context (e.g. she
-# finds it genuinely helpful), revisit this file with her. Until then:
+# If — and only if — {{YOUR_NAME}} later says they want cycle-aware context (e.g. they
+# find it genuinely helpful), revisit this file with them. Until then:
 intensity_ceiling: null   # readiness tier decides everything
 notes: >
   No phase-based modification. No pill/flow tracking. If {{YOUR_NAME}} raises something
-  cycle-related on her own, listen and, if it's medical, gently route her to her
+  cycle-related on their own, listen and, if it's medical, gently route them to their
   doctor — don't turn it into a daily tracked metric.

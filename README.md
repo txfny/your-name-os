@@ -1,6 +1,6 @@
 # your-name-os
 
-**a personal AI coach you actually trust — for your body, not against it.**
+**a personal AI coach you actually trust — for your body, not against it. for anyone, any gender.**
 
 ![the room — a cozy dashboard that starts empty and fills in as you use it](docs/room-preview.jpg)
 

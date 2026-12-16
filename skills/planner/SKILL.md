@@ -7,8 +7,8 @@
 ## PURPOSE
 
 Produce a concrete, executable workout plan. {{YOUR_NAME}}'s goal is to get stronger, feel
-capable, and feel good in her body — NOT leanness, body-comp, or aesthetics.
-Strength training is the priority; never frame a session around changing how she looks.
+capable, and feel good in their body — NOT leanness, body-comp, or aesthetics.
+Strength training is the priority; never frame a session around changing how they look.
 
 ---
 
@@ -29,7 +29,7 @@ Check the weekly template in `rules/progression.yaml`:
 - Is this a deload week (every 4th week)?
 - Has the auto-deload triggered (2 consecutive RPE ≥ 9)?
 
-The user can override the weekly template — if she wants to run instead of lift, that's fine. Log it.
+The user can override the weekly template — if they want to run instead of lift, that's fine. Log it.
 
 ---
 

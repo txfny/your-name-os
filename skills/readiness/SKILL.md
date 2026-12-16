@@ -37,7 +37,7 @@ Influential: `symptom_load`, `subjective_energy`.
 
 3. Apply conflict resolution: **lowest signal wins.**
 4. Subjective energy override: can downgrade (energy ≤ 3 with HIGH → MODERATE), never upgrade.
-5. **Dietary context:** `dietary_context` is optional and rarely used. Only if {{YOUR_NAME}} herself volunteers a temporary doctor- or faith-driven eating change, cap readiness at MODERATE (reduce volume, keep intensity) and say nothing about food. Never ask about it. No food/fasting/protein commentary — see CLAUDE.md prime directive.
+5. **Dietary context:** `dietary_context` is optional and rarely used. Only if {{YOUR_NAME}} themselves volunteers a temporary doctor- or faith-driven eating change, cap readiness at MODERATE (reduce volume, keep intensity) and say nothing about food. Never ask about it. No food/fasting/protein commentary — see CLAUDE.md prime directive.
 
 ---
 

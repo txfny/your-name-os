@@ -30,14 +30,14 @@ things move, things pop up, things respond to you. it's allowed to be magic.
 - **growth on display, never a wound on display.** the room surfaces the *arc and
   the receipts* — what you moved through, proof you're becoming — handled with care.
   the heavy stuff is never slapped on the wall raw.
-- **never a scale, never a body-audit.** this room reflects the girl becoming —
+- **never a scale, never a body-audit.** this room reflects you becoming —
   capable, alive, curious. it will never measure your body or your food. ever.
 - capability + aliveness + your actual voice reflected back.
 
 ## make it yours (some prompts)
 - what should the room *feel* like? (a color, a song, a vibe, a season)
 - what music sets your mood?
-- what do you want to learn this semester — and what's just-for-fun curiosity?
+- what do you want to learn right now — and what's just-for-fun curiosity?
 - what's on your "someday" list — little wants and big ones?
 - what do you want this room to say to you when you walk in tired?
 

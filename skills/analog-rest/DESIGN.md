@@ -14,9 +14,9 @@ Using more AI to fix AI-dependency is a trap. This skill must be deliberately mi
 
 ## Proposed shape (awaiting approval)
 
-- **Morning hook:** added to snapshot flow. One question: "What's one non-screen thing you'll do today?" She picks. No suggestions unless she asks.
+- **Morning hook:** added to snapshot flow. One question: "What's one non-screen thing you'll do today?" They pick. No suggestions unless they ask.
 - **Next-day check:** one question. "Did you do it?" yes/no/partial. No guilt, no streaks, no percentages.
-- **Hobby library:** small list saved to memory. Starter entries: coloring, embroidery. Add as she mentions others. Surfaced only when she asks for a suggestion.
+- **Hobby library:** small list saved to memory. Starter entries: coloring, embroidery. Add as they mention others. Surfaced only when they ask for a suggestion.
 - **Weekly signal:** if last 7 days are mostly "no," flag the pattern once. Not as failure — as observation. No scoring system.
 
 ## What this skill must NOT do
@@ -31,7 +31,7 @@ Using more AI to fix AI-dependency is a trap. This skill must be deliberately mi
 ## Open questions before building
 
 1. Is one-in / one-out the right scope, or too thin?
-2. Should starter hobbies (coloring, embroidery) be saved to memory as a list she owns, and extended as she mentions more?
+2. Should starter hobbies (coloring, embroidery) be saved to memory as a list they own, and extended as they mention more?
 3. Where does the morning question live — inside the existing snapshot skill, or as a standalone prompt?
 
 ## Status

@@ -133,7 +133,7 @@ _SENSITIVE = re.compile(
     r"compensat|trigger|munch|bloat|mirror|food|loop|purg|laxativ|undereat|"
     r"\bED\b|eating|disorder|\bfat\b|skinny|scale|\bcyst|\bGI\b|bladder|nausea|"
     r"rumination|"
-    r"weigh(?:ed|ing|s)?\s*(?:myself|herself|in\b|\d)|"  # body-weight, NOT 'top weight'
+    r"weigh(?:ed|ing|s)?\s*(?:myself|herself|himself|themselves|in\b|\d)|"  # body-weight, NOT 'top weight'
     r"broke(?:n)?\s+(?:my\s+)?(?:body|me)\b|broken body",  # 'broke my body', NOT 'broken set'
     re.I,
 )
