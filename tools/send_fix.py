@@ -195,7 +195,8 @@ def main():
             print("\n--- diff ---\n" + patch)
             return 0
 
-        if not shutil.which("gh") or subprocess.run(["gh", "auth", "status"], capture_output=True).returncode != 0:
+        # Ask GitHub who's logged in. (`gh auth status` fails if ANY saved account is stale.)
+        if not shutil.which("gh") or subprocess.run(["gh", "api", "user"], capture_output=True).returncode != 0:
             print("No GitHub CLI login here, so open this link to send it as an issue:\n" + issue_url(a.title, body, patch))
             return 0
         branch = "fix/" + re.sub(r"[^a-z0-9]+", "-", a.title.lower()).strip("-")[:50]
