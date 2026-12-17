@@ -41,7 +41,11 @@ def test_template_speaks_to_anyone():
     allowed 'her' is the credit line about who built the original."""
     allowed = ("tiffany built her version", "not hers, not a copy", "himself|themselves")
     hits = []
+    # the product site tells the builder's own story and examples (maya, dev), so it's exempt
+    site = {os.path.join(ROOT, "docs", "index.html"), os.path.join(ROOT, "docs", "site-body.html")}
     for p in repo_files():
+        if p in site:
+            continue
         for n, line in enumerate(open(p, encoding="utf-8"), 1):
             if any(a in line for a in allowed):
                 continue

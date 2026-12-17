@@ -1,0 +1,477 @@
+<title>your-name-os</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A personal AI coach that's kind to your body by design, learns your normal, and learns from its mistakes. Free, local, yours.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap">
+<style>
+/* layout: one narrow notebook column on dotted paper; the hero is a window, each feature is a card you can touch */
+:root{
+  --paper:#F2EADB; --paper-2:#F8F1E4; --paper-3:#EADFC9;
+  --ink:#4A4136; --ink-soft:#6E6354; --ink-faint:#A4977F;
+  --line:rgba(74,65,54,.30); --line-soft:rgba(74,65,54,.15);
+  --honey:#E7BE76; --sage:#9CAE86; --sage-soft:#C9D6B8;
+  --blush:#D69E8E; --blush-soft:#EBD0C7; --dusk:#C7B2CE; --skyblue:#AEC8CC; --win-sky:#CBDDDA;
+  --bad:#C0705E;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#2A2520; --paper-2:#332D27; --paper-3:#3D362E;
+  --ink:#EFE6D6; --ink-soft:#CFC3AF; --ink-faint:#9A8E7A;
+  --line:rgba(239,230,214,.30); --line-soft:rgba(239,230,214,.14);
+  --honey:#D9AE62; --sage:#A9BC93; --sage-soft:#4F5C44;
+  --blush:#D9A393; --blush-soft:#5C4640; --dusk:#8F7A98; --skyblue:#5F7D82; --win-sky:#3F5452;
+  --bad:#E08B77; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#2A2520; --paper-2:#332D27; --paper-3:#3D362E;
+  --ink:#EFE6D6; --ink-soft:#CFC3AF; --ink-faint:#9A8E7A;
+  --line:rgba(239,230,214,.30); --line-soft:rgba(239,230,214,.14);
+  --honey:#D9AE62; --sage:#A9BC93; --sage-soft:#4F5C44;
+  --blush:#D9A393; --blush-soft:#5C4640; --dusk:#8F7A98; --skyblue:#5F7D82; --win-sky:#3F5452;
+  --bad:#E08B77; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-weight:300;font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:52px 40px;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(var(--line-soft) 1px,transparent 1px);background-size:18px 18px;opacity:.55;z-index:-1}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:72px}
+a{color:inherit;text-decoration-color:var(--blush);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--honey);outline-offset:2px;border-radius:6px}
+.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+h1,h2,h3{font-style:italic;font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,7.4vw,58px);line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(26px,5vw,36px);line-height:1.15}
+h3{font-size:23px;line-height:1.2}
+p{margin:0;max-width:62ch}
+.soft{color:var(--ink-soft);font-style:italic}
+section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:40px}
+.card{background:var(--paper-2);border:1px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--line-soft);padding:20px;position:relative;min-width:0}
+.tape{position:absolute;top:-10px;left:26px;width:72px;height:20px;background:var(--blush-soft);opacity:.92;transform:rotate(-4deg);border-radius:2px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink-faint);border-radius:999px;padding:6px 16px;font:italic 400 16px var(--serif);color:var(--ink);background:var(--paper-2);cursor:pointer;text-decoration:none;transition:transform .15s ease,border-color .15s,background .15s}
+.pill:hover{border-color:var(--ink);transform:translateY(-1px)}
+.pill.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--sage-soft);border-color:var(--sage)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* lights */
+.lights{position:fixed;top:0;left:0;right:0;z-index:4;pointer-events:none;line-height:0}
+.lights .wire{fill:none;stroke:var(--ink-faint);stroke-width:1;opacity:.6}
+.lights .bulb{fill:var(--honey);stroke:var(--ink-faint);stroke-width:.7;filter:drop-shadow(0 0 3px rgba(231,190,118,.8));animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero .lead{display:flex;flex-direction:column;gap:16px;min-width:0}
+.window{border:2px solid var(--ink);border-radius:120px 120px 14px 14px;background:var(--win-sky);aspect-ratio:3/4;max-width:100%;position:relative;overflow:hidden;box-shadow:0 8px 0 -4px var(--line-soft)}
+.window svg{position:absolute;inset:0;width:100%;height:100%}
+.leaf{fill:var(--honey);animation:fall 9s linear infinite}
+@keyframes fall{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(-30px,420px) rotate(260deg)}}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.window{width:min(240px,70%);justify-self:center;order:-1;aspect-ratio:4/4.4}}
+
+/* story */
+.story{display:flex;flex-direction:column;gap:0;border-left:1.5px dashed var(--line);margin-left:8px;padding-left:26px}
+.beat{position:relative;padding:0 0 26px}
+.beat::before{content:"";position:absolute;left:-33px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.beat.now::before{background:var(--honey)}
+.beat .when{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:4px}
+.beat q{font-style:italic;quotes:none}
+
+/* morning demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:640px){.demo{grid-template-columns:1fr}}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl label{font-style:italic;display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-family:var(--mono);font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--sage)}
+.side{display:flex;flex-direction:column;gap:10px;min-height:250px}
+.bot{font-style:italic;border:1px dashed var(--ink-faint);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.bot.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.tier{font:italic 400 34px/1 var(--serif);display:flex;align-items:center;gap:10px}
+.tier .dot{width:16px;height:16px;border-radius:50%;border:1px solid var(--ink)}
+.receipt{font-family:var(--mono);font-size:12.5px;line-height:1.7;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink-soft)}
+.receipt b{color:var(--ink);font-weight:500}
+.thesis{font:italic 400 clamp(24px,4.6vw,34px)/1.25 var(--serif);text-align:center;padding:8px 0;text-wrap:balance}
+.thesis span{background:linear-gradient(transparent 62%,var(--sage-soft) 62%)}
+
+/* features */
+.feat{display:flex;flex-direction:column;gap:14px}
+.pst{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:16px}
+.pst .lbl{padding-top:4px}
+.fig{overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--serif);fill:var(--ink)}
+svg .m{font-family:var(--mono);font-size:10px;letter-spacing:.08em;fill:var(--ink-faint)}
+
+.levers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:480px){.levers{grid-template-columns:1fr}}
+.lever{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);font-style:italic;cursor:pointer;text-align:left;color:var(--ink);font-family:var(--serif);font-size:16px}
+.lever .sw{width:38px;height:22px;border-radius:999px;border:1px solid var(--ink-faint);position:relative;flex:0 0 auto;background:var(--paper-3)}
+.lever .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:1px solid var(--ink-faint);transition:left .2s}
+.lever.on .sw{background:var(--sage-soft);border-color:var(--sage)}
+.lever.on .sw::after{left:18px;border-color:var(--sage)}
+.lever.gone{border-style:dashed;color:var(--ink-faint)}
+.lever.gone .sw{opacity:.35}
+.lever.shake{animation:shake .4s}
+.leverNote{min-height:1.6em;font-style:italic;color:var(--ink-soft)}
+
+.mini{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:6px 14px}
+.door{display:flex;align-items:center;gap:12px;padding:12px 2px;border-top:1px dashed var(--line-soft)}
+.door:first-child{border-top:0}
+.door .d{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.door .n{font-style:italic;font-size:19px}
+.door .pv{margin-left:auto;font-style:italic;font-size:13px;color:var(--ink-faint);text-align:right}
+.door.new{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
+
+.loop{display:flex;flex-direction:column;gap:0}
+.step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:8px 0;opacity:.5;transition:opacity .35s}
+.step.lit{opacity:1}
+.step svg{width:26px;height:26px}
+.step .ck{fill:none;stroke:var(--sage);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s ease}
+.step.lit .ck{stroke-dashoffset:0}
+.step .ring{fill:var(--paper);stroke:var(--ink-faint);stroke-width:1.3}
+.step.lit .ring{stroke:var(--sage)}
+.step .t{font-style:italic}
+.step code{font-family:var(--mono);font-size:12.5px;background:var(--paper-3);padding:1px 6px;border-radius:5px}
+.gate{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.gate span{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--ink-soft)}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.three{grid-template-columns:1fr}}
+.three .card{padding:16px 18px}
+.three h3{font-size:20px}
+
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.paths{grid-template-columns:1fr}}
+pre{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.6;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.cpy{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink-faint);background:var(--paper-2);color:var(--ink-soft);border-radius:999px;padding:3px 10px;cursor:pointer;align-self:flex-start}
+
+footer{max-width:760px;margin:80px auto 0;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;position:relative}
+footer svg{width:min(420px,100%);height:auto}
+footer .cat{cursor:pointer}
+.mrr{font-style:italic;color:var(--ink-soft);min-height:1.5em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<div class="lights" aria-hidden="true"></div>
+
+<main>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="lead">
+    <div class="lbl">your-name-os · a personal ai coach</div>
+    <h1>every fitness app has an opinion about your body. this one isn't allowed to.</h1>
+    <p class="soft">a coach you make your own. kind to your body by design. it learns <em>your</em> normal, not an average person's. and when it gets something wrong, it learns from that too. free, and it lives on your laptop.</p>
+    <div class="row">
+      <a class="pill solid" href="#morning">try a morning</a>
+      <a class="pill" href="https://github.com/txfny/your-name-os">get it on github</a>
+    </div>
+  </div>
+  <div class="window" aria-hidden="true">
+    <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+      <circle cx="210" cy="120" r="34" fill="var(--honey)" opacity=".9"/>
+      <g stroke="var(--honey)" stroke-width="2" stroke-linecap="round" opacity=".8"><line x1="210" y1="70" x2="210" y2="60"/><line x1="260" y1="120" x2="270" y2="120"/><line x1="245" y1="85" x2="252" y2="78"/><line x1="175" y1="85" x2="168" y2="78"/></g>
+      <g fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round"><path d="M70 110 q7 -7 14 0 q7 -7 14 0"/><path d="M110 150 q5 -5 10 0 q5 -5 10 0"/></g>
+      <path d="M0 330 q60 -40 120 -10 t180 -20 v100 h-300z" fill="var(--sage-soft)"/>
+      <path d="M0 360 q80 -30 160 0 t140 -10 v50 h-300z" fill="var(--sage)" opacity=".55"/>
+      <line x1="150" y1="0" x2="150" y2="400" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/>
+      <line x1="0" y1="230" x2="300" y2="230" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/>
+      <ellipse class="leaf" cx="90" cy="0" rx="5" ry="3"/>
+      <ellipse class="leaf" cx="230" cy="0" rx="4" ry="2.5" style="animation-delay:-3s"/>
+      <ellipse class="leaf" cx="170" cy="0" rx="5" ry="3" style="animation-delay:-6.5s"/>
+    </svg>
+  </div>
+</header>
+
+<!-- STORY -->
+<section id="story">
+  <div class="lbl">how it started</div>
+  <h2>five years and a lot of broken prototypes</h2>
+  <div class="story">
+    <div class="beat"><div class="when">2020</div>
+      <p><q>i started working out with zero plans. just a goal and a dream. youtube videos in my living room, showing up to the gym and hoping the workouts i found online will work.</q></p></div>
+    <div class="beat"><div class="when">the itch</div>
+      <p><q>my dad had been telling me for years to train smarter, pay attention to how my body actually works. i didn't listen.</q> then it clicked, and i looked at every app and program i'd been following and realized none of them did.</p></div>
+    <div class="beat"><div class="when">late 2023 · the first agent</div>
+      <p>i built a coaching agent with a custom gpt. <q>it worked for a while. then it forgot what i lifted last week, started giving me the same workout twice, and i gaslit myself for a while thinking "maybe i'm supposed to repeat this."</q> i made versions for my sister and my friend. <q>same problem times three.</q></p></div>
+    <div class="beat"><div class="when">a year of guessing</div>
+      <p><q>back to asking chatgpt for a template week, getting bored of it, asking for another one. basically back to guessing.</q> but i was learning how models actually work, from a mentor who taught me how they store and retrieve information. <q>and at some point i looked at my old fitness agent and thought, i actually know how to fix this now.</q></p></div>
+    <div class="beat"><div class="when">the rebuild that broke</div>
+      <p><q>two instances of the same ai in the same project gave me completely different workouts for the same day. same rules, same data, two different answers.</q> <q>so i stripped it all back and started giving the model less responsibility, not more.</q></p></div>
+    <div class="beat now"><div class="when">now</div>
+      <p><q>it doesn't forget anymore. it doesn't confidently tell me to squat a weight i haven't hit yet.</q> it worked so well for me that i made a copy anyone can make their own.</p></div>
+  </div>
+</section>
+
+<!-- MORNING DEMO: arrive at the concept -->
+<section id="morning">
+  <div class="lbl">try a morning</div>
+  <h2>how should you train today?</h2>
+  <p class="soft">tell it about your morning. on the left, a regular chatbot answers. on the right, the coach. ask the chatbot a few times.</p>
+  <div class="card"><span class="tape"></span>
+    <div class="demo" style="margin-bottom:18px">
+      <div class="ctl"><label for="sl">sleep <output id="slO">7.5 h</output></label><input id="sl" type="range" min="4" max="9.5" step="0.5" value="7.5"></div>
+      <div class="ctl"><label for="en">how you feel <output id="enO">good</output></label><input id="en" type="range" min="1" max="10" step="1" value="7"></div>
+      <div class="ctl"><label for="sy">anything off? (sore, sick, run down) <output id="syO">nope</output></label><input id="sy" type="range" min="0" max="10" step="1" value="0"></div>
+      <div class="ctl"><label for="rh">resting heart rate vs your usual <output id="rhO">same</output></label><input id="rh" type="range" min="-4" max="12" step="1" value="0"></div>
+    </div>
+    <div class="demo">
+      <div class="side">
+        <div class="lbl">a regular chatbot</div>
+        <div class="bot" id="bot" aria-live="polite">"you slept okay! let's go heavy on legs today 💪"</div>
+        <button class="pill" id="ask" type="button">ask it again</button>
+        <p class="soft" id="botNote" style="font-size:15px">same morning. ask again and see what it says.</p>
+      </div>
+      <div class="side">
+        <div class="lbl">your-name-os</div>
+        <div class="tier" id="tier" aria-live="polite"><span class="dot" id="tierDot"></span><span id="tierName">high</span></div>
+        <div id="tierMeaning" class="soft">full workout. go for it.</div>
+        <div class="receipt" id="receipt"></div>
+      </div>
+    </div>
+  </div>
+  <p class="thesis">the ai talks to you and thinks things through.<br><span>code keeps the facts.</span></p>
+  <p class="soft" style="text-align:center;margin:0 auto">anything that has to be exact (your readiness, your weights, what today is) is computed by plain code the same way every time, with a receipt. the ai reads it and builds around it. it can't round up your weights or forget last week.</p>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="lbl">what makes it different</div>
+  <h2>four things it does that most coaches don't</h2>
+</section>
+
+<section class="feat" id="normal">
+  <div class="card"><span class="tape" style="background:var(--sage-soft)"></span>
+    <div class="lbl">1 · it learns your normal</div>
+    <h3 style="margin:6px 0 12px">a number that's great for you can be "bad" for someone else</h3>
+    <div class="pst">
+      <span class="lbl">problem</span><span>heart-rate variability (hrv) and resting heart rate are wildly personal. comparing you to a typical number tells you you're tired when you're fine.</span>
+      <span class="lbl">so</span><span>for your first week it just listens. once it has seven of your own mornings, it measures you against <em>you</em>.</span>
+    </div>
+    <div class="row" style="margin:14px 0 6px" role="group" aria-label="pick a person">
+      <button class="pill" type="button" data-p="maya" aria-pressed="true">maya, naturally low hrv</button>
+      <button class="pill" type="button" data-p="dev" aria-pressed="false">dev, naturally high</button>
+    </div>
+    <div class="fig"><svg id="hrv" viewBox="0 0 640 230" role="img" aria-label="Daily HRV over 14 days for one person, with a learning period, then a baseline band built from their own readings"></svg></div>
+    <p class="soft" id="hrvNote" style="font-size:15px"></p>
+  </div>
+</section>
+
+<section class="feat" id="kind">
+  <div class="card"><span class="tape"></span>
+    <div class="lbl">2 · it's kind to your body by design</div>
+    <h3 style="margin:6px 0 12px">the harmful switches were never built in</h3>
+    <div class="pst">
+      <span class="lbl">problem</span><span>most fitness apps chase a number: smaller, leaner, heavier, more. that pressure hits everyone. about 1 in 3 people with an eating disorder is male (<a href="https://www.nationaleatingdisorders.org/eating-disorders-in-men-and-boys/">NEDA</a>).</span>
+      <span class="lbl">so</span><span>it only knows strength, sleep, energy and recovery. food, calories and weight aren't settings you can turn off. they don't exist. try them.</span>
+    </div>
+    <div class="levers" id="levers" style="margin-top:14px"></div>
+    <p class="leverNote" id="leverNote" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="feat" id="rooms">
+  <div class="card"><span class="tape" style="background:var(--dusk);opacity:.6"></span>
+    <div class="lbl">3 · it starts empty and becomes yours</div>
+    <h3 style="margin:6px 0 12px">a cozy little app that grows rooms for what you love</h3>
+    <div class="pst">
+      <span class="lbl">problem</span><span>apps are built for an average user. you're not one.</span>
+      <span class="lbl">so</span><span>it opens with "this is all yours to change." mention something you're into and it offers, once, to build you a room for it, and keeps it filled in for you. even the fitness part is optional.</span>
+    </div>
+    <p class="soft" style="font-size:15px;margin-top:12px">tell it what you're into:</p>
+    <div class="row" id="likes">
+      <button class="pill" type="button" data-r="pottery">pottery</button>
+      <button class="pill" type="button" data-r="chess">chess</button>
+      <button class="pill" type="button" data-r="spanish">learning spanish</button>
+      <button class="pill" type="button" data-r="film">film photography</button>
+    </div>
+    <div class="mini" id="doors" style="margin-top:12px">
+      <div class="door"><span class="d" style="background:var(--blush)"></span><span class="n">today</span><span class="pv">how you're doing</span></div>
+      <div class="door"><span class="d" style="background:var(--dusk)"></span><span class="n">someday</span><span class="pv">little wants, big ones</span></div>
+      <div class="door"><span class="d" style="background:var(--skyblue)"></span><span class="n">the library</span><span class="pv">things you're learning</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="feat" id="why">
+  <div class="card"><span class="tape" style="background:var(--honey);opacity:.55"></span>
+    <div class="lbl">4 · when it's wrong, ask it why</div>
+    <h3 style="margin:6px 0 12px">every mistake makes everyone's copy better</h3>
+    <div class="pst">
+      <span class="lbl">problem</span><span>ai coaches get things wrong and you end up catching the same mistake over and over.</span>
+      <span class="lbl">so</span><span>ask "why did you do that?" it finds the real cause in its own code, fixes it, proves the fix, and can send just the fix back so every copy gets it. this really happened in testing:</span>
+    </div>
+    <div class="loop" id="loop" style="margin-top:14px">
+      <div class="step"><svg viewBox="0 0 26 26"><circle class="ring" cx="13" cy="13" r="11"/><path class="ck" d="M7.5 13.5l3.5 3.5 7-8"/></svg><div><div class="t">"i slept 7 hours and felt great. why'd you cut my workout?"</div></div></div>
+      <div class="step"><svg viewBox="0 0 26 26"><circle class="ring" cx="13" cy="13" r="11"/><path class="ck" d="M7.5 13.5l3.5 3.5 7-8"/></svg><div><div class="t">it owns it, then finds the cause</div><div class="soft" style="font-size:15px">the rule said <code>sleep &lt;= 7</code> is "not enough," but its own sleep research says 7+ is enough.</div></div></div>
+      <div class="step"><svg viewBox="0 0 26 26"><circle class="ring" cx="13" cy="13" r="11"/><path class="ck" d="M7.5 13.5l3.5 3.5 7-8"/></svg><div><div class="t">fixes it, with a test that proves it</div><div class="soft" style="font-size:15px">the test fails on the old rule and passes on the new one, so it can't quietly come back.</div></div></div>
+      <div class="step"><svg viewBox="0 0 26 26"><circle class="ring" cx="13" cy="13" r="11"/><path class="ck" d="M7.5 13.5l3.5 3.5 7-8"/></svg><div><div class="t">writes the lesson down</div><div class="soft" style="font-size:15px">every new conversation reads it first.</div></div></div>
+      <div class="step"><svg viewBox="0 0 26 26"><circle class="ring" cx="13" cy="13" r="11"/><path class="ck" d="M7.5 13.5l3.5 3.5 7-8"/></svg><div><div class="t">checks nothing about you comes along</div><div class="gate"><span>only the fix</span><span>no personal files</span><span>no name</span><span>no email</span><span>no home folder</span><span>tests pass</span></div></div></div>
+      <div class="step"><svg viewBox="0 0 26 26"><circle class="ring" cx="13" cy="13" r="11"/><path class="ck" d="M7.5 13.5l3.5 3.5 7-8"/></svg><div><div class="t">and only on your yes, sends it back</div><div class="soft" style="font-size:15px">one small fix, signed "your-name-os user." everyone's copy gets better.</div></div></div>
+    </div>
+    <button class="pill" id="play" type="button" style="margin-top:8px">play it again</button>
+  </div>
+</section>
+
+<section id="local">
+  <p class="soft" style="text-align:center;margin:0 auto"><em>and it stays yours:</em> your data is plain files on your own laptop. no account, no cloud, nothing to sell.</p>
+</section>
+
+<!-- TAKEAWAYS -->
+<section>
+  <div class="lbl">if you remember three things</div>
+  <div class="three">
+    <div class="card"><h3>kind by design</h3><p class="soft" style="font-size:15.5px">no food, no weight, no shrinking. not a policy it follows, things it can't do.</p></div>
+    <div class="card"><h3>it learns you</h3><p class="soft" style="font-size:15.5px">your normal, your rooms, your week. not an average person's.</p></div>
+    <div class="card"><h3>wrong once, fixed for all</h3><p class="soft" style="font-size:15.5px">ask it why. the fix gets tested and can reach every copy.</p></div>
+  </div>
+</section>
+
+<!-- GET STARTED -->
+<section id="start">
+  <div class="lbl">make your own</div>
+  <h2>about ten minutes, even if you've never opened a terminal</h2>
+  <div class="paths">
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <h3>with claude</h3>
+      <p class="soft" style="font-size:15.5px">easiest. needs a claude account. open terminal and paste:</p>
+      <pre id="c1">curl -fsSL https://claude.ai/install.sh | bash</pre>
+      <button class="cpy" type="button" data-c="c1">copy</button>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <h3>free, no account</h3>
+      <p class="soft" style="font-size:15.5px">runs on a free model on your own laptop (ollama + vs code + cline). step by step in the readme.</p>
+      <a class="pill" href="https://github.com/txfny/your-name-os#option-b--free-no-claude-subscription-ollama--vs-code--cline">see the free setup</a>
+    </div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <h3>then make it yours</h3>
+    <pre id="c2">git clone https://github.com/txfny/your-name-os.git</pre>
+    <button class="cpy" type="button" data-c="c2">copy</button>
+    <p class="soft" style="font-size:15.5px">open the folder and just say hi. it'll take it from there.</p>
+  </div>
+  <div class="row" style="justify-content:center;margin-top:6px">
+    <a class="pill solid" href="https://github.com/txfny/your-name-os">get it on github</a>
+    <a class="pill" href="https://txfny.substack.com">read me learning out loud</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <svg viewBox="0 0 420 90" aria-hidden="true">
+    <g fill="none" stroke="var(--sage)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 86 h40 l-5 -22 h-30 z" fill="var(--paper-3)"/>
+      <path d="M60 64 q-2 -20 -14 -30 M60 64 q0 -24 10 -38 M60 64 q6 -14 20 -18"/>
+      <path d="M340 86 h36 l-4 -18 h-28 z" fill="var(--paper-3)"/>
+      <path d="M358 68 q-8 -14 -2 -30 q8 12 2 30 M358 68 q10 -8 16 -24"/>
+    </g>
+    <g class="cat" id="cat" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" transform="translate(160 22)">
+      <rect x="0" y="0" width="96" height="64" fill="transparent" stroke="none"/>
+      <path d="M20 52 q-10 -26 18 -32 q30 -6 46 8 q12 12 2 22 q-34 8 -66 2 z" fill="var(--paper-3)"/>
+      <path d="M66 22 l5 -9 4 8 M76 22 l8 -6 0 9" fill="var(--paper-3)"/>
+      <path d="M22 52 q-9 1 -3 7"/><path d="M40 40 q3 2 6 0 M52 40 q3 2 6 0"/><path d="M48 46 q2 2 4 0"/>
+    </g>
+  </svg>
+  <div class="mrr" id="mrr" aria-live="polite"></div>
+  <p class="soft" style="font-size:15px">built by tiffany, learning out loud. fork it, make it yours, be kind to yourself.</p>
+</footer>
+
+<script>
+(function(){
+  // string lights
+  var box=document.querySelector(".lights");
+  function lights(){var w=Math.max(320,window.innerWidth),n=Math.ceil(w/86),seg=w/n,p="M0 4",b="";
+    for(var i=0;i<n;i++){var xm=(i*seg+seg/2).toFixed(0),x1=((i+1)*seg).toFixed(0);p+=" Q"+xm+" 26 "+x1+" 4";
+      b+='<line class="wire" x1="'+xm+'" y1="22" x2="'+xm+'" y2="16"/><circle class="bulb" cx="'+xm+'" cy="27" r="4.5" style="animation-delay:'+(-i*.4)+'s"/>';}
+    box.innerHTML='<svg width="'+w+'" height="36" viewBox="0 0 '+w+' 36"><path class="wire" d="'+p+'"/>'+b+'</svg>';}
+  lights();window.addEventListener("resize",lights);
+
+  // ---- morning demo: same rules as azure-functions/shared/readiness.py (lowest signal wins) ----
+  var $=function(id){return document.getElementById(id)};
+  var sl=$("sl"),en=$("en"),sy=$("sy"),rh=$("rh");
+  var TIERS={HIGH:["high","full workout. go for it.","var(--sage)"],MODERATE:["moderate","same workout, fewer reps. no max attempts.","var(--honey)"],LOW:["low","recovery day. a walk, a stretch, rest.","var(--blush)"]};
+  var rank={LOW:0,MODERATE:1,HIGH:2};
+  function feel(v){return v<=3?"rough":v<=5?"meh":v<=7?"good":"great"}
+  function off(v){return v==0?"nope":v<=3?"a little":v<=7?"some":"a lot"}
+  function rhr(v){return v==0?"same":(v>0?"+":"")+v+" bpm"}
+  function coach(){
+    var s=+sl.value,e=+en.value,y=+sy.value,r=+rh.value,sig=[];
+    sig.push(["sleep "+s+"h", s<5?"LOW":s<7?"MODERATE":"HIGH", s<5?"under 5h":s<7?"a bit short":"7h+ is enough"]);
+    var symScore=Math.round(y*1.2);
+    sig.push(["feeling off "+symScore+"/12", symScore>=8?"LOW":symScore>=4?"MODERATE":"HIGH", symScore>=8?"high":symScore>=4?"some":"low"]);
+    sig.push(["resting hr "+rhr(r), r>8?"LOW":r>3?"MODERATE":"HIGH", r>8?"way up":r>3?"a bit up":"normal for you"]);
+    var t="HIGH";sig.forEach(function(x){if(rank[x[1]]<rank[t])t=x[1]});
+    if(e<=3&&t==="HIGH"){t="MODERATE";sig.push(["energy "+e+"/10","MODERATE","you said rough"])}
+    $("slO").textContent=s+" h";$("enO").textContent=feel(e);$("syO").textContent=off(y);$("rhO").textContent=rhr(r);
+    $("tierName").textContent=TIERS[t][0];$("tierMeaning").textContent=TIERS[t][1];$("tierDot").style.background=TIERS[t][2];
+    var low=sig.filter(function(x){return x[1]===t}).map(function(x){return x[0]});
+    $("receipt").innerHTML=sig.map(function(x){return x[0]+" → <b>"+x[1].toLowerCase()+"</b> <span style='opacity:.75'>("+x[2]+")</span>"}).join("<br>")+
+      "<br>lowest signal wins → <b>"+TIERS[t][0]+"</b>"+(t!=="HIGH"?" <span style='opacity:.75'>(because of "+low.join(", ")+")</span>":"")+
+      "<br><span style='opacity:.75'>ask again: same answer.</span>";
+  }
+  var BOT=["\"you slept okay! let's go heavy on legs today 💪\"","\"listen to your body. maybe a rest day?\"","\"upper body, moderate intensity. try 4 sets of 10.\"","\"great day for a PR attempt! 🔥\"","\"let's do a light run and some core.\"","\"how about full body, go hard. you've got this!\""];
+  var bi=0;
+  $("ask").addEventListener("click",function(){bi=(bi+1+Math.floor(Math.random()*(BOT.length-1)))%BOT.length;var b=$("bot");b.textContent=BOT[bi];b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+    $("botNote").textContent="same morning, different answer. it's guessing.";});
+  [sl,en,sy,rh].forEach(function(i){i.addEventListener("input",coach)});coach();
+
+  // ---- hrv chart: drawn to one scale ----
+  var DATA={maya:{d:[27,30,26,31,28,29,25,28,30,27,29,26,28,19],old:57,label:"maya"},dev:{d:[92,88,97,85,90,95,89,93,87,91,96,88,92,70],old:57,label:"dev"}};
+  function draw(who){
+    var p=DATA[who],W=640,H=230,L=46,R=16,T=18,B=40,max=who==="maya"?70:110,min=0;
+    var x=function(i){return L+i*(W-L-R)/13},y=function(v){return T+(1-(v-min)/(max-min))*(H-T-B)};
+    var first=p.d.slice(0,7),mean=first.reduce(function(a,b){return a+b},0)/7,sd=Math.max(4.5,Math.sqrt(first.reduce(function(a,b){return a+(b-mean)*(b-mean)},0)/7));
+    var s='';
+    [0,max/2,max].forEach(function(v){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line-soft)"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end" class="m">'+v+'</text>'});
+    s+='<rect x="'+x(0)+'" y="'+T+'" width="'+(x(6.5)-x(0))+'" height="'+(H-T-B)+'" fill="var(--paper-3)" opacity=".7"/>';
+    s+='<text x="'+((x(0)+x(6.5))/2)+'" y="'+(T+14)+'" text-anchor="middle" class="m">LEARNING YOUR NORMAL</text>';
+    s+='<rect x="'+x(6.5)+'" y="'+y(mean+sd*.5)+'" width="'+(x(13)-x(6.5))+'" height="'+(y(mean-sd*.5)-y(mean+sd*.5))+'" fill="var(--sage-soft)" opacity=".8"/>';
+    s+='<line x1="'+x(6.5)+'" x2="'+x(13)+'" y1="'+y(mean)+'" y2="'+y(mean)+'" stroke="var(--sage)" stroke-dasharray="4 4"/>';
+    s+='<text x="'+(x(13)-4)+'" y="'+(y(mean)-8)+'" text-anchor="end" class="m">YOUR NORMAL ≈ '+Math.round(mean)+'</text>';
+    if(who==="maya"){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(57)+'" y2="'+y(57)+'" stroke="var(--bad)" stroke-dasharray="2 5" opacity=".8"/><text x="'+(L+6)+'" y="'+(y(57)-6)+'" class="m" style="fill:var(--bad)">THE OLD WAY: A STRANGER\'S 57</text>'}
+    var path=p.d.map(function(v,i){return(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)}).join(" ");
+    s+='<path d="'+path+'" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:drawl 1.6s ease forwards"/>';
+    p.d.forEach(function(v,i){var last=i===13;s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(last?6:3.2)+'" fill="'+(last?"var(--blush)":"var(--paper)")+'" stroke="var(--ink)" stroke-width="1.2"/>'});
+    [0,6,13].forEach(function(i){s+='<text x="'+x(i)+'" y="'+(H-14)+'" text-anchor="middle" class="m">DAY '+(i+1)+'</text>'});
+    s+='<text x="'+(L-34)+'" y="'+(T+4)+'" class="m">HRV</text>';
+    $("hrv").innerHTML='<style>@keyframes drawl{to{stroke-dashoffset:0}}</style>'+s;
+    $("hrvNote").textContent=who==="maya"
+      ?"maya's hrv is usually around 28. the old way compared her to someone else's 57, so she'd read \"tired\" every single morning. now day 14's drop to 19 stands out against her own normal, and only that one."
+      :"dev runs around 91. his dip to 70 on day 14 would look great against a typical number. against his own normal, it's a real off day, and the coach eases off.";
+  }
+  document.querySelectorAll("[data-p]").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("[data-p]").forEach(function(o){o.setAttribute("aria-pressed",o===b)});draw(b.dataset.p)})});
+  draw("maya");
+
+  // ---- levers ----
+  var LV=[["strength",1],["sleep",1],["energy",1],["recovery",1],["calories",0],["body weight",0],["body fat",0],["\"toning\"",0]];
+  var lv=$("levers");
+  LV.forEach(function(l){var b=document.createElement("button");b.type="button";b.className="lever"+(l[1]?" on":" gone");
+    b.innerHTML="<span>"+l[0]+"</span><span class='sw'></span>";b.setAttribute("aria-label",l[0]+(l[1]?" (tracked)":" (not built)"));
+    b.addEventListener("click",function(){if(l[1]){$("leverNote").textContent=l[0]+": tracked, so it can help you feel good."}else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");$("leverNote").textContent=l[0]+": not here. it was never built in, so there's nothing to turn on."}});
+    lv.appendChild(b)});
+
+  // ---- rooms ----
+  var RM={pottery:["the studio","clay, glazes & thursday class","var(--honey)"],chess:["the board","openings you're learning","var(--ink-soft)"],spanish:["la cocina","words you picked up this week","var(--blush)"],film:["the darkroom","rolls, cameras, favorite frames","var(--dusk)"]};
+  document.querySelectorAll("[data-r]").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.r;if(b.getAttribute("aria-pressed")==="true")return;b.setAttribute("aria-pressed","true");
+    var r=RM[k],d=document.createElement("div");d.className="door new";d.innerHTML='<span class="d" style="background:'+r[2]+'"></span><span class="n">'+r[0]+'</span><span class="pv">'+r[1]+'</span>';$("doors").appendChild(d)})});
+
+  // ---- why loop ----
+  var steps=[].slice.call(document.querySelectorAll(".step")),timer;
+  function play(){clearTimeout(timer);steps.forEach(function(s){s.classList.remove("lit")});var i=0;(function next(){if(i<steps.length){steps[i++].classList.add("lit");timer=setTimeout(next,850)}})()}
+  $("play").addEventListener("click",play);
+  if("IntersectionObserver" in window){var seen=false;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;play()}})},{threshold:.35}).observe($("loop"))}else{steps.forEach(function(s){s.classList.add("lit")})}
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)steps.forEach(function(s){s.classList.add("lit")});
+
+  // ---- copy buttons ----
+  document.querySelectorAll(".cpy").forEach(function(b){b.addEventListener("click",function(){var t=$(b.dataset.c).textContent;
+    var done=function(){b.textContent="copied"; setTimeout(function(){b.textContent="copy"},1400)};
+    try{navigator.clipboard.writeText(t).then(done,function(){sel(b.dataset.c)})}catch(e){sel(b.dataset.c)}})});
+  function sel(id){var r=document.createRange();r.selectNodeContents($(id));var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+
+  // ---- the cat ----
+  $("cat").addEventListener("click",function(){$("mrr").textContent="mrr~";setTimeout(function(){$("mrr").textContent=""},1600)});
+})();
+
+</script>
