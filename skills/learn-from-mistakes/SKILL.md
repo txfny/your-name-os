@@ -54,7 +54,8 @@ person is never the test suite.
      --cause "the root cause, file:line" --fix "what changed" --test "the test that proves it"
    ```
    It opens a pull request (or, without the GitHub CLI, prints a pre-filled issue link to
-   open in the browser). If the preview fails the privacy or file check, fix the commit;
+   open in the browser). Give them that link EXACTLY as printed, in full: the long part is
+   the fix itself. A shortened link sends an empty issue. If the preview fails the privacy or file check, fix the commit;
    never work around the check.
 
 ## Tone
