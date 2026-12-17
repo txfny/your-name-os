@@ -437,15 +437,19 @@ main{gap:64px}
 .hero.hero2 .lbl{padding-right:0!important;min-height:0!important}
 .sunrise{width:min(320px,92%);display:block;margin:6px auto 0}
 @media (prefers-reduced-motion:reduce){.cv-m{animation:none}}
+.panel:not([hidden]){animation:pfade .25s ease both}@keyframes pfade{from{opacity:0}to{opacity:1}}
+#p-diff,#p-learn,#p-yours{padding-top:64px}
+.nextp{display:flex;justify-content:center;margin:36px 0 12px}.nextp .pill{min-height:44px}
 </style>
 
 <div class="lights" aria-hidden="true"></div>
-<nav id="nav" class="glass" aria-label="sections"><span class="ind" id="ind"></span><a href="#convo">try a morning</a><a href="#s3">the difference</a><a href="#start">get yours</a></nav>
+<nav id="nav" class="glass" aria-label="pages"><span class="ind" id="ind"></span><a href="#try">try it</a><a href="#difference">the difference</a><a href="#learns">how it learns</a><a href="#yours">get yours</a></nav>
 <div id="toast" class="glass" role="status" aria-live="polite"></div>
 
 <main>
 
 <!-- HERO -->
+<div class="panel" id="p-try">
 <header class="hero hero2">
   <div class="lbl">an ai experiment · name pending</div>
   <h1>every fitness app has an opinion about your body. <em>this one isn't allowed to.</em></h1>
@@ -484,9 +488,12 @@ main{gap:64px}
     <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg><span><b>it's kind to your body.</b> nothing in it is about food, calories, or weight.</span></li>
     <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg><span><b>it learns <em>your</em> normal,</b> and when it gets something wrong, you ask why and it fixes itself.</span></li>
   </ul>
-  <a class="more" href="#s1">curious how? try it below ↓</a>
+  <a class="more" href="#s1">curious how? see the difference →</a>
 </section>
+<div class="nextp"><a class="pill solid" href="#difference">next: how it's different from a chatbot →</a></div>
+</div>
 
+<div class="panel" id="p-diff">
 <div class="divider" aria-hidden="true"><svg viewBox="0 0 260 36"><path class="sq" d="M4 20 q14 -12 28 0 t28 0 t28 0 t28 0"/><path class="sq" d="M144 20 q14 -12 28 0 t28 0 t28 0 t28 0"/><path class="sprout" d="M130 30 v-14 M130 22 q-9 -2 -11 -11 q9 1 11 9 M130 18 q8 -3 10 -12 q-8 1 -10 10"/><circle class="seed" cx="130" cy="31" r="2.2"/></svg></div>
 <section id="chain" class="chain">
   <div class="lbl">how it works</div>
@@ -540,6 +547,12 @@ main{gap:64px}
     <p class="therefore">for the first week it just listens. then it measures you against <em>you</em>. <span class="soft" id="hrvNote"></span></p>
   </article>
 
+
+</section>
+<div class="nextp"><a class="pill solid" href="#learns">next: how it learns you →</a></div>
+</div>
+<div class="panel" id="p-learn">
+<section class="chain chain2">
   <article class="link" id="s4">
     <div class="then"><span class="tag">then</span><span>most apps want you smaller.</span></div>
     <h3><span class="tag now">now</span>those switches were never built</h3>
@@ -594,8 +607,11 @@ main{gap:64px}
     <p class="soft small">a real conversation from testing (sam is made up; the replies aren't). it can even build little pages for your hobbies.</p>
   </article>
 </section>
+<div class="nextp"><a class="pill solid" href="#yours">next: make your own →</a></div>
+</div>
 
 <div class="divider" aria-hidden="true"><svg viewBox="0 0 260 36"><path class="sq" d="M4 20 q14 -12 28 0 t28 0 t28 0 t28 0"/><path class="sq" d="M144 20 q14 -12 28 0 t28 0 t28 0 t28 0"/><path class="sprout" d="M130 30 v-14 M130 22 q-9 -2 -11 -11 q9 1 11 9 M130 18 q8 -3 10 -12 q-8 1 -10 10"/><circle class="seed" cx="130" cy="31" r="2.2"/></svg></div>
+<div class="panel" id="p-yours">
 <section id="start">
   <div class="lbl">make your own</div>
   <h2>about ten minutes, no terminal needed</h2>
@@ -626,6 +642,7 @@ main{gap:64px}
     <p><b>now.</b> <q>it doesn't forget anymore.</q> it worked so well for me that i made a copy anyone can make their own.</p>
   </details>
 </section>
+</div>
 
 </main>
 
@@ -779,12 +796,19 @@ main{gap:64px}
   // ---- glass nav: appears once you're past the hero; the glass pill glides to where you are ----
   var nav=$("nav"),ind=$("ind"),links=[].slice.call(nav.querySelectorAll("a"));
   function place(a){ind.style.width=a.offsetWidth+"px";ind.style.transform="translateX("+a.offsetLeft+"px)";links.forEach(function(x){x.classList.toggle("on",x===a)})}
-  if("IntersectionObserver" in window){
-    new IntersectionObserver(function(es){es.forEach(function(e){nav.classList.toggle("show",!e.isIntersecting)})},{threshold:0}).observe(document.querySelector(".hero"));
-    var map={chain:0,s1:0,s2:0,s3:1,s4:1,s5:1,s6:1,s7:1,start:2,built:2};
-    var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)place(links[map[e.target.id]])})},{rootMargin:"-45% 0px -50% 0px"});
-    Object.keys(map).forEach(function(id){var el=$(id);if(el)spy.observe(el)});
-  }
+  // ---- three pages: the menu switches between them (no-JS: everything stays on one page) ----
+  var panels={"try":$("p-try"),"difference":$("p-diff"),"learns":$("p-learn"),"yours":$("p-yours")},order=["try","difference","learns","yours"];
+  function owner(id){var el=id&&document.getElementById(id);if(!el)return null;for(var k in panels){if(panels[k].contains(el))return k}return null}
+  function show(hash,jump){var id=(hash||"").replace("#",""),k=panels[id]?id:(owner(id)||"try");
+    order.forEach(function(p){panels[p].hidden=p!==k});
+    place(links[order.indexOf(k)]);
+    var t=(!panels[id]&&id)?document.getElementById(id):null;
+    if(t)t.scrollIntoView();else if(jump)window.scrollTo(0,0);
+    window.dispatchEvent(new Event("resize"))}
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute("href");if(h.length<2)return;
+    e.preventDefault();try{history.replaceState(null,"",h)}catch(_){}show(h,true)});
+  window.addEventListener("hashchange",function(){show(location.hash,true)});
+  nav.classList.add("show");show(location.hash,false);
 
   // ---- sections settle in as you scroll to them (only ones below the fold; visible at rest) ----
   if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
