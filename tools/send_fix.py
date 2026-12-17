@@ -39,7 +39,11 @@ BLOCKED = ("data/", "memory-seed/", "LESSONS.md", "CLAUDE.md", "AGENTS.md",
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 HOME = re.compile(r"/(Users|home)/(?!\{\{)[A-Za-z0-9._-]+")
 PHONE = re.compile(r"(?<!\d)(\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?!\d)")
-NOT_NAMES = {"", "{{your_name}}", "your_name", "you", "me"}
+# Built from pieces so renaming the template ("{{YOUR_NAME}}" -> your name) can't rewrite it.
+MARKER = "{" + "{YOUR_NAME}" + "}"
+NOT_NAMES = {"", MARKER.lower(), "your_name", "you", "me"}
+# The sent commit carries this identity, never yours (git author lines are public).
+NEUTRAL = ("-c", "user.name=your-name-os user", "-c", "user.email=user@your-name-os.invalid")
 
 
 def sh(*cmd, cwd=ROOT, check=True):
@@ -79,7 +83,7 @@ def privacy_problems(patch, private_terms):
     return sorted(set(hits))
 
 
-def names_from_setup(local_text, template_marker="{{YOUR_NAME}}"):
+def names_from_setup(local_text, template_marker=MARKER):
     """Your name, read from what replaced {{YOUR_NAME}} in your copy."""
     names = set()
     for line in local_text.splitlines()[:5]:
@@ -91,7 +95,7 @@ def names_from_setup(local_text, template_marker="{{YOUR_NAME}}"):
 
 def names_from_claude_md(text):
     m = re.search(r"^## Who is (.+?)(?:\s+←.*)?$", text, re.M)
-    return {m.group(1).strip()} if m and "{{" not in m.group(1) else set()
+    return {m.group(1).strip()} if m and "{" + "{" not in m.group(1) else set()
 
 
 def pr_body(what, cause, fix, test):
@@ -123,27 +127,31 @@ def private_terms(extra):
     return terms
 
 
-def build_on_upstream(commit):
-    """Replay the commit on a fresh upstream copy. Returns (worktree_dir, patch, files)."""
-    sha = sh("git", "rev-parse", commit)
-    sh("git", "fetch", "--quiet", f"https://github.com/{UPSTREAM}.git", "main")
-    base = sh("git", "rev-parse", "FETCH_HEAD")
+def build_on_upstream(commit, base=None, root=ROOT):
+    """Replay the commit on a fresh upstream copy, as a neutral author.
+    Returns (worktree_dir, patch, files)."""
+    sha = sh("git", "rev-parse", commit, cwd=root)
+    if base is None:
+        sh("git", "fetch", "--quiet", f"https://github.com/{UPSTREAM}.git", "main", cwd=root)
+        base = "FETCH_HEAD"
+    base = sh("git", "rev-parse", base, cwd=root)
     wt = tempfile.mkdtemp(prefix="send-fix-")
     shutil.rmtree(wt)
-    sh("git", "worktree", "add", "--quiet", "--detach", wt, base)
-    r = subprocess.run(["git", "cherry-pick", sha], cwd=wt, capture_output=True, text=True)
+    sh("git", "worktree", "add", "--quiet", "--detach", wt, base, cwd=root)
+    r = subprocess.run(["git", *NEUTRAL, "cherry-pick", sha], cwd=wt, capture_output=True, text=True)
     if r.returncode != 0:
         subprocess.run(["git", "cherry-pick", "--abort"], cwd=wt, capture_output=True)
-        cleanup(wt)
+        cleanup(wt, root)
         raise RuntimeError("the fix doesn't apply cleanly to the current template "
                            "(it may depend on your personal edits). Send it as an issue instead.")
+    sh("git", *NEUTRAL, "commit", "--amend", "--no-edit", "--reset-author", "--quiet", cwd=wt)
     patch = sh("git", "diff", base, "HEAD", cwd=wt)
     files = sh("git", "diff", "--name-only", base, "HEAD", cwd=wt).splitlines()
     return wt, patch, files
 
 
-def cleanup(wt):
-    subprocess.run(["git", "worktree", "remove", "--force", wt], cwd=ROOT, capture_output=True)
+def cleanup(wt, root=ROOT):
+    subprocess.run(["git", "worktree", "remove", "--force", wt], cwd=root, capture_output=True)
 
 
 def run_tests(wt):

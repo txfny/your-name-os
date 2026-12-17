@@ -7,6 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location("send_fix", os.path.join(ROOT, "tools", "send_fix.py"))
 sf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sf)
+M = sf.MARKER  # never the literal: renaming the template would rewrite it
 
 
 def test_template_files_pass():
@@ -42,17 +43,38 @@ def test_privacy_scan_ignores_removed_lines_and_clean_code():
 
 
 def test_template_placeholder_paths_are_fine():
-    assert sf.privacy_problems("+`-Users-{{YOUR_NAME}}-your-name-os`", set()) == []
+    assert sf.privacy_problems(f"+`-Users-{M}-your-name-os`", set()) == []
 
 
 def test_name_is_read_from_their_setup():
     assert sf.names_from_setup("# Setup — for Jordan 🌿\n") == {"Jordan"}
-    assert sf.names_from_setup("# Setup — for {{YOUR_NAME}} 🌿\n") == set()
+    assert sf.names_from_setup(f"# Setup — for {M} 🌿\n") == set()
     assert sf.names_from_claude_md("## Who is Jordan  ← FILL THIS IN") == {"Jordan"}
-    assert sf.names_from_claude_md("## Who is {{YOUR_NAME}}  ← FILL THIS IN") == set()
+    assert sf.names_from_claude_md(f"## Who is {M}  ← FILL THIS IN") == set()
 
 
 def test_issue_link_fallback_carries_the_fix():
     url = sf.issue_url("Sleep: 7h counted as short", sf.pr_body("a", "b", "c", "d"), "+x")
     assert url.startswith(f"https://github.com/{sf.UPSTREAM}/issues/new?")
     assert "Root+cause" in url and "patch" in url
+
+
+def test_sent_commit_never_carries_your_name_or_email(tmp_path):
+    import subprocess
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=tmp_path, capture_output=True, text=True, check=True).stdout.strip()
+    git("init", "-q", "-b", "main")
+    git("-c", "user.name=t", "-c", "user.email=t@t.t", "commit", "-q", "--allow-empty", "-m", "base")
+    base = git("rev-parse", "HEAD")
+    (tmp_path / "rules").mkdir()
+    (tmp_path / "rules" / "x.yaml").write_text("a: 1\n")
+    git("add", "-A")
+    git("-c", "user.name=Jordan Lee", "-c", "user.email=jordan.lee@example.com", "commit", "-q", "-m", "fix")
+    wt, patch, files = sf.build_on_upstream("HEAD", base=base, root=str(tmp_path))
+    try:
+        who = subprocess.run(["git", "log", "-1", "--format=%an <%ae> | %cn <%ce>"], cwd=wt,
+                             capture_output=True, text=True).stdout
+        assert "Jordan" not in who and "example.com" not in who, who
+        assert files == ["rules/x.yaml"]
+    finally:
+        sf.cleanup(wt, str(tmp_path))
