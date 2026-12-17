@@ -2,6 +2,8 @@
 
 **a personal AI coach you actually trust — for your body, not against it. for anyone, any gender.**
 
+**try it in your browser first:** [txfny.github.io/your-name-os](https://txfny.github.io/your-name-os/)
+
 ![the room — a cozy dashboard that starts empty and fills in as you use it](docs/room-preview.jpg)
 
 *your room — the cozy dashboard. it starts empty on purpose and becomes yours as you live and talk. (this is the template; you name it, and it fills in.)*
