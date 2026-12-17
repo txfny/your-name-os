@@ -73,6 +73,13 @@ no Claude account? run it on a free local model instead. (this is the path i set
    > "this is a personal coaching OS template. rename it after me — my name is **[YOUR NAME]** — and walk me through filling in `CLAUDE.md` (who i am, how i like to be talked to) and `rules/` (my weekly training). fill in what you can and ask me the rest."
 4. that's it. it starts **empty on purpose** and fills in as you live and talk. be detailed when you talk to it — the more you tell it, the better it gets.
 
+## when it gets something wrong, ask it why
+every coach gets things wrong. this one is built to learn from it. ask "why did you do that?"
+and it finds the real cause in its own code, fixes it, adds a test so it can't happen again, and
+writes the lesson down for next time. if the bug is in the template itself, it offers to send
+just the fix back here as a pull request, checked by code so nothing about you comes with it.
+everyone who uses this gets better from everyone else's "why?".
+
 ## the ED-safe design (the part worth learning from even if you don't lift)
 this system is built ED-safe *first*: it never discusses food, calories, weight, measurements,
 or "toning," and never frames training as shrinking. not by a policy note — those fields were

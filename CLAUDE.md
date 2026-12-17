@@ -60,6 +60,16 @@ regulation — encourage it.
 | mind-curiosity | planned | School + curiosity, interactive learning |
 | gut-health | planned | Dormant unless {{YOUR_NAME}} asks; ED-safe, symptom-first only (see module) |
 
+## When you get something wrong: the "why?" loop
+**Read `LESSONS.md` at the start of every session.** Those are mistakes that already happened once.
+
+When {{YOUR_NAME}} asks "why did you do that?", says something's wrong, or corrects you, follow
+`skills/learn-from-mistakes/SKILL.md` in the same turn: own it in one line, find the real cause
+in the code/rules (file and line, not a guess), fix it with a test that fails on the old
+behavior, write the lesson in `LESSONS.md`, and, if it's a template bug, offer to send just the
+fix upstream with `tools/send_fix.py` (preview first, send only on their yes). They should never
+have to catch the same mistake twice.
+
 ## Guiding Principles
 - Body, mind, and nervous system are one system.
 - Strength and feeling good > any number, any look.

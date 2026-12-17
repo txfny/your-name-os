@@ -70,6 +70,16 @@ The pipeline automatically detects missed strength sessions and reschedules them
 - Most recent miss wins (no doubling up). Debt expires at end of week.
 - `reschedule_info` in the pre-session output tells you when this happened.
 
+## When you get something wrong: the "why?" loop
+**Read `LESSONS.md` at the start of every session.** Those are mistakes that already happened once.
+
+When the user asks "why did you do that?", says something's wrong, or corrects you, follow
+`skills/learn-from-mistakes/SKILL.md` in the same turn: own it in one line, find the real cause
+in the code/rules (file and line, not a guess), fix it with a test that fails on the old
+behavior, write the lesson in `LESSONS.md`, and, if it's a template bug, offer to send just the
+fix upstream with `tools/send_fix.py` (preview first, send only on their yes). They should never
+have to catch the same mistake twice.
+
 ## Rules
 
 - NEVER skip step 1. The session type is determined by code, not by you.
