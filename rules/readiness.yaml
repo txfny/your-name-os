@@ -97,7 +97,7 @@ tiers:
         justification:
           citation_key: hynynen_2006_rhr
       - signal: sleep_hours
-        condition: "5–7 hours"
+        condition: "5 to < 7 hours"
         justification:
           citation_key: watson_2017_sleep
       - signal: symptom_load
@@ -125,7 +125,7 @@ tiers:
         justification:
           citation_key: hynynen_2006_rhr
       - signal: sleep_hours
-        condition: "> 7 hours"
+        condition: ">= 7 hours"  # Watson 2015: adults need 7+; 7 counts as enough
         justification:
           citation_key: watson_2017_sleep
       - signal: symptom_load

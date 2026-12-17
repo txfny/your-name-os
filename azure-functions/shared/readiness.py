@@ -153,9 +153,10 @@ def compute_readiness(snapshot: dict, previous_session_flags: list = None,
         if sleep < 5:
             signals["sleep"] = {"tier": "LOW", "value": sleep,
                                 "reason": f"Sleep {sleep}hrs — below 5hr threshold"}
-        elif sleep <= 7:
+        elif sleep < 7:
+            # 7+ hours is the adult recommendation (Watson 2015), so 7 itself is enough.
             signals["sleep"] = {"tier": "MODERATE", "value": sleep,
-                                "reason": f"Sleep {sleep}hrs — suboptimal (5-7hr range)"}
+                                "reason": f"Sleep {sleep}hrs — a bit short (5 to under 7hr range)"}
         else:
             signals["sleep"] = {"tier": "HIGH", "value": sleep,
                                 "reason": f"Sleep {sleep}hrs — good"}
