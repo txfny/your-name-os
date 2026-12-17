@@ -286,6 +286,28 @@ main{gap:96px}
 .chapter .ctitle{font:italic 400 20px var(--serif);color:var(--ink-soft)}
 .chap.band .card{background:var(--paper-2)}
 @media (max-width:640px){main{gap:64px}.chap{gap:44px}.chap.band{padding-block:32px 40px}}
+
+/* fun, on touch only */
+.pill.sm{padding:5px 13px;font-size:15px}
+.presets{margin-bottom:14px}
+.presets .pill[aria-pressed="true"]{background:var(--sage-soft);border-color:var(--sage)}
+.sets{display:flex;gap:8px}
+.sets span{min-width:44px;text-align:center;font-family:var(--mono);font-size:16px;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:10px;padding:6px 0;background:var(--paper-2);transition:background .3s var(--ease),border-color .3s}
+.sets span.top{background:var(--sage-soft);border-color:var(--sage)}
+.sets span.tick{animation:tick .35s var(--ease)}
+@keyframes tick{0%{opacity:.3}100%{opacity:1}}
+#ldw .old{text-decoration:line-through;color:var(--ink-faint);margin-right:6px}
+#ldw .new{color:var(--ink);background:var(--sage-soft);border-radius:6px;padding:0 6px;font-size:20px}
+.own{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.own input{flex:1;min-width:140px;font:italic 300 16px var(--serif);color:var(--ink);background:var(--paper);border:1px solid var(--ink-faint);border-radius:999px;padding:8px 14px;min-height:40px}
+.own input:focus{outline:2px solid var(--honey);outline-offset:1px}
+.storytabs{display:flex;flex-direction:column;gap:12px}
+.storytabs [role=tab][aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.storycard{min-height:180px}
+.storycard .bt{animation:tick .35s var(--ease)}
+.storycard .when{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px}
+.storycard q{font-style:italic;quotes:none}
+.mini{border:0;background:none;font:italic 15px var(--serif);color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pre{opacity:1;transform:none}#nav,#toast{transform:translate(-50%,0)!important}}
 </style>
 
@@ -361,6 +383,13 @@ main{gap:96px}
   <h2>how should you train today?</h2>
   <p class="soft">tell it about your morning. a chatbot asked the same thing again guesses fresh every time. the coach gives you the same answer, with a receipt.</p>
   <div class="card"><span class="tape"></span>
+    <div class="row presets" role="group" aria-label="pick a morning">
+      <span class="soft" style="font-size:15px">pick a morning:</span>
+      <button class="pill sm" type="button" data-m="great">slept great</button>
+      <button class="pill sm" type="button" data-m="late">late night out</button>
+      <button class="pill sm" type="button" data-m="stress">stressful week</button>
+      <button class="pill sm" type="button" data-m="sick">a bit sick</button>
+    </div>
     <div class="demo" id="demoWrap">
       <div class="ctls" style="display:flex;flex-direction:column;gap:14px;grid-column:1/-1">
       <div class="ctl"><label for="sl">sleep <output id="slO">7.5 h</output></label><input id="sl" type="range" min="4" max="9.5" step="0.5" value="7.5"></div>
@@ -418,12 +447,13 @@ main{gap:96px}
       <span class="lbl">problem</span><span>"gentle" apps can feel like they never push you.</span>
       <span class="lbl">so</span><span>it tracks every lift, tells you how hard to go today, and moves your weight up only when you've earned it. here's what that looks like:</span>
     </div>
-    <div class="lift" style="margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)" role="img" aria-label="A progression receipt: goblet squat goes from 25 to 30 pounds, earned by three sets of twelve at an easy effort">
-    <div class="lbl">progression receipt</div>
-    <div class="liftrow"><span class="ex">goblet squat</span><span class="ld"><span class="old">25</span><span class="arrow" aria-hidden="true">→</span><span class="new">30</span> lb</span></div>
-    <div class="earned"><span class="ok" aria-hidden="true">✓</span> earned: 3 sets of 12 last session, every set felt like you had more</div>
-    <div class="next">next time: 3 × 8 at 30 lb, then build back up to 12. reps first, then weight.</div>
-  </div>
+    <div class="lift" id="lift" style="margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)">
+      <div class="lbl">try it · log a few sessions</div>
+      <div class="liftrow"><span class="ex">goblet squat</span><span class="ld" id="ldw" aria-live="polite">25 lb</span></div>
+      <div class="sets" id="sets" aria-label="reps per set"><span>10</span><span>11</span><span>10</span></div>
+      <div class="earned" id="lmsg">aim: 12 reps on every set, feeling like you had more in the tank.</div>
+      <button class="pill" id="logbtn" type="button">log a session</button>
+    </div>
   </div>
 </section>
 
@@ -459,6 +489,7 @@ main{gap:96px}
       <button class="pill" type="button" data-r="spanish">learning spanish</button>
       <button class="pill" type="button" data-r="film">film photography</button>
     </div>
+    <form class="own" id="own" autocomplete="off"><label class="soft" for="ownIn" style="font-size:15px">or type yours:</label><input id="ownIn" maxlength="24" placeholder="skateboarding, my cat..." enterkeyhint="done"><button class="pill sm" type="submit">add room</button></form>
     <div class="mini" id="doors" style="margin-top:12px">
       <div class="door"><span class="d" style="background:var(--blush)"></span><span class="n">today</span><span class="pv">how you're doing</span></div>
       <div class="door"><span class="d" style="background:var(--dusk)"></span><span class="n">someday</span><span class="pv">little wants, big ones</span></div>
@@ -523,17 +554,11 @@ main{gap:96px}
 <section id="story">
   <div class="lbl">how it started</div>
   <h2>five years and a lot of broken prototypes</h2>
-  <div class="story">
-    <div class="beat"><div class="when">2020</div>
-      <p><q>i started working out with zero plans. just a goal and a dream. youtube videos in my living room, showing up to the gym and hoping the workouts i found online will work.</q></p></div>
-    <div class="beat"><div class="when">late 2023 · the first agent</div>
-      <p>i built a coaching agent with a custom gpt. <q>it worked for a while. then it forgot what i lifted last week, started giving me the same workout twice, and i gaslit myself for a while thinking "maybe i'm supposed to repeat this."</q> i made versions for my sister and my friend. <q>same problem times three.</q></p></div>
-    <div class="beat"><div class="when">a year of guessing</div>
-      <p><q>back to asking chatgpt for a template week, getting bored of it, asking for another one. basically back to guessing.</q> but i was learning how models actually work, from a mentor who taught me how they store and retrieve information. <q>and at some point i looked at my old fitness agent and thought, i actually know how to fix this now.</q></p></div>
-    <div class="beat"><div class="when">the rebuild that broke</div>
-      <p><q>two instances of the same ai in the same project gave me completely different workouts for the same day. same rules, same data, two different answers.</q> <q>so i stripped it all back and started giving the model less responsibility, not more.</q></p></div>
-    <div class="beat now"><div class="when">now</div>
-      <p><q>it doesn't forget anymore. it doesn't confidently tell me to squat a weight i haven't hit yet.</q> it worked so well for me that i made a copy anyone can make their own.</p></div>
+  <div class="storytabs">
+    <div class="row" role="tablist" aria-label="the story, year by year"><button class="pill sm" type="button" role="tab" aria-selected="true" data-b="0">2020</button><button class="pill sm" type="button" role="tab" aria-selected="false" data-b="1">late 2023</button><button class="pill sm" type="button" role="tab" aria-selected="false" data-b="2">a year of guessing</button><button class="pill sm" type="button" role="tab" aria-selected="false" data-b="3">the rebuild that broke</button><button class="pill sm" type="button" role="tab" aria-selected="false" data-b="4">now</button></div>
+    <div class="storycard card"><div class="bt" role="tabpanel" data-b="0"><div class="when">2020</div><p><q>i started working out with zero plans. just a goal and a dream. youtube videos in my living room, showing up to the gym and hoping the workouts i found online will work.</q></p></div><div class="bt" role="tabpanel" data-b="1" hidden><div class="when">late 2023 · the first agent</div><p>i built a coaching agent with a custom gpt. <q>it worked for a while. then it forgot what i lifted last week, started giving me the same workout twice, and i gaslit myself for a while thinking "maybe i'm supposed to repeat this."</q> i made versions for my sister and my friend. <q>same problem times three.</q></p></div><div class="bt" role="tabpanel" data-b="2" hidden><div class="when">a year of guessing</div><p><q>back to asking chatgpt for a template week, getting bored of it, asking for another one. basically back to guessing.</q> but i was learning how models actually work, from a mentor who taught me how they store and retrieve information. <q>and at some point i looked at my old fitness agent and thought, i actually know how to fix this now.</q></p></div><div class="bt" role="tabpanel" data-b="3" hidden><div class="when">the rebuild that broke</div><p><q>two instances of the same ai in the same project gave me completely different workouts for the same day. same rules, same data, two different answers.</q> <q>so i stripped it all back and started giving the model less responsibility, not more.</q></p></div><div class="bt" role="tabpanel" data-b="4" hidden><div class="when">now</div><p><q>it doesn't forget anymore. it doesn't confidently tell me to squat a weight i haven't hit yet.</q> it worked so well for me that i made a copy anyone can make their own.</p></div>
+      <div class="row" style="justify-content:space-between;margin-top:12px"><button class="mini" id="bprev" type="button">← back</button><span class="lbl" id="bcount">1 of 5</span><button class="mini" id="bnext" type="button">next →</button></div>
+    </div>
   </div>
 </section>
 
@@ -717,6 +742,39 @@ main{gap:96px}
     var done=function(){toast("copied ✓")};
     try{navigator.clipboard.writeText(t).then(done,function(){sel(b.dataset.c)})}catch(e){sel(b.dataset.c)}})});
   function sel(id){var r=document.createRange();r.selectNodeContents($(id));var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+
+
+  // ---- morning presets ----
+  var PRE={great:[8.5,8,0,0],late:[5.5,5,2,6],stress:[6.5,4,3,4],sick:[7,3,8,9]};
+  document.querySelectorAll("[data-m]").forEach(function(b){b.addEventListener("click",function(){var v=PRE[b.dataset.m];
+    sl.value=v[0];en.value=v[1];sy.value=v[2];rh.value=v[3];coach();
+    document.querySelectorAll("[data-m]").forEach(function(o){o.setAttribute("aria-pressed",o===b)})})});
+  [sl,en,sy,rh].forEach(function(i){i.addEventListener("input",function(){document.querySelectorAll("[data-m]").forEach(function(o){o.setAttribute("aria-pressed","false")})})});
+
+  // ---- log a session: double progression you can feel ----
+  var SESS=[[10,11,10],[11,12,11],[12,12,12]],si=0;
+  function showSets(arr,ticked){var el=$("sets");el.innerHTML=arr.map(function(r){return '<span class="'+(r>=12?"top ":"")+(ticked?"tick":"")+'">'+r+'</span>'}).join("")}
+  $("logbtn").addEventListener("click",function(){
+    if(si===-1){si=0;$("ldw").textContent="25 lb";showSets(SESS[0],true);$("lmsg").innerHTML="aim: 12 reps on every set, feeling like you had more in the tank.";this.textContent="log a session";return}
+    si++;
+    if(si<SESS.length){showSets(SESS[si],true);$("lmsg").innerHTML=si===2?"12 on every set, and it felt easy. that's the trigger.":"getting closer: "+SESS[si].filter(function(r){return r>=12}).length+" of 3 sets at 12.";if(si===2)this.textContent="log the next one";return}
+    $("ldw").innerHTML='<span class="old">25</span><span class="new">30</span> lb';showSets([8,8,8],true);
+    $("lmsg").innerHTML='<span class="ok" aria-hidden="true">✓</span> earned. the weight goes up 5 lb and reps reset to 8. now build back to 12. <em>reps first, then weight.</em>';
+    this.textContent="start over";si=-1});
+
+  // ---- type your own room ----
+  $("own").addEventListener("submit",function(e){e.preventDefault();var v=($("ownIn").value||"").trim().toLowerCase().slice(0,24);if(!v)return;
+    var d=document.createElement("div");d.className="door new";
+    var dot=document.createElement("span");dot.className="d";dot.style.background="var(--sage)";
+    var n=document.createElement("span");n.className="n";n.textContent="the "+v+" room";
+    var pv=document.createElement("span");pv.className="pv";pv.textContent="yours. it keeps it filled in";
+    d.appendChild(dot);d.appendChild(n);d.appendChild(pv);$("doors").appendChild(d);$("ownIn").value="";toast("new room: the "+v+" room")});
+
+  // ---- the story, year by year ----
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab][data-b]')),pans=[].slice.call(document.querySelectorAll('.bt[data-b]')),bi2=0;
+  function beat(i){bi2=(i+pans.length)%pans.length;pans.forEach(function(p,k){p.hidden=k!==bi2});tabs.forEach(function(t,k){t.setAttribute("aria-selected",k===bi2)});$("bcount").textContent=(bi2+1)+" of "+pans.length}
+  tabs.forEach(function(t,k){t.addEventListener("click",function(){beat(k)})});
+  $("bprev").addEventListener("click",function(){beat(bi2-1)});$("bnext").addEventListener("click",function(){beat(bi2+1)});
 
   // ---- toast ----
   var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},1600)}
