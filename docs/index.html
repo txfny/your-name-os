@@ -23,21 +23,8 @@
   --bad:#C0705E;
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light; /* always the room: warm paper, even when the phone is in dark mode */
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#2A2520; --paper-2:#332D27; --paper-3:#3D362E;
-  --ink:#EFE6D6; --ink-soft:#CFC3AF; --ink-faint:#9A8E7A;
-  --line:rgba(239,230,214,.30); --line-soft:rgba(239,230,214,.14);
-  --honey:#D9AE62; --sage:#A9BC93; --sage-soft:#4F5C44;
-  --blush:#D9A393; --blush-soft:#5C4640; --dusk:#8F7A98; --skyblue:#5F7D82; --win-sky:#3F5452;
-  --bad:#E08B77; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#2A2520; --paper-2:#332D27; --paper-3:#3D362E;
-  --ink:#EFE6D6; --ink-soft:#CFC3AF; --ink-faint:#9A8E7A;
-  --line:rgba(239,230,214,.30); --line-soft:rgba(239,230,214,.14);
-  --honey:#D9AE62; --sage:#A9BC93; --sage-soft:#4F5C44;
-  --blush:#D9A393; --blush-soft:#5C4640; --dusk:#8F7A98; --skyblue:#5F7D82; --win-sky:#3F5452;
-  --bad:#E08B77; color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-weight:300;font-size:17px;line-height:1.6;
