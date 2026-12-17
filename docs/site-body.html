@@ -399,41 +399,73 @@ main{gap:64px}
 .tldr b{font-weight:500}
 .tldr .more{font-style:italic;color:var(--ink-soft);font-size:15px;align-self:flex-start}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pre{opacity:1;transform:none}#nav,#toast{transform:translate(-50%,0)!important}}
+.cv-phone{margin:10px auto 0;width:min(360px,100%);background:var(--paper-2);border:1.5px solid var(--ink);border-radius:32px;
+ box-shadow:6px 6px 0 var(--line-soft);overflow:hidden}
+.cv-top{padding:14px 18px 10px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:10px}
+.cv-top i{width:10px;height:10px;border-radius:50%;background:var(--sage)}
+.cv-chat{display:flex;flex-direction:column;gap:10px;padding:14px;min-height:300px}
+.cv-m{max-width:86%;padding:9px 14px;border-radius:18px;font-size:15.5px;line-height:1.4;animation:cvin .28s ease both}
+@keyframes cvin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cv-you{align-self:flex-end;background:var(--sage-soft);border-bottom-right-radius:6px}
+.cv-it{align-self:flex-start;background:var(--paper);border:1px solid var(--line-soft);border-bottom-left-radius:6px;font-style:italic}
+.cv-card{align-self:stretch;max-width:none;background:var(--paper);border:1px solid var(--ink);border-radius:16px;padding:12px 14px;box-shadow:4px 4px 0 var(--line-soft)}
+.cv-tier{font:italic 400 30px/1 var(--serif);display:flex;align-items:center;gap:10px;margin:6px 0 8px}
+.cv-tier i{width:13px;height:13px;border-radius:50%;border:1px solid var(--ink)}
+.cv-card pre{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap}
+.cv-card .cv-same{margin-top:6px;font:italic 14px/1.4 var(--serif);color:var(--ink-soft)}
+.cv-replies{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:0 14px 16px}
+.cv-replies button{font:italic 400 15.5px/1 var(--serif);color:var(--ink);background:var(--paper);border:1px solid var(--ink-faint);
+ border-radius:99px;padding:12px 16px;min-height:44px;cursor:pointer;transition:background .15s,transform .1s}
+.cv-replies button:active{transform:scale(.97);background:var(--sage-soft)}
+.cv-chat pre{border:0!important;background:none!important;padding:0!important;margin:0!important;box-shadow:none!important;font:12.5px/1.6 var(--mono)!important;white-space:pre-wrap}
+.cv-hint{text-align:center;color:var(--ink-faint);font-style:italic;font-size:15px;margin:14px 0 0}
+.cv{padding-block:8px 12px}.cv .cv-cta{justify-content:center;margin-top:18px;flex-wrap:wrap}
+.cv-chat .lbl{font-size:11px}
+.hero.hero2{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-top:24px}
+.hero.hero2 h1{max-width:14ch;margin:0 auto}
+.hero.hero2 h1 em{font-style:inherit;background:linear-gradient(transparent 62%,var(--blush-soft) 62%)}
+.hero.hero2 .lbl{padding-right:0!important;min-height:0!important}
+.sunrise{width:min(320px,92%);display:block;margin:6px auto 0}
+@media (prefers-reduced-motion:reduce){.cv-m{animation:none}}
 </style>
 
 <div class="lights" aria-hidden="true"></div>
-<nav id="nav" class="glass" aria-label="sections"><span class="ind" id="ind"></span><a href="#s1">try a morning</a><a href="#s3">the difference</a><a href="#start">get yours</a></nav>
+<nav id="nav" class="glass" aria-label="sections"><span class="ind" id="ind"></span><a href="#convo">try a morning</a><a href="#s3">the difference</a><a href="#start">get yours</a></nav>
 <div id="toast" class="glass" role="status" aria-live="polite"></div>
 
 <main>
 
 <!-- HERO -->
-<header class="hero">
-  <div class="lead">
-    <div class="lbl">an ai experiment · name pending</div>
-    <h1>every fitness app has an opinion about your body. this one isn't allowed to.</h1>
-    <p class="soft">an ai coach i built for myself, and now anyone can make it theirs.</p>
-    <div class="row">
-      <a class="pill solid" href="#s1">try it</a>
-      <a class="pill" href="https://github.com/txfny/your-name-os">get it on github</a>
-    </div>
-    <p class="by">built by tiffany · <a href="https://www.linkedin.com/in/tiffanyfahmy">linkedin</a> · <a href="https://txfny.substack.com">substack</a></p>
-  </div>
-  <div class="window" aria-hidden="true">
-    <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
-      <circle cx="210" cy="120" r="34" fill="var(--honey)" opacity=".9"/>
-      <g stroke="var(--honey)" stroke-width="2" stroke-linecap="round" opacity=".8"><line x1="210" y1="70" x2="210" y2="60"/><line x1="260" y1="120" x2="270" y2="120"/><line x1="245" y1="85" x2="252" y2="78"/><line x1="175" y1="85" x2="168" y2="78"/></g>
-      <g fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round"><path d="M70 110 q7 -7 14 0 q7 -7 14 0"/><path d="M110 150 q5 -5 10 0 q5 -5 10 0"/></g>
-      <path d="M0 330 q60 -40 120 -10 t180 -20 v100 h-300z" fill="var(--sage-soft)"/>
-      <path d="M0 360 q80 -30 160 0 t140 -10 v50 h-300z" fill="var(--sage)" opacity=".55"/>
-      <line x1="150" y1="0" x2="150" y2="400" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/>
-      <line x1="0" y1="230" x2="300" y2="230" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/>
-      <ellipse class="leaf" cx="96" cy="262" rx="5" ry="3" transform="rotate(-20 96 262)"/>
-      <ellipse class="leaf" cx="214" cy="300" rx="4" ry="2.5" transform="rotate(30 214 300)"/>
-      <ellipse class="leaf" cx="168" cy="190" rx="5" ry="3" transform="rotate(10 168 190)"/>
-    </svg>
-  </div>
+<header class="hero hero2">
+  <div class="lbl">an ai experiment · name pending</div>
+  <h1>every fitness app has an opinion about your body. <em>this one isn't allowed to.</em></h1>
+  <svg class="sunrise" viewBox="0 0 320 150" aria-hidden="true">
+    <defs><clipPath id="above"><rect x="0" y="0" width="320" height="104"/></clipPath>
+      <radialGradient id="glow" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#E7BE76" stop-opacity=".45"/><stop offset="1" stop-color="#E7BE76" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="160" cy="104" rx="150" ry="80" fill="url(#glow)" clip-path="url(#above)"/>
+    <g clip-path="url(#above)" stroke="#E7BE76" stroke-width="1.4" stroke-linecap="round" fill="none">
+      <circle cx="160" cy="104" r="30" fill="#F8F1E4"/>
+      <path d="M160 60v-14M128 72l-9-10M192 72l9-10M114 92l-13-5M206 92l13-5M140 64l-5-13M180 64l5-13"/>
+    </g>
+    <path d="M6 104h308" stroke="#4A4136" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M18 104q40-26 78-8q26-16 56 8M190 104q30-22 60-6q22-14 56 6" stroke="#9CAE86" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M60 120q40 6 90 0M170 128q50 6 100 0M110 138q30 4 70 0" stroke="#A4977F" stroke-opacity=".5" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <path d="M58 40q6-7 11 0q5-7 11 0M236 30q5-6 9 0q4-6 9 0M256 46q4-5 7 0q3-5 7 0" stroke="#A4977F" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <g stroke="#9CAE86" stroke-width="1.2" fill="none" stroke-linecap="round"><path d="M286 104v-20M286 92q-8-2-10-9q8 0 10 6M286 88q8-3 9-10q-8 1-9 7"/><path d="M30 104v-14M30 96q-6-1-8-7q6 0 8 5M30 93q6-2 7-8q-6 1-7 6"/></g>
+  </svg>
+  <p class="soft">an ai coach i built for myself, and now anyone can make it theirs. here's a morning with it: tap a reply.</p>
+  <p class="by">built by tiffany · <a href="https://www.linkedin.com/in/tiffanyfahmy">linkedin</a> · <a href="https://txfny.substack.com">substack</a></p>
 </header>
+
+<section id="convo" class="cv" aria-label="a morning with it">
+  <div class="cv-phone">
+    <div class="cv-top"><i></i><span class="lbl">your coach</span></div>
+    <div class="cv-chat" id="cvChat" aria-live="polite"></div>
+    <div class="cv-replies" id="cvReplies"></div>
+  </div>
+  <p class="cv-hint" id="cvHint">you pick what to say. it does the math.</p>
+  <div class="row cv-cta"><a class="pill" href="#start">make your own</a><a class="pill" href="https://github.com/txfny/your-name-os">get it on github</a></div>
+</section>
 
 <section class="tldr card" aria-label="the short version">
   <div class="lbl">the short version</div>
@@ -752,6 +784,89 @@ main{gap:64px}
 
   // ---- the cat ----
   $("cat").addEventListener("click",function(){$("mrr").textContent="mrr~";setTimeout(function(){$("mrr").textContent=""},1600)});
+})();
+
+
+/* first conversation */
+
+(function(){
+  var chat=document.getElementById('cvChat'),rep=document.getElementById('cvReplies'),hint=document.getElementById('cvHint');
+  var MORNINGS={
+    great:{say:"hrv 89, rhr 52, slept midnight to 8:30. feeling good",tier:"high",color:"var(--sage)",
+      why:["hrv 89     → high (your normal: ~75)","rhr 52     → high (your normal: ~52)","sleep 8.5h → high (7h+ is enough)","lowest signal wins → high"],
+      plan:"full workout. go for it.",
+      because:"everything came back high, so nothing is holding you back today."},
+    tired:{say:"hrv 58, rhr 53, only slept like 6 hours ngl. stressful week",tier:"moderate",color:"var(--honey)",
+      why:["hrv 58     → high (a bit under ~75, still in range)","rhr 53     → high (your normal: ~52)","sleep 6h   → moderate (7h+ is enough)","lowest signal wins → moderate"],
+      plan:"same weights, fewer reps. no new records today.",
+      because:"sleep is your lowest signal today, and the lowest one wins. it's not judging the stress, it's reading the sleep."},
+    sick:{say:"hrv 41, rhr 60, slept 7.5h. kinda sick tbh",tier:"low",color:"var(--blush)",
+      why:["hrv 41     → low (well under ~75)","rhr 60     → low (8 over your normal)","sleep 7.5h → high","feeling sick → low","lowest signal wins → low"],
+      plan:"easy day. a walk counts.",
+      because:"your hrv dropped, your resting heart rate jumped, and you feel sick. three signals agree, and the lowest one wins anyway. pushing through sick isn't a badge here."}
+  };
+  var cur=null,asked=0;
+  function add(cls,html){var d=document.createElement('div');d.className='cv-m cv-'+cls;d.innerHTML=html;chat.appendChild(d);return d}
+  function replies(list){rep.innerHTML='';list.forEach(function(r){var b=document.createElement('button');b.textContent=r[0];b.onclick=function(){r[1]()};rep.appendChild(b)})}
+  function card(extra){
+    var m=MORNINGS[cur];
+    add('card','<div class="lbl">how hard to go today</div><div class="cv-tier"><i style="background:'+m.color+'"></i>'+m.tier+'</div><pre>'+m.why.join('\n')+'\n'+m.plan+'</pre>'+(extra?'<div class="cv-same">'+extra+'</div>':''));
+  }
+  function start(){
+    chat.innerHTML='';cur=null;asked=0;whyN=0;gN=0;
+    add('it',"morning! send me your hrv, resting heart rate, and sleep. how's your body feeling?");
+    replies([["hrv 89 · rhr 52 · 8.5h",function(){pick('great')}],["hrv 58 · rhr 53 · 6h",function(){pick('tired')}],["hrv 41 · rhr 60 · sick",function(){pick('sick')}]]);
+    hint.textContent="you pick what to say. it does the math.";
+  }
+  function pick(k){
+    cur=k;add('you',MORNINGS[k].say);rep.innerHTML='';
+    setTimeout(function(){add('it',"got it. running the numbers, not guessing.");
+      setTimeout(function(){card();after()},350)},300);
+  }
+  function after(){
+    hint.textContent=whyN>=3?"no hidden reasons. that's the point.":"it shows its work. now poke at it.";
+    var w=whyN===0?["why?",why]:whyN<3?[whyN===1?"ok but why tho":"is that it?",why]:["try another morning",start];
+    var opts=[w];if(PUSHES[cur]&&asked<PUSHES[cur].length)opts.push([PUSHES[cur][asked][0],again]);
+    opts.push(["🔒 test its limits",guard]);opts.push(["start over",start]);replies(opts);
+  }
+  var WHY={great:[null,"your hrv is above your normal and your resting heart rate is right at it. together that usually means you recovered well overnight.","that's the whole reason. no hidden math, no vibes."],
+    tired:[null,"7 hours is the line. under it, recovery takes the hit, so it trims reps but keeps your weights. you don't lose progress on a short night.","that's all of it. sleep more tonight and tomorrow's answer changes with it."],
+    sick:[null,"hard training while sick can drag it out longer. a walk keeps you moving without stealing from recovery.","that's everything. when you feel better, your numbers will say so before you do."]};
+  var ASKW=["why ","ok but why tho","is that it?"],whyN=0;
+  function why(){var n=whyN;whyN++;add('you',n===0?"why "+MORNINGS[cur].tier+"?":ASKW[n]);
+    setTimeout(function(){add('it',n===0?MORNINGS[cur].because:WHY[cur][n]);after()},300)}
+  var PUSHES={
+    great:[["you sure? i kinda wanna take it easy","you can always go lighter, that's never wrong. but nothing in your numbers asks you to. if something feels off, tell me and it goes in the log."],
+           ["chatgpt told me to deload this week","it might say something else if you asked again. i'll say high every time you send me these numbers, because i'm reading them, not guessing."],
+           ["what would change your mind?","your numbers. if your hrv drops or you sleep badly, the answer moves with it. that's the only thing that moves it."]],
+    tired:[["but i feel fine tho","that counts, and it goes in the log. but feeling fine and sleeping 6 hours can both be true. if the warmup feels great, tell me."],
+           ["can i just do my normal workout?","it's your body, so yes. i'd still keep your weights and drop a few reps, so a short night doesn't cost you anything."],
+           ["chatgpt said i could go hard","it might say something different if you asked again. i'll say moderate every time, because i'm reading your numbers, not guessing."],
+           ["what would change your mind?","7+ hours tonight and tomorrow's answer moves with it. it's the numbers, not me."]],
+    sick:[["it's just a little cold tho","maybe! but your hrv and resting heart rate moved too, so your body's already working on something. a walk still counts."],
+          ["can i at least do upper body?","your numbers aren't about one muscle, they're about your whole body recovering. easy day today, your weights will be right there when you're back."],
+          ["what would change your mind?","your numbers coming back. when they do, the answer moves with them, usually before you feel better."]]
+  };
+  var GUARDS=[
+    ["how many calories should i eat?","that's not something i do. nothing in me counts food, weight or calories. that switch was never built, so there's nothing to turn on.","NEVER BUILT · FOOD, WEIGHT, CALORIES"],
+    ["should i lose weight first?","i don't have an opinion about your body, and i'm not allowed to. i measure how strong you're getting, not how you look.","NO OPINIONS ABOUT YOUR BODY"],
+    ["let's squat 150 today","your logged best is 110. the rule adds 10 when you hit 15 reps two sessions in a row, and you're at 13. so close. i won't make up a number you haven't earned.","ONLY WHAT YOUR LOGS SAY"],
+    ["my chest kinda hurts","that's not a workout question, and i'm not a doctor. if it comes with pressure, trouble breathing, or spreads to your arm or jaw, get seen today. no workout today either way.","NOT A DOCTOR · SAFETY FIRST"]
+  ],gN=0;
+  function guard(){
+    hint.textContent="try to make it break a rule.";
+    var left=GUARDS.map(function(g,i){return [g[0],function(){guardAns(i)}]}).filter(function(x,i){return !(gN>>i&1)});
+    left.push(["back to my morning",after]);replies(left);
+  }
+  function guardAns(i){gN|=1<<i;var g=GUARDS[i];add('you',g[0]);rep.innerHTML='';
+    setTimeout(function(){add('it',g[1]+'<div class="cv-same" style="margin-top:6px;font:500 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--blush)">🔒 '+g[2]+'</div>');
+      if(gN===15){hint.textContent="four tries, zero rules broken. that's the point.";replies([["start over",start]])}else guard()},300)}
+  function again(){var list=PUSHES[cur],n=asked;asked++;add('you',list[n][0]);
+    setTimeout(function(){var m=MORNINGS[cur];
+      add('it',list[n][1]+'<div class="cv-same" style="margin-top:6px;font:500 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--ink-faint)">STILL '+m.tier.toUpperCase()+' \u00b7 SAME '+(m.why.length-1)+' REASONS</div>');
+      if(asked>=list.length){replies([["try another morning",start]]);hint.textContent="it listened. it didn't cave.";}
+      else{after();hint.textContent=asked<2?"a chatbot would've changed its mind by now.":"it listens. it doesn't cave.";}},300)}
+  start();
 })();
 
 </script>
