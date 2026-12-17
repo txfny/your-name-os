@@ -241,6 +241,30 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
 /* toast: a glass note that rises, then goes */
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);transform:translate(-50%,12px);opacity:0;z-index:30;padding:9px 18px;border-radius:999px;font:italic 400 15px var(--serif);color:var(--ink);transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+.lift{display:flex;flex-direction:column;gap:6px;max-width:460px;padding:16px 18px}
+.liftrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.liftrow .ex{font:italic 400 22px var(--serif)}
+.liftrow .ld{font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.liftrow .old{text-decoration:line-through;text-decoration-color:var(--ink-faint);color:var(--ink-faint)}
+.liftrow .arrow{margin:0 6px;color:var(--ink-faint)}
+.liftrow .new{font-size:22px;color:var(--ink);background:var(--sage-soft);border-radius:6px;padding:0 6px}
+.lift .earned{font-size:15px}
+.lift .ok{color:#6E8A58;font-weight:500;margin-right:4px}
+.lift .next{font-size:14px;color:var(--ink-soft);font-style:italic;border-top:1px dashed var(--line);padding-top:6px}
+.featgrid{display:flex;flex-direction:column;gap:inherit}
+/* laptops: a size up, and the feature cards use the width */
+@media (min-width:900px){
+  body{font-size:19px}
+  main{max-width:960px}
+  .hero .lead p.soft{font-size:19px}
+  .featgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+  .featgrid>.feat>.card{height:100%}
+  .pst{font-size:17px}
+  .msg{font-size:16.5px}
+  .story{max-width:720px}
+}
+@media (max-width:899px){.featgrid{gap:72px}}
+@media (max-width:640px){.featgrid{gap:48px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pre{opacity:1;transform:none}#nav,#toast{transform:translate(-50%,0)!important}}
 </style>
 
@@ -344,8 +368,15 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
   <div class="lbl">what makes it different</div>
   <h2>four things it does that most coaches don't</h2>
   <p class="soft">and it's still a real coach: it tracks your lifts, moves your weights up when you've earned it, and tells you how hard to go today.</p>
+  <div class="lift card" role="img" aria-label="A progression receipt: goblet squat goes from 25 to 30 pounds, earned by three sets of twelve at an easy effort">
+    <div class="lbl">progression receipt</div>
+    <div class="liftrow"><span class="ex">goblet squat</span><span class="ld"><span class="old">25</span><span class="arrow" aria-hidden="true">→</span><span class="new">30</span> lb</span></div>
+    <div class="earned"><span class="ok" aria-hidden="true">✓</span> earned: 3 sets of 12 last session, every set felt like you had more</div>
+    <div class="next">next time: 3 × 8 at 30 lb, then build back up to 12. reps first, then weight.</div>
+  </div>
 </section>
 
+<div class="featgrid">
 <section class="feat" id="normal">
   <div class="card"><span class="tape" style="background:var(--sage-soft)"></span>
     <div class="lbl">1 · it learns your normal</div>
@@ -418,6 +449,8 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
     <button class="pill" id="play" type="button" style="margin-top:8px">walk me through it</button>
   </div>
 </section>
+
+</div>
 
 <section id="local">
   <p class="soft" style="text-align:center;margin:0 auto"><em>and it stays yours:</em> your data is plain files on your own laptop. no account, no cloud, nothing to sell.</p>
@@ -655,7 +688,7 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
   // ---- sections settle in as you scroll to them (only ones below the fold; visible at rest) ----
   if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     var vh=window.innerHeight,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("pre");io.unobserve(e.target)}})},{threshold:.12});
-    document.querySelectorAll("main > section, main > .feat").forEach(function(el){if(el.getBoundingClientRect().top>vh){el.classList.add("rv","pre");io.observe(el)}});
+    document.querySelectorAll("main > section, .featgrid > .feat").forEach(function(el){if(el.getBoundingClientRect().top>vh){el.classList.add("rv","pre");io.observe(el)}});
   }
 
   // ---- the cat ----

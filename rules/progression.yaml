@@ -86,7 +86,7 @@ strength:
   description: >
     Increase reps first within the 8–12 range. Once 12 reps are hit on all
     sets with RPE ≤ 7, increase load and reset reps to 8. This is how they
-    gets measurably stronger over time — the whole point is capability.
+    get measurably stronger over time — the whole point is capability.
   rpe_rules:
     - condition: all_prescribed_reps_completed AND rpe <= 7
       action: advance (increase reps or load per double progression)
