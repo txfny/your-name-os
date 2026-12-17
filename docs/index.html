@@ -51,7 +51,7 @@ section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:40px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
 /* lights */
-.lights{position:fixed;top:0;left:0;right:0;z-index:4;pointer-events:none;line-height:0}
+.lights{position:absolute;top:0;left:0;right:0;z-index:4;pointer-events:none;line-height:0}
 .lights .wire{fill:none;stroke:var(--ink-faint);stroke-width:1;opacity:.6}
 .lights .bulb{fill:var(--honey);stroke:var(--ink-faint);stroke-width:.7;filter:drop-shadow(0 0 3px rgba(231,190,118,.8))}
 
@@ -212,8 +212,8 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
 /* ---- motion, apple-style: purposeful, brief, follows you, optional ---- */
 :root{--ease:cubic-bezier(.22,1,.36,1)}
 /* liquid glass: only on the floating controls layer, never on content */
-.glass{backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);
-  background:color-mix(in srgb,var(--paper-2) 58%,transparent);border:1px solid rgba(255,255,255,.6);
+.glass{backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
+  background:color-mix(in srgb,var(--paper-2) 86%,transparent);border:1px solid rgba(255,255,255,.7);
   box-shadow:0 10px 28px -12px rgba(74,65,54,.38),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(74,65,54,.08)}
 #nav{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 44px);transform:translate(-50%,-8px);opacity:0;pointer-events:none;z-index:20;
   display:flex;gap:2px;padding:5px;border-radius:999px;transition:opacity .35s var(--ease),transform .35s var(--ease);max-width:calc(100% - 32px)}
@@ -222,7 +222,7 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
 #nav a.on{color:var(--ink)}
 #nav .ind{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:rgba(255,255,255,.62);box-shadow:inset 0 1px 0 #fff,0 1px 4px rgba(74,65,54,.18);
   transition:transform .4s var(--ease),width .4s var(--ease)}
-@media (max-width:640px){#nav{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translate(-50%,8px)}#nav.show{transform:translate(-50%,0)}#nav a{font-size:14px;padding:8px 9px}}
+@media (max-width:640px){body{padding-bottom:96px}#nav{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translate(-50%,8px)}#nav.show{transform:translate(-50%,0)}#nav a{font-size:14px;padding:8px 9px}}
 /* press: things give a little under your finger */
 .pill,.big,.lever,.cpy,.chip{transition:transform .18s var(--ease),border-color .2s,background .2s}
 .pill:active,.lever:active,.cpy:active{transform:scale(.97)}
@@ -373,7 +373,7 @@ main{gap:64px}
 </style>
 
 <div class="lights" aria-hidden="true"></div>
-<nav id="nav" class="glass" aria-label="sections"><span class="ind" id="ind"></span><a href="#s1">try it</a><a href="#s3">your normal</a><a href="#s6">ask why</a><a href="#start">start</a></nav>
+<nav id="nav" class="glass" aria-label="sections"><span class="ind" id="ind"></span><a href="#s1">try it</a><a href="#s3">what's different</a><a href="#start">start</a></nav>
 <div id="toast" class="glass" role="status" aria-live="polite"></div>
 
 <main>
@@ -497,7 +497,7 @@ main{gap:64px}
       </div>
       <div class="week card" role="img" aria-label="Sam's new week: runs Monday, Wednesday, Saturday; Thursday pottery; the rest easy">
         <div class="lbl">sam's new week</div>
-        <div class="days"><span class="run">mon<br>run</span><span>tue<br>rest</span><span class="run">wed<br>run</span><span class="clay">thu<br>pottery</span><span>fri<br>rest</span><span class="run">sat<br>long run</span><span>sun<br>rest</span></div>
+        <div class="days"><span class="run">mon<br>run</span><span>tue<br>rest</span><span class="run">wed<br>run</span><span class="clay">thu<br>clay</span><span>fri<br>rest</span><span class="run">sat<br>long run</span><span>sun<br>rest</span></div>
       </div>
     </div>
     <p class="soft small">a real conversation from testing (sam is made up; the replies aren't). it can even build little pages for your hobbies.</p>
@@ -689,7 +689,7 @@ main{gap:64px}
   function place(a){ind.style.width=a.offsetWidth+"px";ind.style.transform="translateX("+a.offsetLeft+"px)";links.forEach(function(x){x.classList.toggle("on",x===a)})}
   if("IntersectionObserver" in window){
     new IntersectionObserver(function(es){es.forEach(function(e){nav.classList.toggle("show",!e.isIntersecting)})},{threshold:0}).observe(document.querySelector(".hero"));
-    var map={chain:0,s1:0,s2:0,s3:1,s4:1,s5:1,s6:2,s7:2,start:3,built:3};
+    var map={chain:0,s1:0,s2:0,s3:1,s4:1,s5:1,s6:1,s7:1,start:2,built:2};
     var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)place(links[map[e.target.id]])})},{rootMargin:"-45% 0px -50% 0px"});
     Object.keys(map).forEach(function(id){var el=$(id);if(el)spy.observe(el)});
   }
