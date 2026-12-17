@@ -362,6 +362,8 @@ main{gap:64px}
 .days span{font-family:var(--mono);font-size:10.5px;line-height:1.35;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 2px;color:var(--ink-soft);background:var(--paper)}
 .days .run{background:var(--sage-soft);border-color:var(--sage);color:var(--ink)}
 .days .clay{background:color-mix(in srgb,var(--honey) 30%,var(--paper));border-color:var(--honey);color:var(--ink)}
+
+.again{gap:10px;align-items:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pre{opacity:1;transform:none}#nav,#toast{transform:translate(-50%,0)!important}}
 </style>
 
@@ -418,6 +420,7 @@ main{gap:64px}
       <div class="tier" id="tier" aria-live="polite"><span class="dot" id="tierDot"></span><span id="tierName">high</span><span class="tm soft" id="tierMeaning">full workout. go for it.</span></div>
       <div class="lbl">why it decided that</div>
       <div class="receipt" id="receipt"></div>
+      <div class="row again"><button class="pill sm" id="again1" type="button">ask it again</button><span class="soft small" id="again1n" aria-live="polite">same morning? same answer. try it.</span></div>
       <details class="fine"><summary>adjust the details</summary>
         <div class="ctls">
           <div class="ctl"><label for="sl">sleep <output id="slO">8.5 h</output></label><input id="sl" type="range" min="4" max="9.5" step="0.5" value="8.5"></div>
@@ -431,10 +434,11 @@ main{gap:64px}
 
   <article class="link" id="s2">
     <div class="k">step 2</div>
-    <h3>ask a chatbot twice, get two answers</h3>
-    <div class="botrow"><div class="bot" id="bot" aria-live="polite">"you slept okay! let's go heavy on legs today 💪"</div><button class="pill sm" id="ask" type="button">ask again</button></div>
-    <p class="therefore"><b>so</b> the important numbers (how hard to go, your weights, what day it is) come from fixed rules, not the ai's guess: same answer every time, with its reasons shown. <span class="hl">the ai talks. the rules keep the facts.</span></p>
-    <p class="soft" id="botNote" hidden></p>
+    <h3>now ask a regular chatbot the same morning</h3>
+    <p class="small" id="bridge">same morning, same question. here's what a chatbot says:</p>
+    <div class="botrow"><div class="bot" id="bot" aria-live="polite">"you slept okay! let's go heavy on legs today 💪"</div><button class="pill sm" id="ask" type="button">ask it again</button></div>
+    <p class="soft small" id="botNote" aria-live="polite">1 answer so far.</p>
+    <p class="therefore"><b>so</b> that's the whole trick: the ai doesn't decide the numbers. fixed rules do, the same way every time, and the ai explains them. <span class="hl">the ai talks. the rules keep the facts.</span></p>
   </article>
 
   <article class="link" id="s3">
@@ -584,11 +588,14 @@ main{gap:64px}
     requestAnimationFrame(function(){requestAnimationFrame(function(){document.querySelectorAll(".receipt .ln.flash").forEach(function(e){e.classList.remove("flash")})})});
   }
   var BOT=["\"you slept okay! let's go heavy on legs today 💪\"","\"listen to your body. maybe a rest day?\"","\"upper body, moderate intensity. try 4 sets of 10.\"","\"great day for a PR attempt! 🔥\"","\"let's do a light run and some core.\"","\"how about full body, go hard. you've got this!\""];
-  var bi=0;
+  var bi=0,botSeen=1,coachAsks=0;
+  $("again1").addEventListener("click",function(){coachAsks++;var t=$("tier");t.classList.remove("swap");void t.offsetWidth;t.classList.add("swap");coach();
+    $("again1n").textContent="asked "+(coachAsks+1)+" times · same answer, same reasons";
+    $("bridge").textContent="you asked "+(coachAsks+1)+" times and got the same answer. now ask a chatbot the same morning:";});
   var botT;
-  $("ask").addEventListener("click",function(){clearTimeout(botT);bi=(bi+1+Math.floor(Math.random()*(BOT.length-1)))%BOT.length;var b=$("bot");
+  $("ask").addEventListener("click",function(){clearTimeout(botT);bi=(bi+1)%BOT.length;var b=$("bot");
     b.textContent=BOT[bi];b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
-    $("botNote").textContent="same morning, different answer. it's guessing.";});
+    botSeen++;$("botNote").textContent=botSeen<=BOT.length?botSeen+" answers so far, all different. it's guessing.":"it keeps guessing. same morning, every time.";});
   [sl,en,sy,rh].forEach(function(i){i.addEventListener("input",coach)});coach();
 
   // ---- hrv chart: drawn to one scale ----
