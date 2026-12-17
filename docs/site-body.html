@@ -354,6 +354,11 @@ main{gap:64px}
 .days .clay{background:color-mix(in srgb,var(--honey) 30%,var(--paper));border-color:var(--honey);color:var(--ink)}
 
 .again{gap:10px;align-items:center}
+
+.then{display:flex;gap:8px;align-items:baseline;color:var(--ink-faint);font-style:italic;font-size:15.5px}
+.then q{quotes:none}
+.tag{font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--ink-faint);flex:0 0 auto}
+.tag.now{color:var(--ink);background:var(--sage-soft);border-color:var(--sage);margin-right:8px;vertical-align:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pre{opacity:1;transform:none}#nav,#toast{transform:translate(-50%,0)!important}}
 </style>
 
@@ -394,11 +399,11 @@ main{gap:64px}
 <section id="chain" class="chain">
   <div class="lbl">how it works</div>
   <h2>i wanted to know: can an ai be on your body's side?</h2>
-  <p class="why-intro">it started because every ai coach i tried <em>forgot what i lifted last week</em> and made stuff up. so i built one that can't.</p>
+  <p class="why-intro">here's how it used to be for me, and how it works now.</p>
 
   <article class="link" id="s1">
-    <div class="k">step 1 · try it</div>
-    <h3>tell it about your morning</h3>
+    <div class="then"><span class="tag">then</span><span><q>asking chatgpt for a template week, getting bored of it, asking for another one. basically guessing.</q></span></div>
+    <h3><span class="tag now">now</span>tell it about your morning</h3>
     <div class="row presets" role="group" aria-label="pick a morning">
       <button class="pill sm" type="button" data-m="great" aria-pressed="true">slept great</button>
       <button class="pill sm" type="button" data-m="late">late night out</button>
@@ -423,38 +428,38 @@ main{gap:64px}
   </article>
 
   <article class="link" id="s2">
-    <div class="k">step 2</div>
-    <h3>now ask a regular chatbot the same morning</h3>
-    <p class="small" id="bridge">same morning, same question. here's what a chatbot says:</p>
+    <div class="then"><span class="tag">then</span><span><q>two copies of the same ai gave me completely different workouts for the same day.</q></span></div>
+    <h3><span class="tag now">now</span>same morning, same answer. a chatbot can't say that.</h3>
+    <p class="small" id="bridge">ask the coach above again: same answer. now ask a chatbot the same morning:</p>
     <div class="botrow"><div class="bot" id="bot" aria-live="polite">"you slept okay! let's go heavy on legs today 💪"</div><button class="pill sm" id="ask" type="button">ask it again</button></div>
     <p class="soft small" id="botNote" aria-live="polite">1 answer so far.</p>
     <p class="therefore"><b>so</b> that's the whole trick: the ai doesn't decide the numbers. fixed rules do, the same way every time, and the ai explains them. <span class="hl">the ai talks. the rules keep the facts.</span></p>
   </article>
 
   <article class="link" id="s3">
-    <div class="k">step 3</div>
-    <h3>your normal isn't my normal</h3>
+    <div class="then"><span class="tag">then</span><span>every app compared me to an average person.</span></div>
+    <h3><span class="tag now">now</span>it learns your normal</h3>
     <p class="soft small">hrv (heart-rate variability) is a daily read on how recovered you are, and it's wildly personal. two people:</p>
     <div class="row" role="group" aria-label="pick a person">
       <button class="pill sm" type="button" data-p="maya" aria-pressed="true">maya, naturally low hrv</button>
       <button class="pill sm" type="button" data-p="dev" aria-pressed="false">dev, naturally high</button>
     </div>
     <div class="fig"><svg id="hrv" viewBox="0 0 640 230" role="img" aria-label="Daily heart-rate variability over 14 days for one person: a learning week, then a band built from their own readings"></svg></div>
-    <p class="therefore"><b>so</b> for the first week it just listens. then it measures you against <em>you</em>. <span class="soft" id="hrvNote"></span></p>
+    <p class="therefore">for the first week it just listens. then it measures you against <em>you</em>. <span class="soft" id="hrvNote"></span></p>
   </article>
 
   <article class="link" id="s4">
-    <div class="k">step 4</div>
-    <h3>most apps push you to shrink</h3>
+    <div class="then"><span class="tag">then</span><span>most apps want you smaller.</span></div>
+    <h3><span class="tag now">now</span>those switches were never built</h3>
     <p class="soft small">that pressure hits everyone: about 1 in 3 people with an eating disorder is male (<a href="https://www.nationaleatingdisorders.org/eating-disorders-in-men-and-boys/">NEDA</a>).</p>
     <div class="levers" id="levers"></div>
-    <p class="therefore"><b>so</b> calorie counting, weight goals, body-fat tracking: those switches were never built. tap one. <span class="soft" id="leverNote" aria-live="polite"></span></p>
+    <p class="therefore">calorie counting, weight goals, body-fat tracking: there's nothing to turn on. tap one. <span class="soft" id="leverNote" aria-live="polite"></span></p>
     <p class="soft small">progress here is measured in strength, not on a scale. on purpose.</p>
   </article>
 
   <article class="link" id="s5">
-    <div class="k">step 5</div>
-    <h3>kind isn't the same as soft</h3>
+    <div class="then"><span class="tag">then</span><span><q>it forgot what i lifted last week.</q></span></div>
+    <h3><span class="tag now">now</span>it remembers every set, and pushes you</h3>
     <div class="lift card" id="lift">
       <div class="liftrow"><span class="ex">barbell squat</span><span class="ld" id="ldw" aria-live="polite">135 lb</span></div>
       <div class="lbl">reps per set</div>
@@ -462,19 +467,19 @@ main{gap:64px}
       <div class="earned" id="lmsg">aim: 12 reps on every set, with some left in the tank.</div>
       <button class="pill sm" id="logbtn" type="button">log a session</button>
     </div>
-    <p class="therefore"><b>so</b> it still pushes you: reps first, then weight, only when you've earned it.</p>
+    <p class="therefore">reps first, then weight, only when you've earned it. kind isn't the same as soft.</p>
   </article>
 
   <article class="link" id="s6">
-    <div class="k">step 6</div>
-    <h3>it'll still get things wrong sometimes</h3>
+    <div class="then"><span class="tag">then</span><span>i'd catch the same mistake, over and over.</span></div>
+    <h3><span class="tag now">now</span>ask it why, and it fixes itself</h3>
     <p>so you ask it <em>"why did you do that?"</em> it finds the real reason, fixes it, and remembers.</p>
     <div class="quote card"><span class="lbl">this happened in testing</span>someone slept 7 hours, felt great, and it cut their workout anyway. asked why, it found a rule that said 7 hours was "too little," checked its own sleep research (7+ is enough), and fixed the rule.</div>
   </article>
 
   <article class="link last" id="s7">
-    <div class="k">step 7</div>
-    <h3>it works around your life</h3>
+    <div class="then"><span class="tag">then</span><span>one plan for everyone.</span></div>
+    <h3><span class="tag now">now</span>it works around your life</h3>
     <div class="seeit">
       <div class="chat card">
         <div class="msg me">i don't really lift. i run 3 times a week, and thursdays are my pottery class</div>
