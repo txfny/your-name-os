@@ -380,6 +380,25 @@ main{gap:64px}
 .divider .sq{fill:none;stroke:var(--sage);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .divider .sprout{fill:var(--sage-soft);stroke:var(--sage);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .divider .seed{fill:var(--honey)}
+
+.track{list-style:none;margin:2px 0 4px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.track li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.track li::before{content:"";position:absolute;top:7px;left:-50%;width:100%;height:1.5px;background:var(--line)}
+.track li:first-child::before{display:none}
+.track .nd{position:relative;z-index:1;width:15px;height:15px;border-radius:50%;border:1.5px solid var(--ink-faint);background:var(--paper)}
+.track .tl{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint)}
+.track li.done .nd{background:var(--sage);border-color:var(--sage)}
+.track li.done::before,.track li.cur::before{background:var(--sage)}
+.track li.cur .nd{background:var(--honey);border-color:var(--ink)}
+.track li.cur .tl{color:var(--ink);font-weight:500}
+.track li.todo .nd{border-style:dashed}
+.prog{display:flex;align-items:center;gap:10px}
+.pbar{flex:1;height:6px;border-radius:999px;background:var(--paper-3);overflow:hidden}
+.pbar span{display:block;height:100%;background:var(--sage);width:0;transition:width .45s var(--ease)}
+.ptxt{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
+.status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px;color:var(--ink-soft)}
+.stpill{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:2px 9px;background:var(--paper-3);color:var(--ink);border:1px solid var(--line)}
+.stpill.hit{background:var(--sage-soft);border-color:var(--sage)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pre{opacity:1;transform:none}#nav,#toast{transform:translate(-50%,0)!important}}
 </style>
 
@@ -484,10 +503,19 @@ main{gap:64px}
     <h3><span class="tag now">now</span>it remembers every set, and pushes you</h3>
     <div class="lift card" id="lift">
       <div class="liftrow"><span class="ex">barbell squat</span><span class="ld" id="ldw" aria-live="polite">135 lb</span></div>
+      <div class="lbl">goal: 12 reps on all 3 sets → +5 lb</div>
+      <ol class="track" aria-label="progress toward the next weight">
+        <li data-i="0"><span class="nd"></span><span class="tl">session 1</span></li>
+        <li data-i="1"><span class="nd"></span><span class="tl">session 2</span></li>
+        <li data-i="2"><span class="nd"></span><span class="tl">session 3</span></li>
+        <li data-i="3"><span class="nd"></span><span class="tl">+5 lb</span></li>
+      </ol>
       <div class="lbl">reps per set</div>
       <div class="sets" id="sets" aria-label="reps per set"><span>10</span><span>11</span><span>10</span></div>
-      <div class="earned" id="lmsg">aim: 12 reps on every set, with some left in the tank.</div>
-      <button class="pill sm" id="logbtn" type="button">log a session</button>
+      <div class="prog"><div class="pbar"><span id="lbar"></span></div><span class="ptxt" id="lptxt">0 of 3 sets at 12</span></div>
+      <div class="status"><span class="stpill" id="lst">on track</span><span id="lnext">next: log session 2</span></div>
+      <div class="earned" id="lmsg">session 1 logged.</div>
+      <button class="pill sm" id="logbtn" type="button">log session 2</button>
     </div>
     <p class="therefore">reps first, then weight, only when you've earned it. kind isn't the same as soft.</p>
   </article>
@@ -681,23 +709,22 @@ main{gap:64px}
     document.querySelectorAll("[data-m]").forEach(function(o){o.setAttribute("aria-pressed",o===b)})})});
   [sl,en,sy,rh].forEach(function(i){i.addEventListener("input",function(){document.querySelectorAll("[data-m]").forEach(function(o){o.setAttribute("aria-pressed","false")})})});
 
-  // ---- log a session: double progression you can feel ----
-  var SESS=[[10,11,10],[11,12,11],[12,12,12]],si=0;
+  // ---- log a session: a roadmap with milestones, status, and what's next ----
+  var STEPS=[
+    {reps:[10,11,10],w:135,st:"on track",next:"next: log session 2",btn:"log session 2",msg:"session 1 logged."},
+    {reps:[11,12,11],w:135,st:"on track",next:"next: log session 3",btn:"log session 3",msg:"session 2: one set hit 12. getting closer."},
+    {reps:[12,12,12],w:135,st:"target hit",next:"next: weight goes up",btn:"go to 140 lb",msg:"session 3: all 3 sets at 12, with some left in the tank. that's the trigger."},
+    {reps:[8,8,8],w:140,st:"milestone",next:"next: build back to 12 at 140",btn:"start over",msg:"milestone hit: +5 lb. a new block starts at 140 × 8. build back to 12, then it happens again."}
+  ],li=0;
+  function renderLift(tick){var d=STEPS[li],at=d.reps.filter(function(r){return r>=12}).length;
+    showSets(d.reps,tick);
+    $("ldw").innerHTML=li===3?'<span class="old">135</span><span class="new">140</span> lb':d.w+" lb";
+    $("lbar").style.width=(li===3?100:at/3*100)+"%";$("lptxt").textContent=li===3?"milestone reached":at+" of 3 sets at 12";
+    $("lst").textContent=d.st;$("lst").className="stpill"+(li>=2?" hit":"");$("lnext").textContent=d.next;$("lmsg").textContent=d.msg;$("logbtn").textContent=d.btn;
+    document.querySelectorAll(".track li").forEach(function(x){var i=+x.dataset.i;x.className=i<li?"done":i===li?"cur":"todo"})}
   function showSets(arr,ticked){var el=$("sets");el.innerHTML=arr.map(function(r){return '<span class="'+(r>=12?"top ":"")+(ticked?"tick":"")+'">'+r+'</span>'}).join("")}
-  $("logbtn").addEventListener("click",function(){
-    if(si===-1){si=0;$("ldw").textContent="135 lb";showSets(SESS[0],true);$("lmsg").innerHTML="aim: 12 reps on every set, feeling like you had more in the tank.";this.textContent="log a session";return}
-    si++;
-    if(si<SESS.length){showSets(SESS[si],true);$("lmsg").innerHTML=si===2?"12 on every set, and it felt easy. that's the trigger.":"getting closer: "+SESS[si].filter(function(r){return r>=12}).length+" of 3 sets at 12.";if(si===2)this.textContent="log the next one";return}
-    $("ldw").innerHTML='<span class="old">135</span><span class="new">140</span> lb';showSets([8,8,8],true);
-    $("lmsg").innerHTML='<span class="ok" aria-hidden="true">✓</span> earned. the weight goes up 5 lb and reps reset to 8. now build back to 12. <em>reps first, then weight.</em>';
-    this.textContent="start over";si=-1});
-
-
-  $("savelink").addEventListener("click",function(){var u="https://txfny.github.io/your-name-os/";
-    try{navigator.clipboard.writeText(u).then(function(){toast("link copied. open it on your laptop")},function(){toast(u)})}catch(e){toast(u)}});
-  // ---- toast ----
-  var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},1600)}
-
+  $("logbtn").addEventListener("click",function(){li=(li+1)%STEPS.length;renderLift(true)});
+  renderLift(false);
   // ---- glass nav: appears once you're past the hero; the glass pill glides to where you are ----
   var nav=$("nav"),ind=$("ind"),links=[].slice.call(nav.querySelectorAll("a"));
   function place(a){ind.style.width=a.offsetWidth+"px";ind.style.transform="translateX("+a.offsetLeft+"px)";links.forEach(function(x){x.classList.toggle("on",x===a)})}
