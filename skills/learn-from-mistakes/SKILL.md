@@ -23,7 +23,7 @@ person is never the test suite.
 3. **Sort it:**
    - **Template bug** (the code, rules, or a skill is wrong for anyone): fix it, step 4.
    - **Personal fit** (right for most people, wrong for them, like an exercise they hate):
-     change THEIR setup (`rules/`, `data/exercise-pool-status.json`, `CLAUDE.md`) and
+     change THEIR setup (`rules/`, `data/exercise-pool-status.json`, `AGENTS.md`) and
      write a lesson. No PR; it isn't a bug.
    - **You didn't follow the instructions:** write a lesson that names the instruction,
      and if a check could have caught it, add the check. Instructions you followed
@@ -34,7 +34,7 @@ person is never the test suite.
    - Add a test in `tests/` that FAILS on the old behavior and passes on the new one.
    - Run `python3 -m pytest tests -q`. All green, or it isn't fixed.
    - Commit ONLY the fix (code, rules, skills, tests), one commit, clear message.
-     Never include `data/`, `LESSONS.md`, memory, or their personal `CLAUDE.md` edits.
+     Never include `data/`, `LESSONS.md`, memory, or their personal `AGENTS.md` edits.
 
 5. **Write the lesson** in `LESSONS.md` (newest first): date, what happened, the cause,
    what changed. One to three lines. This file is read at the start of every session.

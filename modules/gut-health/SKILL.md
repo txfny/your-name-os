@@ -11,7 +11,7 @@ planned — do not activate without {{YOUR_NAME}} explicitly asking.
 ## Hard Boundary (read this first)
 - This module is **ED-aware**. It is **not** a diet, calorie, or weight tool, and must never become one.
 - No nutrition prescriptions, no "good/bad foods," no tracking amounts. Symptoms and how they *feel* are the subject; food is at most a neutral variable.
-- If anything here starts to feel like surveillance of eating, stop and route to their care team / someone they trust. See `CLAUDE.md` for the prime directive.
+- If anything here starts to feel like surveillance of eating, stop and route to their care team / someone they trust. See `AGENTS.md` for the prime directive.
 - No medical data is pre-loaded here. Anything medical comes from {{YOUR_NAME}} and their doctors, not assumptions.
 
 ## What to Build (only if invited)

@@ -11,7 +11,7 @@ spec.loader.exec_module(ss)
 
 
 def make(tmp_path, who_line, lessons="", session=False):
-    (tmp_path / "CLAUDE.md").write_text(f"# x\n\n{who_line}\n")
+    (tmp_path / "AGENTS.md").write_text(f"# x\n\n{who_line}\n")
     (tmp_path / "LESSONS.md").write_text("# Lessons\n" + lessons)
     if session:
         (tmp_path / "data" / "sessions").mkdir(parents=True)
@@ -42,3 +42,12 @@ def test_lessons_are_printed(tmp_path):
 def test_hook_is_wired():
     hooks = json.load(open(os.path.join(ROOT, ".claude", "settings.json")))["hooks"]["SessionStart"]
     assert any("session_start.py" in h["command"] for block in hooks for h in block["hooks"])
+
+
+def test_claude_md_imports_agents_md():
+    """One set of instructions for every agent: CLAUDE.md must just import AGENTS.md."""
+    claude = open(os.path.join(ROOT, "CLAUDE.md"), encoding="utf-8").read()
+    agents = open(os.path.join(ROOT, "AGENTS.md"), encoding="utf-8").read()
+    assert "@AGENTS.md" in claude and len(claude) < 800
+    for must in ("PRIME DIRECTIVE", "## Who is", "## Make it yours", "why?\" loop", "session_start.py"):
+        assert must in agents, must

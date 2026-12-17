@@ -5,7 +5,7 @@ Save session — writes session data to LOCAL JSON files (the source of truth).
 `data/sessions/{date}-session.json`. If Supabase happens to be enabled it's
 also mirrored there, best-effort — but a Supabase failure NEVER blocks a save
 and never raises. After saving, run `python3 my_room/build_room.py` to refresh
-the room + working-weights (the coach does this per CLAUDE.md).
+the room + working-weights (the coach does this per AGENTS.md).
 """
 
 import json

@@ -26,7 +26,7 @@ Using more AI to fix AI-dependency is a trap. This skill must be deliberately mi
 - Feed into readiness tier or workout planning
 - Produce trends, charts, or dashboards
 - Give mental-health advice or psychological framing
-- Nutrition advice (hard boundary — ED-prevention, see CLAUDE.md)
+- Nutrition advice (hard boundary — ED-prevention, see AGENTS.md)
 
 ## Open questions before building
 

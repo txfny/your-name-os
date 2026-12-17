@@ -37,7 +37,7 @@ Influential: `symptom_load`, `subjective_energy`.
 
 3. Apply conflict resolution: **lowest signal wins.**
 4. Subjective energy override: can downgrade (energy ≤ 3 with HIGH → MODERATE), never upgrade.
-5. **Dietary context:** `dietary_context` is optional and rarely used. Only if {{YOUR_NAME}} themselves volunteers a temporary doctor- or faith-driven eating change, cap readiness at MODERATE (reduce volume, keep intensity) and say nothing about food. Never ask about it. No food/fasting/protein commentary — see CLAUDE.md prime directive.
+5. **Dietary context:** `dietary_context` is optional and rarely used. Only if {{YOUR_NAME}} themselves volunteers a temporary doctor- or faith-driven eating change, cap readiness at MODERATE (reduce volume, keep intensity) and say nothing about food. Never ask about it. No food/fasting/protein commentary — see AGENTS.md prime directive.
 
 ---
 
@@ -59,7 +59,7 @@ Readiness Assessment:
 
 ## NO PHASE-BASED MODIFICATION
 
-Readiness tier is the ONLY intensity determinant. There is no cycle/phase intensity ceiling by default, and we do NOT ask about or track cycle/pill data unless {{YOUR_NAME}} explicitly asks for it (see CLAUDE.md prime directive).
+Readiness tier is the ONLY intensity determinant. There is no cycle/phase intensity ceiling by default, and we do NOT ask about or track cycle/pill data unless {{YOUR_NAME}} explicitly asks for it (see AGENTS.md prime directive).
 
 ---
 

@@ -1,6 +1,6 @@
 # Planner Agent — v2 (Strength + Feeling-Good Focus)
 # Builds the session plan from readiness + history + goals.
-# READ the PRIME DIRECTIVE at the top of CLAUDE.md first (ED-prevention).
+# READ the PRIME DIRECTIVE at the top of AGENTS.md first (ED-prevention).
 
 ---
 
@@ -142,5 +142,5 @@ If the user pushes back:
 ## STEP 9 — NO NUTRITION NOTE
 
 Do NOT add nutrition, food, fueling, or hydration-as-diet flags. No "get X protein,"
-no eating timing, nothing food-related. This is an ED-prevention system (see CLAUDE.md).
+no eating timing, nothing food-related. This is an ED-prevention system (see AGENTS.md).
 Leave `nutrition_note` empty/omitted, always.

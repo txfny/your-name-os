@@ -3,7 +3,7 @@
 # Goal: get STRONGER, feel capable and energized, build a body that does
 # what they want it to. The aim is strength, ability, and feeling good in
 # their body — NOT leanness, body-comp, scale numbers, or aesthetics.
-# This is an ED-aware system (see CLAUDE.md prime directive): we never
+# This is an ED-aware system (see AGENTS.md prime directive): we never
 # frame training as a way to shrink, "tone," or change how they look.
 # Progress = lifting more, moving better, showing up, feeling alive.
 #
@@ -13,7 +13,7 @@
 # User: stats are NOT assumed. {{YOUR_NAME}} sets their own starting point with their
 # coach (Claude). All `current_load` values below are TEMPLATE PLACEHOLDERS
 # only — {{YOUR_NAME}} has no logged history yet, so start conservative and confirm
-# every weight with them (see CLAUDE.md: anything not in working-weights.json
+# every weight with them (see AGENTS.md: anything not in working-weights.json
 # must be confirmed, not assumed).
 # Equipment: ask {{YOUR_NAME}} where they train (home, a gym, a dorm, a hotel) — don't
 # assume. The template references a home setup + a commercial gym as an example.

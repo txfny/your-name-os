@@ -37,7 +37,7 @@ you open your terminal and say you want to train. then:
 
 ## getting started (even if you've never opened a terminal)
 
-you run this by *talking to an AI on your computer.* three ways to do that, easiest first.
+you run this by *talking to an AI coding agent on your computer.* **any of them works**: Claude Code, Codex, Cursor, GitHub Copilot, or a free one (Cline + Ollama). they all read the same instructions file, `AGENTS.md`. three ways to start, easiest first.
 
 ### easiest — the Claude app (no terminal at all)
 1. **get the folder:** on this page, click the green **Code** button → **Download ZIP**. double-click the zip to unzip it.
@@ -75,7 +75,7 @@ no Claude account? run it on a free local model instead. (this is the path i set
    (or fork it on GitHub first, then clone your fork. a fork or clone is what lets you pull future fixes.)
 2. open the folder — in Claude Code you're already there; in VS Code: **File → Open Folder** → pick it.
 3. tell your AI, in your own words — this is the prompt that sets it up:
-   > "this is a personal coaching OS template. rename it after me — my name is **[YOUR NAME]** — and walk me through filling in `CLAUDE.md` (who i am, how i like to be talked to) and `rules/` (my weekly training). fill in what you can and ask me the rest."
+   > "this is a personal coaching OS template. rename it after me — my name is **[YOUR NAME]** — and walk me through filling in `AGENTS.md` (who i am, how i like to be talked to) and `rules/` (my weekly training). fill in what you can and ask me the rest."
 4. that's it. it starts **empty on purpose** and fills in as you live and talk. be detailed when you talk to it — the more you tell it, the better it gets.
 
 ## when it gets something wrong, ask it why

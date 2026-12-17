@@ -6,7 +6,7 @@
 
 What it guarantees, in code (not in a prompt):
   1. Only the fix travels. The commit is replayed onto a fresh copy of the upstream template
-     in a temporary worktree, so your rename, your CLAUDE.md, and your data never come along.
+     in a temporary worktree, so your rename, your AGENTS.md edits, and your data never come along.
   2. Only template files. data/, memory, LESSONS.md, CLAUDE.md, AGENTS.md and the generated
      room files are refused.
   3. Nothing personal. The exact diff upstream would see is scanned for your name (read from
@@ -115,7 +115,7 @@ def issue_url(title, body, patch):
 
 def private_terms(extra):
     terms = set(extra or [])
-    for f, fn in (("SETUP.md", names_from_setup), ("CLAUDE.md", names_from_claude_md)):
+    for f, fn in (("SETUP.md", names_from_setup), ("AGENTS.md", names_from_claude_md), ("CLAUDE.md", names_from_claude_md)):
         p = os.path.join(ROOT, f)
         if os.path.exists(p):
             terms |= fn(open(p, encoding="utf-8").read())

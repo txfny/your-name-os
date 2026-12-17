@@ -4,7 +4,7 @@
 # explicitly asks for it. We never assume they're on any medication or at any
 # phase, and we never ask about it as part of the daily snapshot.
 #
-# Rationale: this is an ED-prevention system (see CLAUDE.md prime directive).
+# Rationale: this is an ED-prevention system (see AGENTS.md prime directive).
 # Daily body/hormonal surveillance is exactly the kind of self-monitoring we
 # avoid. Readiness scoring (rules/readiness.yaml) is the ONLY intensity
 # determinant.

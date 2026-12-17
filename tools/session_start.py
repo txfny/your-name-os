@@ -27,8 +27,8 @@ def lessons_block():
 
 
 def is_first_conversation():
-    claude = read("CLAUDE.md")
-    unfilled = bool(re.search(r"^## Who is .*FILL THIS IN", claude, re.M))
+    text = read("AGENTS.md") + "\n" + read("CLAUDE.md")
+    unfilled = bool(re.search(r"^## Who is .*FILL THIS IN", text, re.M))
     sessions = os.path.join(ROOT, "data", "sessions")
     no_logs = not (os.path.isdir(sessions) and any(f.endswith(".json") for f in os.listdir(sessions)))
     return unfilled and no_logs
@@ -41,7 +41,7 @@ training talk:
     the modules, the weekly plan, how you talk, even dropping the fitness part
   - you can build them rooms for anything they're into
   - ask what they want this to be for
-Then follow "## Make it yours" in CLAUDE.md and fill in "## Who is" as they share."""
+Then follow "## Make it yours" in AGENTS.md and fill in "## Who is" there as they share."""
 
 
 def main():

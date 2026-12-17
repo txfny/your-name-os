@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "snapshot.json",
   "title": "Daily Snapshot",
-  "description": "The structured daily input object collected before each session. ED-safe: no food, weight, or eating fields — ever (see CLAUDE.md). Cycle/pill fields below are optional/unused unless {{YOUR_NAME}} explicitly opts in. All downstream agents consume this.",
+  "description": "The structured daily input object collected before each session. ED-safe: no food, weight, or eating fields — ever (see AGENTS.md). Cycle/pill fields below are optional/unused unless {{YOUR_NAME}} explicitly opts in. All downstream agents consume this.",
   "type": "object",
   "required": ["date", "hrv_ms", "rhr_bpm", "sleep_hours", "subjective_energy", "equipment_available"],
   "properties": {

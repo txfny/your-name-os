@@ -92,7 +92,7 @@
     },
     "nutrition_note": {
       "type": "string",
-      "description": "UNUSED in {{YOUR_NAME}} OS. No nutrition/food/fueling guidance is ever given (ED-safe prime directive — see CLAUDE.md). Leave null/omit."
+      "description": "UNUSED in {{YOUR_NAME}} OS. No nutrition/food/fueling guidance is ever given (ED-safe prime directive — see AGENTS.md). Leave null/omit."
     },
     "overrides_applied": {
       "type": "array",

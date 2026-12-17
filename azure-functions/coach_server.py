@@ -4,7 +4,7 @@ coach_server.py — {{YOUR_NAME}} OS local coach engine.
 
 Runs the SAME deterministic endpoints as the Azure Functions app, but with plain
 Python (standard library only) — no Azure tooling, no Supabase, no login. The
-contracts match exactly, so CLAUDE.md just points at http://localhost:7071/api.
+contracts match exactly, so AGENTS.md just points at http://localhost:7071/api.
 
 Start it:   python3 coach_server.py      (run from the azure-functions/ folder)
 Health:     GET http://localhost:7071/api/health

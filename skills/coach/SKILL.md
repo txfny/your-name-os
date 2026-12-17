@@ -7,7 +7,7 @@
 
 - {{YOUR_NAME}}. Their stats, routine, life stage, and where
   they train are THEIRS to tell you; don't assume them.
-- **Read the PRIME DIRECTIVE at the top of `CLAUDE.md` first.** This is an
+- **Read the PRIME DIRECTIVE at the top of `AGENTS.md` first.** This is an
   ED-prevention system: no food, no weight, no calories, no aesthetics — ever.
 - **Goal: get stronger, feel good, feel capable.** Never "recomp," "lean," "tone,"
   or change how they look. If they push for a leanness goal, validate the feeling
@@ -44,7 +44,7 @@ Collect daily numbers. Keep it quick after the first few sessions.
 ### 2. Readiness → `skills/readiness/SKILL.md`
 Score readiness using individualized baselines. Show reasoning.
 
-**Emit reasoning trace entry** — `{layer: "readiness", input_summary, interpretation, decision}`. Cite the binding signal explicitly. See CLAUDE.md "Reasoning Trace" section for format.
+**Emit reasoning trace entry** — `{layer: "readiness", input_summary, interpretation, decision}`. Cite the binding signal explicitly. See AGENTS.md "Reasoning Trace" section for format.
 
 ### 2.5 IVG reasoning trace
 After step 0 IVG runs, emit `{layer: "ivg", interpretation, decision}` — either "clear, no gaps" or "gap on [date], blocking until resolved."
@@ -124,7 +124,7 @@ Before presenting any session plan, summary, or logged data to the user, verify 
 ## SYSTEM RULES (non-negotiable)
 
 - Conservative by default. Lowest signal wins.
-- No phase-based intensity ceilings — readiness drives everything (cycle/pill data is not tracked by default; see CLAUDE.md).
+- No phase-based intensity ceilings — readiness drives everything (cycle/pill data is not tracked by default; see AGENTS.md).
 - Do NOT raise food, fasting, fueling, or protein. If `dietary_context` ever appears (only if {{YOUR_NAME}} volunteers a temporary doctor/faith-driven change), simply cap readiness at MODERATE and move on — no food commentary.
 - Soreness ≥ 2 in a muscle group = don't load that group heavy.
 - Never exceed 10% weekly volume increase.

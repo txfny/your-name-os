@@ -24,7 +24,7 @@ Ask for all at once. Keep it quick and warm — never a medical questionnaire, n
 9. **Notes** — anything else going on (a hard day, didn't sleep, big exam)
 
 ### HARD BOUNDARIES (read every time)
-- **No food, eating, nutrition, calories, or weight questions. Ever.** Not "how'd eating go," not protein, not "did you eat enough." This is the prime directive — see `CLAUDE.md`. If they bring food up themselves in distress, listen and route to support; do not turn it into a tracked metric.
+- **No food, eating, nutrition, calories, or weight questions. Ever.** Not "how'd eating go," not protein, not "did you eat enough." This is the prime directive — see `AGENTS.md`. If they bring food up themselves in distress, listen and route to support; do not turn it into a tracked metric.
 - No cycle / pill / phase tracking unless {{YOUR_NAME}} explicitly asks for it. Don't assume they're on anything.
 
 ---

@@ -2,7 +2,7 @@
 
 Starter memories so {{YOUR_NAME}}'s Claude boots with the right frame (ED-prevention
 prime directive, who {{YOUR_NAME}} is, onboarding state). The durable behavior also lives
-in `CLAUDE.md` — this just primes Claude Code's auto-memory.
+in `AGENTS.md` — this just primes Claude Code's auto-memory.
 
 To install on a new machine, copy the `.md` files (including `MEMORY.md`) into:
 `~/.claude/projects/<your-project-path-slug>/memory/`
