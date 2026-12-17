@@ -389,6 +389,15 @@ main{gap:64px}
 .status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px;color:var(--ink-soft)}
 .stpill{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:2px 9px;background:var(--paper-3);color:var(--ink);border:1px solid var(--line)}
 .stpill.hit{background:var(--sage-soft);border-color:var(--sage)}
+
+.tldr{display:flex;flex-direction:column;gap:10px;padding:18px 20px;max-width:620px}
+.tldr ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.tldr li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:16.5px;line-height:1.45}
+.tldr li svg{width:20px;height:20px;margin-top:2px}
+.tldr li svg circle{fill:var(--sage-soft);stroke:var(--sage);stroke-width:1.2}
+.tldr li svg path{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tldr b{font-weight:500}
+.tldr .more{font-style:italic;color:var(--ink-soft);font-size:15px;align-self:flex-start}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pre{opacity:1;transform:none}#nav,#toast{transform:translate(-50%,0)!important}}
 </style>
 
@@ -403,7 +412,7 @@ main{gap:64px}
   <div class="lead">
     <div class="lbl">an ai experiment · name pending</div>
     <h1>every fitness app has an opinion about your body. this one isn't allowed to.</h1>
-    <p class="soft">a personal ai coach that's kind to your body, learns <em>your</em> normal, and learns from its own mistakes. free, and it lives on your laptop.</p>
+    <p class="soft">an ai coach i built for myself, and now anyone can make it theirs.</p>
     <div class="row">
       <a class="pill solid" href="#s1">try it</a>
       <a class="pill" href="https://github.com/txfny/your-name-os">get it on github</a>
@@ -425,6 +434,16 @@ main{gap:64px}
     </svg>
   </div>
 </header>
+
+<section class="tldr card" aria-label="the short version">
+  <div class="lbl">the short version</div>
+  <ul>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg><span><b>it remembers every lift</b> and tells you how hard to go today, with its reasons.</span></li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg><span><b>it's kind to your body.</b> nothing in it is about food, calories, or weight.</span></li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg><span><b>it learns <em>your</em> normal,</b> and when it gets something wrong, you ask why and it fixes itself.</span></li>
+  </ul>
+  <a class="more" href="#s1">curious how? try it below ↓</a>
+</section>
 
 <div class="divider" aria-hidden="true"><svg viewBox="0 0 260 36"><path class="sq" d="M4 20 q14 -12 28 0 t28 0 t28 0 t28 0"/><path class="sq" d="M144 20 q14 -12 28 0 t28 0 t28 0 t28 0"/><path class="sprout" d="M130 30 v-14 M130 22 q-9 -2 -11 -11 q9 1 11 9 M130 18 q8 -3 10 -12 q-8 1 -10 10"/><circle class="seed" cx="130" cy="31" r="2.2"/></svg></div>
 <section id="chain" class="chain">
