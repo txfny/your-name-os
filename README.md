@@ -39,10 +39,14 @@ you open your terminal and say you want to train. then:
 
 you run this by *talking to an AI coding agent on your computer.* **any of them works**: Claude Code, Codex, Cursor, GitHub Copilot, or a free one (Cline + Ollama). they all read the same instructions file, `AGENTS.md`. three ways to start, easiest first.
 
-### easiest — the Claude app (no terminal at all)
+### easiest — the AI app you already use (no terminal needed)
 1. **get the folder:** on this page, click the green **Code** button → **Download ZIP**. double-click the zip to unzip it.
-2. **get the app:** download the Claude desktop app (Mac or Windows) from [claude.ai/download](https://claude.ai/download) and sign in.
-3. in the app, open **Claude Code**, choose the folder you unzipped, and say hi. it takes it from there (it'll even explain itself).
+2. **open it in your AI coding app** and say hi. any of these work, they all read `AGENTS.md`:
+   - **Claude** — desktop app ([claude.ai/download](https://claude.ai/download)), open **Claude Code**, pick the folder
+   - **Codex** — OpenAI's coding agent (app or CLI), open the folder
+   - **Cursor** or **GitHub Copilot** in VS Code — open the folder, start a chat
+   - **free** — Cline + Ollama, option B below
+3. it takes it from there (it'll even explain itself).
 
 ### option A — Claude Code in the terminal
 1. open **Terminal** (press Command + Spacebar, type `terminal`, hit enter — a plain box opens).
