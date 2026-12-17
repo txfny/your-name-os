@@ -354,6 +354,14 @@ main{gap:64px}
   .seeit{grid-template-columns:1fr}
   .chat .msg:nth-child(n+3){display:none}
 }
+
+.why-intro{font-size:17px;margin:-8px 0 22px;max-width:56ch}
+.quote{padding:12px 14px;font-size:15.5px;display:flex;flex-direction:column;gap:4px}
+.week{padding:12px 14px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px}
+.days span{font-family:var(--mono);font-size:10.5px;line-height:1.35;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 2px;color:var(--ink-soft);background:var(--paper)}
+.days .run{background:var(--sage-soft);border-color:var(--sage);color:var(--ink)}
+.days .clay{background:color-mix(in srgb,var(--honey) 30%,var(--paper));border-color:var(--honey);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pre{opacity:1;transform:none}#nav,#toast{transform:translate(-50%,0)!important}}
 </style>
 
@@ -366,7 +374,7 @@ main{gap:64px}
 <!-- HERO -->
 <header class="hero">
   <div class="lead">
-    <div class="lbl">your-name-os · an ai experiment</div>
+    <div class="lbl">an ai experiment · name pending</div>
     <h1>every fitness app has an opinion about your body. this one isn't allowed to.</h1>
     <p class="soft">a personal ai coach that's kind to your body, learns <em>your</em> normal, and learns from its own mistakes. free, and it lives on your laptop.</p>
     <div class="row">
@@ -394,9 +402,10 @@ main{gap:64px}
 <section id="chain" class="chain">
   <div class="lbl">how it works</div>
   <h2>i wanted to know: can an ai be on your body's side?</h2>
+  <p class="why-intro">it started because every ai coach i tried <em>forgot what i lifted last week</em> and made stuff up. so i built one that can't.</p>
 
   <article class="link" id="s1">
-    <div class="k">start here</div>
+    <div class="k">step 1 · try it</div>
     <h3>tell it about your morning</h3>
     <div class="row presets" role="group" aria-label="pick a morning">
       <button class="pill sm" type="button" data-m="great" aria-pressed="true">slept great</button>
@@ -405,9 +414,11 @@ main{gap:64px}
       <button class="pill sm" type="button" data-m="sick">a bit sick</button>
     </div>
     <div class="result card">
+      <div class="lbl">how hard to go today</div>
       <div class="tier" id="tier" aria-live="polite"><span class="dot" id="tierDot"></span><span id="tierName">high</span><span class="tm soft" id="tierMeaning">full workout. go for it.</span></div>
+      <div class="lbl">why it decided that</div>
       <div class="receipt" id="receipt"></div>
-      <details class="fine"><summary>fine-tune it</summary>
+      <details class="fine"><summary>adjust the details</summary>
         <div class="ctls">
           <div class="ctl"><label for="sl">sleep <output id="slO">8.5 h</output></label><input id="sl" type="range" min="4" max="9.5" step="0.5" value="8.5"></div>
           <div class="ctl"><label for="en">how you feel <output id="enO">great</output></label><input id="en" type="range" min="1" max="10" step="1" value="8"></div>
@@ -419,16 +430,17 @@ main{gap:64px}
   </article>
 
   <article class="link" id="s2">
-    <div class="k">but</div>
+    <div class="k">step 2</div>
     <h3>ask a chatbot twice, get two answers</h3>
     <div class="botrow"><div class="bot" id="bot" aria-live="polite">"you slept okay! let's go heavy on legs today 💪"</div><button class="pill sm" id="ask" type="button">ask again</button></div>
-    <p class="therefore"><b>so</b> anything that has to be exact (your readiness, your weights, what today is) is plain code: same answer every time, with the receipt you saw above. <span class="hl">the ai talks. code keeps the facts.</span></p>
+    <p class="therefore"><b>so</b> the important numbers (how hard to go, your weights, what day it is) come from fixed rules, not the ai's guess: same answer every time, with its reasons shown. <span class="hl">the ai talks. the rules keep the facts.</span></p>
     <p class="soft" id="botNote" hidden></p>
   </article>
 
   <article class="link" id="s3">
-    <div class="k">but</div>
+    <div class="k">step 3</div>
     <h3>your normal isn't my normal</h3>
+    <p class="soft small">hrv (heart-rate variability) is a daily read on how recovered you are, and it's wildly personal. two people:</p>
     <div class="row" role="group" aria-label="pick a person">
       <button class="pill sm" type="button" data-p="maya" aria-pressed="true">maya, naturally low hrv</button>
       <button class="pill sm" type="button" data-p="dev" aria-pressed="false">dev, naturally high</button>
@@ -438,18 +450,20 @@ main{gap:64px}
   </article>
 
   <article class="link" id="s4">
-    <div class="k">but</div>
+    <div class="k">step 4</div>
     <h3>most apps push you to shrink</h3>
     <p class="soft small">that pressure hits everyone: about 1 in 3 people with an eating disorder is male (<a href="https://www.nationaleatingdisorders.org/eating-disorders-in-men-and-boys/">NEDA</a>).</p>
     <div class="levers" id="levers"></div>
-    <p class="therefore"><b>so</b> those switches were never built. there's nothing to turn on. <span class="soft" id="leverNote" aria-live="polite"></span></p>
+    <p class="therefore"><b>so</b> calorie counting, weight goals, body-fat tracking: those switches were never built. tap one. <span class="soft" id="leverNote" aria-live="polite"></span></p>
+    <p class="soft small">progress here is measured in strength, not on a scale. on purpose.</p>
   </article>
 
   <article class="link" id="s5">
-    <div class="k">but</div>
+    <div class="k">step 5</div>
     <h3>kind isn't the same as soft</h3>
     <div class="lift card" id="lift">
-      <div class="liftrow"><span class="ex">goblet squat</span><span class="ld" id="ldw" aria-live="polite">25 lb</span></div>
+      <div class="liftrow"><span class="ex">barbell squat</span><span class="ld" id="ldw" aria-live="polite">135 lb</span></div>
+      <div class="lbl">reps per set</div>
       <div class="sets" id="sets" aria-label="reps per set"><span>10</span><span>11</span><span>10</span></div>
       <div class="earned" id="lmsg">aim: 12 reps on every set, with some left in the tank.</div>
       <button class="pill sm" id="logbtn" type="button">log a session</button>
@@ -458,37 +472,26 @@ main{gap:64px}
   </article>
 
   <article class="link" id="s6">
-    <div class="k">but</div>
-    <h3>it'll still get things wrong</h3>
-    <div class="why">
-      <div class="step lit"><svg viewBox="0 0 26 26" aria-hidden="true"><circle class="ring" cx="13" cy="13" r="11"/><path class="ck" d="M7.5 13.5l3.5 3.5 7-8"/></svg><div><b>you:</b> "i slept 7 hours and felt great. why'd you cut my workout?"</div></div>
-      <div class="step lit"><svg viewBox="0 0 26 26" aria-hidden="true"><circle class="ring" cx="13" cy="13" r="11"/><path class="ck" d="M7.5 13.5l3.5 3.5 7-8"/></svg><div>it finds the cause: the rule said <code>sleep &lt;= 7</code> is too little; its own research says 7+ is enough</div></div>
-      <div class="step lit"><svg viewBox="0 0 26 26" aria-hidden="true"><circle class="ring" cx="13" cy="13" r="11"/><path class="ck" d="M7.5 13.5l3.5 3.5 7-8"/></svg><div>it fixes it, with a test that fails on the old rule</div></div>
-      <div class="step lit"><svg viewBox="0 0 26 26" aria-hidden="true"><circle class="ring" cx="13" cy="13" r="11"/><path class="ck" d="M7.5 13.5l3.5 3.5 7-8"/></svg><div>on your yes, it sends just the fix back, checked so nothing about you goes with it</div></div>
-    </div>
-    <p class="therefore"><b>so</b> one person's "why?" makes every copy better. this happened in testing.</p>
+    <div class="k">step 6</div>
+    <h3>it'll still get things wrong sometimes</h3>
+    <p>so you ask it <em>"why did you do that?"</em> it finds the real reason, fixes it, and remembers.</p>
+    <div class="quote card"><span class="lbl">this happened in testing</span>someone slept 7 hours, felt great, and it cut their workout anyway. asked why, it found a rule that said 7 hours was "too little," checked its own sleep research (7+ is enough), and fixed the rule.</div>
   </article>
 
   <article class="link last" id="s7">
-    <div class="k">and then</div>
-    <h3>it becomes yours</h3>
+    <div class="k">step 7</div>
+    <h3>it works around your life</h3>
     <div class="seeit">
       <div class="chat card">
-        <div class="msg me">hi</div>
-        <div class="msg ai">welcome! this starts out empty on purpose. the rooms, the look, the weekly plan, even the fitness part: all of it bends to you. what's it for?</div>
-        <div class="msg me">i'm a runner, and really into pottery lately</div>
-        <div class="msg ai">let's build the plan around your runs. and want a room for pottery?</div>
+        <div class="msg me">i don't really lift. i run 3 times a week, and thursdays are my pottery class</div>
+        <div class="msg ai">got it. runs monday, wednesday and saturday, and thursday stays clear. want your saturday run to slowly get longer?</div>
       </div>
-      <div class="mroom card" role="img" aria-label="Sam's room with a new door to the studio">
-        <div class="lbl">sam's room, a minute later</div>
-        <div class="mdoors">
-          <div class="mdoor"><span class="d" style="background:var(--blush)"></span><span class="n">today</span></div>
-          <div class="mdoor new"><span class="d" style="background:var(--honey)"></span><span class="n">the studio</span><span class="tag">new</span></div>
-          <div class="mdoor"><span class="d" style="background:var(--skyblue)"></span><span class="n">the library</span></div>
-        </div>
+      <div class="week card" role="img" aria-label="Sam's new week: runs Monday, Wednesday, Saturday; Thursday pottery; the rest easy">
+        <div class="lbl">sam's new week</div>
+        <div class="days"><span class="run">mon<br>run</span><span>tue<br>rest</span><span class="run">wed<br>run</span><span class="clay">thu<br>pottery</span><span>fri<br>rest</span><span class="run">sat<br>long run</span><span>sun<br>rest</span></div>
       </div>
     </div>
-    <p class="soft small">a real conversation from testing. sam is made up; the replies aren't.</p>
+    <p class="soft small">a real conversation from testing (sam is made up; the replies aren't). it can even build little pages for your hobbies.</p>
   </article>
 </section>
 
@@ -497,20 +500,22 @@ main{gap:64px}
   <h2>about ten minutes, no terminal needed</h2>
   <ol class="how">
     <li>on github, tap the green <b>code</b> button → <b>download zip</b>, and unzip it</li>
-    <li>open it in the <a href="https://claude.ai/download">claude app</a> (or codex, cursor, copilot, or free with cline + ollama)</li>
+    <li>open the folder in the <a href="https://claude.ai/download">claude app</a> (or another ai app you already use)</li>
     <li>say hi. it takes it from there.</li>
   </ol>
-  <p class="soft small">it's an experiment, not a replacement for a coach, trainer, or doctor.</p>
+  <p class="soft small">the template is free. you'll need an ai app to talk to it: a claude plan, or a free one that runs on your laptop (steps in the readme). it's an experiment, not a replacement for a coach, trainer, or doctor.</p>
   <div class="row">
     <a class="pill solid" href="https://github.com/txfny/your-name-os">get it on github</a>
     <a class="pill" href="https://txfny.substack.com">read me learning out loud</a>
+    <button class="pill" id="savelink" type="button">on your phone? copy the link for later</button>
   </div>
 </section>
 
 <section id="built" class="built">
   <div class="lbl">under the hood</div>
   <p class="flowline"><span>you</span> → <span>the ai</span> → <span class="core">a code engine</span> → <span>your files, on your laptop</span></p>
-  <div class="receipts"><span>45 automated tests</span><span>tested by ai agents playing new users</span><span>privacy-checked fixes</span><span>any coding agent</span></div>
+  <div class="receipts"><span>45 automated tests</span><span>tested by ai agents playing new users</span><span>works with any coding agent</span></div>
+  <p class="small">when it fixes a mistake (with a test proving the fix), it can offer to share <em>just the fix</em> back to the template, checked so none of your data goes with it. every copy gets better.</p>
   <details class="storybox"><summary>how it started: five years and a lot of broken prototypes</summary>
     <p><b>2020.</b> <q>i started working out with zero plans. just a goal and a dream.</q></p>
     <p><b>late 2023.</b> i built a coaching agent with a custom gpt. <q>it worked for a while. then it forgot what i lifted last week</q> and gave me the same workout twice. <q>same problem times three.</q></p>
@@ -654,14 +659,16 @@ main{gap:64px}
   var SESS=[[10,11,10],[11,12,11],[12,12,12]],si=0;
   function showSets(arr,ticked){var el=$("sets");el.innerHTML=arr.map(function(r){return '<span class="'+(r>=12?"top ":"")+(ticked?"tick":"")+'">'+r+'</span>'}).join("")}
   $("logbtn").addEventListener("click",function(){
-    if(si===-1){si=0;$("ldw").textContent="25 lb";showSets(SESS[0],true);$("lmsg").innerHTML="aim: 12 reps on every set, feeling like you had more in the tank.";this.textContent="log a session";return}
+    if(si===-1){si=0;$("ldw").textContent="135 lb";showSets(SESS[0],true);$("lmsg").innerHTML="aim: 12 reps on every set, feeling like you had more in the tank.";this.textContent="log a session";return}
     si++;
     if(si<SESS.length){showSets(SESS[si],true);$("lmsg").innerHTML=si===2?"12 on every set, and it felt easy. that's the trigger.":"getting closer: "+SESS[si].filter(function(r){return r>=12}).length+" of 3 sets at 12.";if(si===2)this.textContent="log the next one";return}
-    $("ldw").innerHTML='<span class="old">25</span><span class="new">30</span> lb';showSets([8,8,8],true);
+    $("ldw").innerHTML='<span class="old">135</span><span class="new">140</span> lb';showSets([8,8,8],true);
     $("lmsg").innerHTML='<span class="ok" aria-hidden="true">✓</span> earned. the weight goes up 5 lb and reps reset to 8. now build back to 12. <em>reps first, then weight.</em>';
     this.textContent="start over";si=-1});
 
 
+  $("savelink").addEventListener("click",function(){var u="https://txfny.github.io/your-name-os/";
+    try{navigator.clipboard.writeText(u).then(function(){toast("link copied. open it on your laptop")},function(){toast(u)})}catch(e){toast(u)}});
   // ---- toast ----
   var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},1600)}
 
