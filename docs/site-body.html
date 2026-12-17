@@ -309,7 +309,7 @@ main{gap:64px}
 .chain>h2{margin-bottom:22px}
 .link{position:relative;padding:0 0 34px 26px;border-left:1.5px dashed var(--line);margin-left:7px;display:flex;flex-direction:column;gap:10px}
 .link::before{content:"";position:absolute;left:-8px;top:3px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
-.link#s1::before{background:var(--honey)}
+.link#s1::before,.link#s2::before{background:var(--honey)}
 .link.last{border-left-color:transparent}
 .link .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blush)}
 .link#s1 .k,.link#s7 .k{color:var(--ink-faint)}
@@ -477,8 +477,9 @@ main{gap:64px}
     <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg><span><b>it remembers every workout</b> (lifting, running, yoga, whatever you do) and tells you how hard to go today, with its reasons.</span></li>
     <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg><span><b>it's kind to your body.</b> nothing in it is about food, calories, or weight.</span></li>
     <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg><span><b>it learns <em>your</em> normal,</b> and when it gets something wrong, you ask why and it fixes itself.</span></li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg><span><b>the ai talks, fixed rules keep the facts,</b> so the same morning always gets the same answer.</span></li>
   </ul>
-  <a class="more" href="#s1">curious how? see the difference →</a>
+  <a class="more" href="#s2">curious how? see the difference →</a>
 </section>
 <div class="nextp"><a class="pill solid" href="#difference">next: how it's different from a chatbot →</a></div>
 </div>
@@ -490,7 +491,7 @@ main{gap:64px}
   <h2>i wanted to know: can an ai be on your body's side?</h2>
   <p class="why-intro">here's how it used to be for me, and how it works now.</p>
 
-  <article class="link" id="s1">
+  <article class="link" id="s1" hidden>
     <div class="then"><span class="tag">then</span><span><q>asking chatgpt for a template week, getting bored of it, asking for another one. basically guessing.</q></span></div>
     <h3><span class="tag now">now</span>tell it about your morning</h3>
     <div class="row presets" role="group" aria-label="pick a morning">
@@ -519,7 +520,7 @@ main{gap:64px}
   <article class="link" id="s2">
     <div class="then"><span class="tag">then</span><span><q>two copies of the same ai gave me completely different workouts for the same day.</q></span></div>
     <h3><span class="tag now">now</span>same morning, same answer. a chatbot can't say that.</h3>
-    <p class="small" id="bridge">ask the coach above again: same answer. now ask a chatbot the same morning:</p>
+    <p class="small" id="bridge">the coach up top gives the same morning the same answer, every time. now ask a chatbot the same morning:</p>
     <div class="botrow"><div class="bot" id="bot" aria-live="polite">"you slept okay! let's go heavy on legs today 💪"</div><button class="pill sm" id="ask" type="button">ask it again</button></div>
     <p class="soft small" id="botNote" aria-live="polite">1 answer so far.</p>
     <p class="therefore"><b>so</b> that's the whole trick: the ai doesn't decide the numbers. fixed rules do, the same way every time, and the ai explains them. <span class="hl">the ai talks. the rules keep the facts.</span></p>
