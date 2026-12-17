@@ -353,13 +353,17 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
 <!-- GET STARTED -->
 <section id="start">
   <div class="lbl">make your own</div>
-  <h2>about ten minutes, even if you've never opened a terminal</h2>
+  <h2>about ten minutes, no terminal needed</h2>
   <div class="paths">
     <div class="card" style="display:flex;flex-direction:column;gap:10px">
-      <h3>with claude</h3>
-      <p class="soft" style="font-size:15.5px">easiest. needs a claude account. open terminal and paste:</p>
-      <pre id="c1">curl -fsSL https://claude.ai/install.sh | bash</pre>
-      <button class="cpy" type="button" data-c="c1">copy</button>
+      <h3>with the claude app</h3>
+      <p class="soft" style="font-size:15.5px">easiest, no terminal. needs a claude account.</p>
+      <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:16px">
+        <li>on github, tap the green <b>code</b> button → <b>download zip</b>, and unzip it</li>
+        <li>get the <a href="https://claude.ai/download">claude desktop app</a> and sign in</li>
+        <li>open <b>claude code</b>, pick the folder, and say hi</li>
+      </ol>
+      <p class="soft" style="font-size:14px">like terminals? <code style="font-family:var(--mono);font-size:12px">curl -fsSL https://claude.ai/install.sh | bash</code></p>
     </div>
     <div class="card" style="display:flex;flex-direction:column;gap:10px">
       <h3>free, no account</h3>
@@ -369,9 +373,9 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
   </div>
   <div class="card" style="display:flex;flex-direction:column;gap:10px">
     <h3>then make it yours</h3>
+    <p class="soft" style="font-size:15.5px">just say hi. it'll tell you it starts empty, ask what you want it to be for, and build from there. if you use git, you can also clone it:</p>
     <pre id="c2">git clone https://github.com/txfny/your-name-os.git</pre>
     <button class="cpy" type="button" data-c="c2">copy</button>
-    <p class="soft" style="font-size:15.5px">open the folder and just say hi. it'll take it from there.</p>
   </div>
   <div class="row" style="justify-content:center;margin-top:6px">
     <a class="pill solid" href="https://github.com/txfny/your-name-os">get it on github</a>

@@ -37,9 +37,14 @@ you open your terminal and say you want to train. then:
 
 ## getting started (even if you've never opened a terminal)
 
-you run this by *talking to an AI in your terminal.* two ways to do that — pick one.
+you run this by *talking to an AI on your computer.* three ways to do that, easiest first.
 
-### option A — Claude Code (easiest, recommended)
+### easiest — the Claude app (no terminal at all)
+1. **get the folder:** on this page, click the green **Code** button → **Download ZIP**. double-click the zip to unzip it.
+2. **get the app:** download the Claude desktop app (Mac or Windows) from [claude.ai/download](https://claude.ai/download) and sign in.
+3. in the app, open **Claude Code**, choose the folder you unzipped, and say hi. it takes it from there (it'll even explain itself).
+
+### option A — Claude Code in the terminal
 1. open **Terminal** (press Command + Spacebar, type `terminal`, hit enter — a plain box opens).
 2. paste this **exactly** and press enter:
    ```
@@ -63,11 +68,11 @@ no Claude account? run it on a free local model instead. (this is the path i set
    - open Cline's settings and pick **Ollama** as the provider and **qwen2.5** as the model (literally two dropdowns).
 
 ### then — make it yours (either option)
-1. get the template onto your computer. in your terminal:
+1. get the template onto your computer: **Download ZIP** (green **Code** button above), or in a terminal:
    ```
-   git clone https://github.com/<your-github>/your-name-os.git
+   git clone https://github.com/txfny/your-name-os.git
    ```
-   (or fork it on GitHub first, then clone your fork.)
+   (or fork it on GitHub first, then clone your fork. a fork or clone is what lets you pull future fixes.)
 2. open the folder — in Claude Code you're already there; in VS Code: **File → Open Folder** → pick it.
 3. tell your AI, in your own words — this is the prompt that sets it up:
    > "this is a personal coaching OS template. rename it after me — my name is **[YOUR NAME]** — and walk me through filling in `CLAUDE.md` (who i am, how i like to be talked to) and `rules/` (my weekly training). fill in what you can and ask me the rest."
