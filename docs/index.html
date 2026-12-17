@@ -514,7 +514,6 @@ main{gap:96px}
       <div class="step"><svg viewBox="0 0 26 26"><circle class="ring" cx="13" cy="13" r="11"/><path class="ck" d="M7.5 13.5l3.5 3.5 7-8"/></svg><div><div class="t">checks nothing about you comes along</div><div class="gate"><span>only the fix</span><span>no personal files</span><span>no name</span><span>no email</span><span>no home folder</span><span>tests pass</span></div></div></div>
       <div class="step"><svg viewBox="0 0 26 26"><circle class="ring" cx="13" cy="13" r="11"/><path class="ck" d="M7.5 13.5l3.5 3.5 7-8"/></svg><div><div class="t">and only on your yes, sends it back</div><div class="soft" style="font-size:15px">one small fix, signed "your-name-os user." everyone's copy gets better.</div></div></div>
     </div>
-    <button class="pill" id="play" type="button" style="margin-top:8px">walk me through it</button>
   </div>
 </section>
 
@@ -672,9 +671,8 @@ main{gap:96px}
   var bi=0;
   var botT;
   $("ask").addEventListener("click",function(){clearTimeout(botT);bi=(bi+1+Math.floor(Math.random()*(BOT.length-1)))%BOT.length;var b=$("bot");
-    b.innerHTML='<span class="typing" aria-label="typing"><i></i><i></i><i></i></span>';
-    botT=setTimeout(function(){b.textContent=BOT[bi];b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
-      $("botNote").textContent="same morning, different answer. it's guessing.";},650);});
+    b.textContent=BOT[bi];b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+    $("botNote").textContent="same morning, different answer. it's guessing.";});
   [sl,en,sy,rh].forEach(function(i){i.addEventListener("input",coach)});coach();
 
   // ---- hrv chart: drawn to one scale ----
@@ -728,7 +726,6 @@ main{gap:96px}
   // ---- why loop ----
   var steps=[].slice.call(document.querySelectorAll(".step")),timer;
   function play(){clearTimeout(timer);steps.forEach(function(s){s.classList.remove("lit");s.style.opacity=".45"});var i=0;(function next(){if(i<steps.length){var st=steps[i++];st.classList.add("lit");st.style.opacity="";timer=setTimeout(next,700)}})()}
-  $("play").addEventListener("click",play);
   steps.forEach(function(s){s.classList.add("lit")});
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)steps.forEach(function(s){s.classList.add("lit")});
 
