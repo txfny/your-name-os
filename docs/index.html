@@ -30,8 +30,8 @@ html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-weight:300;font-size:17px;line-height:1.6;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:52px 40px;overflow-x:hidden}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(var(--line-soft) 1px,transparent 1px);background-size:18px 18px;opacity:.55;z-index:-1}
-main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:72px}
-@media (max-width:640px){main{gap:48px}.card{padding:16px}.beat{padding-bottom:20px}body{padding-block:44px 32px}}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:96px}
+@media (max-width:640px){.card{padding:16px}.beat{padding-bottom:20px}body{padding-block:44px 32px}}
 a{color:inherit;text-decoration-color:var(--blush);text-underline-offset:3px}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--honey);outline-offset:2px;border-radius:6px}
 .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
@@ -276,6 +276,16 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
 }
 @media (max-width:899px){.featgrid{gap:72px}}
 @media (max-width:640px){.featgrid{gap:48px}}
+
+/* chapters: her shelves-page pattern. a strong rule, "part n", a title; bands alternate */
+main{gap:96px}
+.chap{display:flex;flex-direction:column;gap:56px;position:relative}
+.chap.band{padding-block:44px 52px;background:var(--paper-3);box-shadow:0 0 0 100vmax var(--paper-3);clip-path:inset(0 -100vmax)}
+.chapter{display:flex;align-items:baseline;gap:14px;border-top:1.5px solid var(--ink);padding-top:12px}
+.chapter .lbl{color:var(--ink)}
+.chapter .ctitle{font:italic 400 20px var(--serif);color:var(--ink-soft)}
+.chap.band .card{background:var(--paper-2)}
+@media (max-width:640px){main{gap:64px}.chap{gap:44px}.chap.band{padding-block:32px 40px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pre{opacity:1;transform:none}#nav,#toast{transform:translate(-50%,0)!important}}
 </style>
 
@@ -313,6 +323,8 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
   </div>
 </header>
 
+<div class="chap">
+<div class="chapter"><span class="lbl">part 1</span><span class="ctitle">see it, try it</span></div>
 <!-- SEE IT -->
 <section id="see">
   <div class="lbl">see it</div>
@@ -374,6 +386,10 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
   <p class="soft" style="text-align:center;margin:0 auto">anything that has to be exact (your readiness, your weights, what today is) is computed by plain code the same way every time, with a receipt. the ai reads it and builds around it. it can't round up your weights or forget last week.</p>
 </section>
 
+</div>
+
+<div class="chap band">
+<div class="chapter"><span class="lbl">part 2</span><span class="ctitle">what makes it different</span></div>
 <!-- FEATURES -->
 <section id="features">
   <div class="lbl">what makes it different</div>
@@ -477,6 +493,10 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
   <p class="soft" style="text-align:center;margin:0 auto"><em>and it stays yours:</em> your data is plain files on your own laptop. no account, no cloud, nothing to sell.</p>
 </section>
 
+</div>
+
+<div class="chap">
+<div class="chapter"><span class="lbl">part 3</span><span class="ctitle">under the hood</span></div>
 <!-- HOW IT'S BUILT -->
 <section id="built">
   <div class="lbl">for builders</div>
@@ -517,6 +537,10 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
   </div>
 </section>
 
+</div>
+
+<div class="chap band">
+<div class="chapter"><span class="lbl">part 4</span><span class="ctitle">make it yours</span></div>
 <!-- TAKEAWAYS -->
 <section>
   <div class="lbl">if you remember three things</div>
@@ -560,6 +584,7 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
   </div>
 </section>
 
+</div>
 </main>
 
 <footer>
@@ -709,7 +734,7 @@ footer::after{content:"";position:absolute;inset:0 -16px;z-index:-1;opacity:.22;
   // ---- sections settle in as you scroll to them (only ones below the fold; visible at rest) ----
   if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     var vh=window.innerHeight,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("pre");io.unobserve(e.target)}})},{threshold:.12});
-    document.querySelectorAll("main > section, .featgrid > .feat").forEach(function(el){if(el.getBoundingClientRect().top>vh){el.classList.add("rv","pre");io.observe(el)}});
+    document.querySelectorAll(".chap > section, .featgrid > .feat").forEach(function(el){if(el.getBoundingClientRect().top>vh){el.classList.add("rv","pre");io.observe(el)}});
   }
 
   // ---- the cat ----
